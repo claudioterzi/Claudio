@@ -170,6 +170,8 @@ def relay(operation):
         suffix = "responses" if operation == "responses" else "images/generations"
         if operation == "images":
             payload = {**payload, "output_compression": 75, "quality": "medium"}
+        if operation == "responses" and payload["text"]["format"].get("name") == "le_labo_reply":
+            payload = {**payload, "reasoning": {"effort": "low"}}
         response = httpx.post("https://api.openai.com/v1/" + suffix, json=payload, headers=headers, timeout=155, follow_redirects=False)
         if not response.is_success:
             # Upstream error messages can contain key fragments: never forward them.

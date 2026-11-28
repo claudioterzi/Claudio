@@ -51,6 +51,21 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(upstream.call_args.kwargs["headers"]["Authorization"],"Bearer fake-provider-key")
         self.assertNotIn("fake-provider-key",result.text)
         self.assertEqual(result.headers["Cache-Control"],"private, no-store")
+        self.assertEqual(upstream.call_args.kwargs["json"],payload())
+
+    @patch.object(bridge,"reserve",return_value=1)
+    @patch.object(bridge.httpx,"post")
+    def test_atelier_low_reasoning_preserves_complete_payload(self, upstream, reserve):
+        data=payload()
+        data["text"]["format"]["name"]="le_labo_reply"
+        data["max_output_tokens"]=14000
+        data["input"][0]["content"][0]["text"]="Complete fictional recipe: seven components, two variants, all doses and methods.\\nNo omissions."
+        upstream.return_value=bridge.httpx.Response(200,json={"status":"completed","output":[]})
+        result=self.send(data)
+        self.assertEqual(result.status_code,200)
+        self.assertEqual(upstream.call_args.kwargs["json"],{**data,"reasoning":{"effort":"low"}})
+        self.assertNotIn("reasoning",data)
+        self.assertEqual(upstream.call_args.kwargs["timeout"],155)
 
     @patch.object(bridge,"reserve",return_value=1)
     @patch.object(bridge.httpx,"post")
@@ -85,6 +100,7 @@ class BridgeTests(unittest.TestCase):
         upstream.return_value=bridge.httpx.Response(200,json={"data":[{"b64_json":"eA=="}]})
         self.assertEqual(self.send(data,"images").status_code,200)
         self.assertEqual(upstream.call_args.kwargs["json"]["quality"],"medium")
+        self.assertNotIn("reasoning",upstream.call_args.kwargs["json"])
         self.assertEqual(self.send({**data,"n":2},"images").status_code,400)
 
     @patch.object(bridge,"reserve",return_value=1)
