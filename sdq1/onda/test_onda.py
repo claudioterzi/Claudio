@@ -67,10 +67,13 @@ class _FakeRedis:
         self._kv[k] = str(int(self._kv.get(k, "0")) + 1)
         return int(self._kv[k])
 
-    async def scan_iter(self, match="*"):
+    async def scan_iter(self, match="*", count=None):
         for k in list(self._kv.keys()):
             if fnmatch.fnmatch(k, match):
                 yield k
+
+    async def mget(self, keys):
+        return [self._kv.get(k) for k in keys]
 
     async def rpush(self, k, v):
         self._lists.setdefault(k, []).append(v)
@@ -159,6 +162,13 @@ async def _scenario_end_to_end():
     await raffa.bus.pubblica(CANALE_COMANDI, dup)
     await asyncio.sleep(0.2)
     assert worker.esecuzioni == 1, "il comando duplicato è stato rieseguito!"
+
+    # §3 — su cui si regge la riassegnazione: un secondo agente con la stessa
+    # capacità dev'essere trovato escludendo il primo.
+    worker2 = Salutatore(id_agente="SALUTA-002", bus=BusONDA(r=r))
+    await worker2._registra()
+    alt = await raffa.agenti_con_capacita("saluta", escludi={"SALUTA-001"})
+    assert alt == ["SALUTA-002"], f"riassegnazione §3 senza sostituto: {alt}"
 
     for t in (t_worker, t_raffa_risp):
         t.cancel()

@@ -39,6 +39,16 @@ Un `COMANDO` con un `id_messaggio` già visto **non viene rieseguito**: il nodo
 rimanda l'ACK e, se c'era, la RISPOSTA in cache. Così reinvio §3 e
 riassegnazione (stesso id) non producono doppi effetti.
 
+## Ottimizzazioni (2026-11-29)
+
+- **Discovery §5 in blocco:** `BusONDA.leggi_registro()` legge il registro con
+  uno SCAN + un solo MGET, invece di una GET per agente (N+1 round-trip) a ogni
+  comando. `agenti_con_capacita` ci si appoggia.
+- **Una sola pub/sub per nodo:** `ascolta_mappa()` segue più canali su una
+  connessione (un esecutore passa da 3 a 1), con un solo loop di ascolto.
+- **Riassegnazione §3 funzionante:** il comando porta la propria capacità nel
+  payload (`_capacita`), così il reinvio a un altro agente trova i sostituti.
+
 ## Avvio
 
 Ogni nodo è un processo. Dalla cartella del bus:

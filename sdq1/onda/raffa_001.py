@@ -71,17 +71,15 @@ class Raffa(AgenteONDA):
 
     async def agenti_con_capacita(self, capacita: str,
                                   escludi: set[str] | None = None) -> list[str]:
+        # Letture in blocco (SCAN+MGET via bus.leggi_registro), non una GET per agente.
         escludi = escludi or set()
-        trovati: list[str] = []
-        async for chiave in self.bus.r.scan_iter(f"{PREFISSO}registro:*"):
-            raw = await self.bus.r.get(chiave)
-            if not raw:
-                continue
-            reg = json.loads(raw)
-            if capacita in reg.get("capacita", []) and reg["id"] not in escludi \
-                    and reg["id"] != self.id:
-                trovati.append(reg["id"])
-        return trovati
+        return [
+            reg["id"]
+            for reg in await self.bus.leggi_registro()
+            if capacita in reg.get("capacita", [])
+            and reg.get("id") not in escludi
+            and reg.get("id") != self.id
+        ]
 
     # ---------- Invio comando con ACK e reinvio (§3) ----------
 
@@ -97,7 +95,7 @@ class Raffa(AgenteONDA):
         busta = Busta(mittente=self.id, destinatario=dest, tipo="COMANDO",
                       richiedi_ack=True,
                       payload={"azione": azione, "parametri": parametri or {},
-                               "casella": casella})
+                               "casella": casella, "_capacita": capacita})
         compito = CompitoPendente(busta, dest)
         self.pendenti[busta.id_messaggio] = compito
         await self.bus.pubblica(CANALE_COMANDI, busta)

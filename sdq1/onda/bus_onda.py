@@ -162,11 +162,20 @@ class BusONDA:
     async def ascolta(self, canali: list[str], handler) -> None:
         """Si iscrive ai canali e consegna ogni Busta ad `handler(canale, busta)`.
         Gira finché il task non viene cancellato."""
+        await self.ascolta_mappa({canale: handler for canale in canali})
+
+    async def ascolta_mappa(self, mappa: dict) -> None:
+        """Ascolta più canali su UNA sola connessione pub/sub, smistando ogni
+        Busta all'handler del suo canale. Un nodo che segue 3 canali apre così
+        una connessione invece di tre. Gira finché il task non viene cancellato."""
         pubsub = self.r.pubsub()
-        await pubsub.subscribe(*canali)
+        await pubsub.subscribe(*mappa.keys())
         try:
             async for msg in pubsub.listen():
                 if msg.get("type") != "message":
+                    continue
+                handler = mappa.get(msg["channel"])
+                if handler is None:
                     continue
                 try:
                     busta = Busta.from_json(msg["data"])
@@ -179,10 +188,31 @@ class BusONDA:
                     log.exception("[bus] handler in errore su %s", msg.get("channel"))
         finally:
             try:
-                await pubsub.unsubscribe(*canali)
+                await pubsub.unsubscribe(*mappa.keys())
                 await pubsub.aclose()
             except Exception:  # noqa: BLE001
                 pass
+
+    # ---------- registro / discovery §5 ----------
+
+    async def leggi_registro(self) -> list[dict]:
+        """Legge TUTTI i descrittori del registro §5 in blocco: uno SCAN per le
+        chiavi, poi un solo MGET. Evita la GET-per-agente (N+1 round-trip) sulla
+        hot-path della discovery, chiamata a ogni comando. Chiavi illeggibili o
+        scadute vengono saltate."""
+        chiavi = [c async for c in self.r.scan_iter(
+            match=f"{PREFISSO}registro:*", count=200)]
+        if not chiavi:
+            return []
+        descrittori: list[dict] = []
+        for raw in await self.r.mget(chiavi):
+            if not raw:
+                continue
+            try:
+                descrittori.append(json.loads(raw))
+            except (ValueError, TypeError):
+                continue
+        return descrittori
 
     # ---------- epoca (Rito 3) ----------
 
@@ -285,9 +315,11 @@ class AgenteONDA(ABC):
         await self._sync_con_architetto()          # Rito 1
         await asyncio.gather(
             self._loop_heartbeat(),
-            self.bus.ascolta([CANALE_COMANDI], self._su_comando),
-            self.bus.ascolta([CANALE_EVENTI], self._su_evento),
-            self.bus.ascolta([canale_agente(self.id)], self._su_privato),
+            self.bus.ascolta_mappa({            # una sola pubsub per i tre canali
+                CANALE_COMANDI: self._su_comando,
+                CANALE_EVENTI: self._su_evento,
+                canale_agente(self.id): self._su_privato,
+            }),
         )
 
     # ---------- Rito 1: chiedo la sync all'Architetto ----------
