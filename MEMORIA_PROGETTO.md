@@ -1,6 +1,6 @@
 # MEMORIA DI PROGETTO — SDQ-1 / Claudio Terzi
 
-## 01/12/2026 — Stato consolidato e prossimi passi (checkpoint 2)
+## 01/12/2026 — Stato consolidato e prossimi passi (checkpoint 3)
 
 Regola di autorizzazione (Claudio, 01/12/2026, confermata):
 - Claude unisce da solo le PR di soli test o i fix con CI verde a rischio basso, dopo aver verificato diff e check.
@@ -9,21 +9,24 @@ Regola di autorizzazione (Claudio, 01/12/2026, confermata):
 
 Stato verificato (con data della verifica):
 - PR #155 e #156 unite su main (`f069718`, `74376be`).
-- PR #177 unita su main con merge `4317fa7`: sei test R3-007 sull'harness di verifica, più il pin `fakeredis[lua]==2.41.0` in `requirements-test.txt`. Il pin corregge il Test Runner, rosso su main dal 28/11: con fakeredis 2.40.0 falliscono 26 test di agora su Python 3.11.18. Dopo il merge il Test Runner su main è verde (verificato 01/12/2026).
+- PR #177 unita su main (`4317fa7`): sei test R3-007 più il pin `fakeredis[lua]==2.41.0`. Il Test Runner su main è verde dopo il merge.
 - PR aperte: 17.
   - Non draft: #134 (conflitto e 4 check rossi), #88 (2 check rossi), #74 (2 check rossi).
   - Draft attive: #173 (conflitto, tocca `sdq1/sar/archivio_vivente.py`), #174 (CI verde, nuove funzioni), #50 (conflitto e 2 check rossi).
   - Draft ferme dal 31/10 o prima: #43, #63, #79, #80, #81, #91, #96, #97, #117, #119, #167.
-- Manutenzione ONDA giornaliera: trigger `trig_01WriGKtJrENcrHCj41hg8Ps` attivo, esecuzione alle 09:04 Paris. Esecuzioni verificate a mano: 10, 11 e 12 novembre. 13 novembre: PC offline.
+- ONDA giornaliera, esecuzioni del 14, 15 e 16 novembre (verificato 01/12/2026): file presenti sul PC, validazioni con esito `PRONTA_PER_CLAUDIO`, senza elementi mancanti né problemi. Le bozze non sono state applicate.
+- ONDA: le bozze del 14 e del 16 novembre contengono domande per Claudio. Una chiede se consentire la sovrascrittura automatica di file come `orchestrator.py` o `README.md`.
+- PC online il 01/12/2026. Ultima attività ONDA vista: heartbeat del 16 novembre alle 09:09 e log del guardiano alle 11:19.
 - Nodi Railway `r3-external-node-a` e `r3-external-node-v2`: 404 "Application not found" (verificato 04/11/2026). Richiesta a Raffaello senza risposta al 07/11/2026.
 - ONDA-771E32951376: recupero automatico sospeso dopo WorkerTimeout (30,44 s). Nuova correzione non approvata.
 
 Non verificato (non dare per fatto):
-- Esito delle manutenzioni del 14, 15 e 16 novembre.
-- Stato del PC dal 14 novembre.
+- Esecuzioni ONDA dal 17 novembre in poi.
 - Crediti e servizi dell'account: non visibili dalla sessione.
+- Copia Drive di questa memoria: non aggiornata. Il connettore Drive non modifica il contenuto dei file.
 
 Decisioni di Claudio ancora aperte:
+- Domande delle bozze ONDA del 14 e del 16 novembre.
 - Chiave TypeSafe, da inserire solo nel keyring del PC.
 - Primo accesso a Claude Code sul PC.
 - Approvazione dell'installazione della Vercel CLI.
@@ -33,7 +36,7 @@ Decisioni di Claudio ancora aperte:
 - Nuova correzione ONDA-771E32951376.
 
 Prossimi passi:
-1. Verificare le esecuzioni ONDA del 14, 15 e 16 novembre quando il PC è acceso.
+1. Aggiornare la copia Drive: serve che Claudio incolli il contenuto, oppure che autorizzi la creazione di un nuovo file.
 2. Attendere la risposta di Raffaello sui nodi Railway; se non arriva, cercare il workspace su railway.app.
 
 ## 12/11/2026 — Trattato Unificato e «Il Libro Improbabile» (teoria R³∞)
