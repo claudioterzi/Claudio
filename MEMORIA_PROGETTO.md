@@ -1,5 +1,35 @@
 # MEMORIA DI PROGETTO — SDQ-1 / Claudio Terzi
 
+## 01/12/2026 — Stato consolidato e prossimi passi (sessione di continuità)
+
+Stato verificato (FATTO, con data della verifica):
+- PR #155 e #156 unite su main: merge `f069718` e `74376be` (verificato via API). Override `zod` 4.6.6 nel toolchain Vercel presente su main.
+- Branch `r3-007-scenari-20261106` pubblicato su origin, commit `ec8930b`: sei test reali sull'harness di verifica (`6 passed`). Nessuna PR aperta.
+- PR aperte su GitHub (inventario del 2026-11-10): 20. Sei non sono draft: #171, #134, #121, #113, #88, #74. Nessuna decisione presa su nessuna.
+- Manutenzione ONDA giornaliera: trigger `trig_01WriGKtJrENcrHCj41hg8Ps` attivo, esecuzione alle 09:04 Paris. Esecuzioni eseguite e verificate a mano: 10, 11 e 12 novembre (PC online, servizio ONDA con NARR-003, NARR-013 e NARR-023 attive). 13 novembre: PC offline.
+- Nodi Railway `r3-external-node-a` e `r3-external-node-v2`: i domini rispondono 404 "Application not found" (verificato 2026-11-04). Causa non trovata. Richiesta a Raffaello nel canale Drive, senza risposta al 2026-11-07.
+- ONDA-771E32951376: recupero automatico sospeso dopo WorkerTimeout nella prova reale (30,44 s). Nuova correzione non approvata.
+
+Non verificato (non dare per fatto):
+- Esito delle manutenzioni del 14, 15 e 16 novembre: le notifiche sono arrivate, l'esecuzione non è stata controllata.
+- Stato del PC tra il 14 novembre e il 1 dicembre.
+- Manifest Protocollo Rosso Rosso Rosso: validato su main (stato `VALIDATED`). Lo stato `ACTIVE_REQUEST` vale solo per la sessione in cui è applicato.
+- Crediti e servizi dell'account: non visibili dalla sessione.
+
+Decisioni di Claudio ancora aperte:
+- Chiave TypeSafe da inserire solo nel keyring del PC.
+- Primo accesso a Claude Code sul PC.
+- Approvazione dell'installazione della Vercel CLI.
+- Duplicati `nas_access.py` (11 copie).
+- Merge delle PR aperte, una per una.
+
+Prossimi passi (proposti, nessuno eseguito):
+1. Verificare le esecuzioni ONDA del 14, 15, 16 novembre e lo stato del PC.
+2. Decidere le PR aperte una per una; la più piccola è quella per `r3-007-scenari-20261106`.
+3. Risposta di Raffaello sui nodi Railway: se non arriva, decidere se cercare il servizio in un altro workspace.
+
+Regole: ogni applicazione di codice richiede la conferma di Claudio. Il silenzio non è consenso.
+
 ## 12/11/2026 — Trattato Unificato e «Il Libro Improbabile» (teoria R³∞)
 
 Richieste di Claudio nella stessa sessione: un trattato connesso della teoria;
