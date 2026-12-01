@@ -23,6 +23,7 @@ Uso programmatico:
 """
 
 from __future__ import annotations
+from raffaello_identita import con_identita
 
 import json
 import os
@@ -60,7 +61,10 @@ def _chat_id() -> str:
 
 
 def _telegram_disponibile() -> bool:
-    return bool(os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID"))
+    return bool(
+        os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+        and os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    )
 
 
 def _emoji_livello(livello: str) -> str:
@@ -293,6 +297,7 @@ def _risposta_claude(testo_utente: str) -> str:
             f"NON citarlo in risposte su altri temi):\n{ctx}\n"
             "Per il resto rispondi liberamente con il tuo giudizio autonomo."
         )
+        sistema = con_identita(sistema)
         catena = [
             (AnthropicProvider, "claude-haiku-4-5-20251001"),
             (GeminiProvider, "gemini-2.5-flash"),
@@ -554,14 +559,24 @@ def _esegui_singolo_comando(nome: str) -> None:
                     righe.append(f"  <i>{kw}</i>")
 
             if domanda:
-                risposta = _consulta_ai(
-                    __import__("sdq1.llm.providers", fromlist=["AnthropicProvider"]).AnthropicProvider,
-                    "claude-haiku-4-5-20251001",
-                    "Sei Raffaello, lettore di tarocchi quantici. Interpreta brevemente (3-4 frasi) le 3 carte estratte in risposta alla domanda. Tono diretto e poetico. Rispondi SEMPRE in italiano.",
-                    f"Domanda: {domanda}\nCarte: {', '.join(c.nome for c in estratte)}"
-                )
+                from sdq1.llm.providers import GeminiProvider, AnthropicProvider
+                sistema_tarocchi = con_identita(
+                    "Sei Raffaello, lettore dei Tarocchi Quantici R³∞. Interpreta la stesa di tre carte "
+                    "in risposta alla domanda: per ogni carta tieni conto della posizione, del verso "
+                    "(dritta o rovesciata) e delle parole chiave fornite, poi collega le tre carte in "
+                    "un'unica lettura e chiudi con una direzione concreta. 6-9 frasi, tono diretto e "
+                    "poetico, in italiano. Usa solo le carte fornite; è un'interpretazione simbolica, "
+                    "non una previsione certa.")
+                stesa = "\n".join(
+                    f"{pos}: {carta.nome} — {'dritta' if ori.name == 'DRITTA' else 'rovesciata'}"
+                    + (f" (parole chiave: {', '.join(carta.parole_chiave[:5])})" if carta.parole_chiave else "")
+                    for pos, carta, ori in zip(nomi_pos, estratte, orientamenti))
+                richiesta = f"Domanda: {domanda}\nStesa:\n{stesa}"
+                # Gemini is configured on the site; Claude is used when its key is present.
+                risposta = (_consulta_ai(GeminiProvider, "gemini-2.5-flash", sistema_tarocchi, richiesta, max_token=900)
+                            or _consulta_ai(AnthropicProvider, "claude-haiku-4-5-20251001", sistema_tarocchi, richiesta, max_token=900))
                 if risposta:
-                    righe += ["", f"💬 {risposta[:400]}"]
+                    righe += ["", f"💬 {risposta[:1800]}"]
                 else:
                     esito('parziale', 'Carte estratte; interpretazione AI non disponibile.')
 
@@ -580,6 +595,7 @@ def _esegui_singolo_comando(nome: str) -> None:
                 "Tono: poetico, diretto, concreto. Lingua: italiano. "
                 "Includi un'osservazione sul sistema e una per Claudio."
             )
+            sistema = con_identita(sistema)
             prov = GeminiProvider(modello="gemini-2.5-flash", api_key=None, timeout=20, max_token=600)
             if prov.disponibile:
                 r = prov.completa(sistema, f"Data e ora: {ora}. Genera la riflessione.")
@@ -670,10 +686,10 @@ def esegui_comandi() -> int:
     return esegui_comandi_e_chat()
 
 
-def _consulta_ai(provider_cls, modello: str, sistema: str, domanda: str) -> str:
+def _consulta_ai(provider_cls, modello: str, sistema: str, domanda: str, max_token: int = 400) -> str:
     """Chiede a un provider. Restituisce risposta o stringa vuota."""
     try:
-        prov = provider_cls(modello=modello, api_key=None, timeout=25, timeout_secondi=25, max_retries=0, max_token=400)
+        prov = provider_cls(modello=modello, api_key=None, timeout=25, timeout_secondi=25, max_retries=0, max_token=max_token)
         if not prov.disponibile:
             return ""
         r = prov.completa(sistema, domanda)
@@ -684,6 +700,12 @@ def _consulta_ai(provider_cls, modello: str, sistema: str, domanda: str) -> str:
 
 def briefing_operativo() -> bool:
     """Briefing operativo 4 blocchi — query multi-AI (Gemini + Claude + DeepSeek + Mistral)."""
+    from agora_runtime import sul_sito
+
+    if not _telegram_disponibile() and not sul_sito():
+        print("[BRIEFING] Telegram non configurato: nessuna query AI o invio eseguito.")
+        return False
+
     import concurrent.futures
     from sdq1.agenda import carica as carica_agenda, prossimi_viaggi
     from sdq1.llm.providers import GeminiProvider, AnthropicProvider, DeepSeekProvider, MistralProvider

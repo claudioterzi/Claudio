@@ -571,7 +571,32 @@ lessons:
       - docs/R3_REDFRAG_SYSTEMONE_2026-09-29.md
       - docs/evidenze/R3_REDFRAG_R3CLM_BASELINE_2026-09-29.json
 
-
+  - id: RL-2026-10-07-SUPERVISOR-CI-001
+    capability: r3_supervisor_hosted_verification
+    status: OBSERVED
+    observed_at: 2026-10-07
+    trigger: Sentinella inspection of PR 113 hosted test coverage
+    verified_facts:
+      - Green checks on e068cfd did not invoke the five supervisor/progress regression modules.
+      - The scoped local regression command passed 24 tests in 12.41 seconds.
+    failure_modes:
+      - inferring subsystem coverage from a successful general workflow
+      - counting INFO on stderr as a runtime error solely from Railway severity
+      - using latest SKIPPED deployment metadata as the active deployment state
+    canonical_short_path:
+      - inspect exact-head workflow commands and job steps
+      - reuse R3 RRR Control for supervisor and progress regressions
+      - verify the named hosted step on the exact pushed head
+      - retain separate real-volume recovery and Railway sleep gates
+    verification:
+      - paths and pytest command include all five regression modules
+      - no continue-on-error or masked nonzero exit
+      - hosted step conclusion must be read back before claiming success
+    provenance:
+      - PR 113
+      - GitHub Test Runner run 37278732980
+      - docs/R3_SYNC_PROGRESS_CANDIDATE_20261005.md
+      - docs/evidenze/R3_SUPERVISOR_CI_CANDIDATE_20261007.jsonl
   - id: RL-2026-10-05-PROCESS-NAMESPACE-001
     capability: supervisor_orphan_cleanup_verification
     status: CANDIDATE
@@ -631,3 +656,31 @@ lessons:
     provenance:
       - "docs/R3_EVOLUTION_FINITE_METRICS_20261007.md"
       - "docs/evidenze/R3_EVOLUTION_FINITE_20261007.json"
+
+
+  - id: RL-2026-11-05-FROZEN-PLAN-001
+    capability: controlled_benchmark_plan_integrity
+    status: CANDIDATE
+    observed_at: 2026-11-05
+    trigger: Reuse R3-019 controlled plans or packaging CI failure controls
+    verified_facts:
+      - "Baseline accepted seven mutated or digest-less plans; candidate rejects all before provider callbacks."
+      - "The valid four-condition repeated-run control is preserved."
+      - "R3-020 returns HOLD: development fixtures are not independent held-out evidence."
+    failure_modes:
+      - "Recording a plan hash without checking it before execution."
+      - "Hashing a different file read than the dataset scored."
+      - "Selecting the first blocking CI step while stubbing a different executable."
+    canonical_short_path:
+      - "Run tests/test_benchmark_controlled.py and tests/test_runtime_requirements.py."
+      - "Use one dataset snapshot and an isolated validated plan before provider callbacks."
+    preconditions:
+      - "Same-case baseline/candidate comparison, plus valid-run control."
+    verification:
+      - "Changed plan rejection precedes all provider factory calls."
+      - "Audit and build controls propagate the injected failure independently."
+    cleanup:
+      - "No live provider calls or automatic promotion; preserve prior evidence."
+    provenance:
+      - "docs/R3_FROZEN_PLAN_AUDIT_20261105.md"
+      - "docs/evidenze/R3_FROZEN_PLAN_20261105.json"

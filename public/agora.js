@@ -4,7 +4,9 @@
   const $ = id => document.getElementById(id);
   const tg = window.Telegram?.WebApp;
   let busy = false, feedBusy = false, portfolioBusy = false, toastTimer, snapshotRevision;
-  let owner = false, cookieOwner = false, currentRecord;
+  let owner = false, cookieOwner = false, currentRecord, recoveryTimer, selectionVersion = 0, recoveryAttempts = 0, historyPending = false;
+  const pending = record => ['in_corso', 'in_attesa_pc', 'in_esecuzione'].includes(record?.stato);
+  const canActivateOnda = record => Boolean(record?.risultato && typeof record.comando === 'string' && record.comando.trim().toLowerCase().replace(/\s+/g, ' ') === '/consiglio attiva onda');
   const requestKey = 'agora.last.request.v1';
   const headers = {'Content-Type': 'application/json', 'X-Agora': '1'};
   const signed = body => ({...body, initData: tg?.initData || ''});
@@ -26,34 +28,79 @@
     try { if (value) sessionStorage.setItem(requestKey, value); return sessionStorage.getItem(requestKey); } catch (_) { return null; }
   }
   function accessState(value) {
-    owner = value; $('owner-form').hidden = value; $('owner-logout').hidden = !value || !cookieOwner;
+    if (!value) { clearTimeout(recoveryTimer); selectionVersion++; }
+    owner = value; if (value) { try { sessionStorage.setItem('raffaello.private.session.v1', '1'); } catch (_) {} }
+    $('owner-form').hidden = value; $('owner-logout').hidden = !value || !cookieOwner;
     $('owner-status').textContent = value ? 'Accesso privato attivo. Le risposte si aprono qui; Telegram è una copia facoltativa.' : 'Accedi con la password dell’archivio privato per eseguire i comandi dal browser.';
   }
   function renderResult(record) {
+    const wasPending = currentRecord?.id === record.id && pending(currentRecord);
     currentRecord = record;
+    if (wasPending && !pending(record)) refreshHistory();
+    clearTimeout(recoveryTimer);
     const result = record.risultato;
     $('result-text').textContent = result?.testo || record.errore || 'Esecuzione in corso. Il risultato non è ancora disponibile.';
     $('result-meta').textContent = dateLabel(record.data) + ' · ' + record.comando + ' · ' + record.stato + (record.telegram_richiesto ? (record.telegram_inviato ? ' · copia consegnata su Telegram' : ' · copia Telegram non confermata') : '') + (result?.note?.length ? '\n' + result.note.join('\n') : '');
     $('result-download').hidden = !result;
-    $('request-recover').hidden = record.stato !== 'in_corso';
-    if (record.stato === 'in_corso') showToast('Comando in corso. Puoi recuperare il risultato senza inviarlo di nuovo.', 'pending');
+    $('request-recover').hidden = !pending(record);
+    $('onda-execute').hidden = !canActivateOnda(record);
+    if (pending(record)) {
+      showToast(record.stato === 'in_attesa_pc' ? 'Richiesta conservata. Il PC la riceve al prossimo controllo, entro cinque minuti quando è connesso.' : 'Comando in corso. La ricevuta si aggiorna automaticamente.', 'pending');
+      if (record.onda && owner && document.visibilityState !== 'hidden') recoveryTimer = setTimeout(() => recover(record.id), 5000);
+    }
     else showToast(record.stato === 'completato' ? 'Risultato ricevuto dal server e archiviato. È leggibile qui.' : record.stato === 'parziale' ? 'Risultato parziale archiviato. Leggi quali risposte sono disponibili.' : 'Il comando non è riuscito. Leggi il dettaglio e conserva la domanda.', record.stato === 'completato' ? 'received' : 'error');
+  }
+  function deepenRecord(record) {
+    if (!window.Approfondimento || !record) return;
+    const result = record.risultato || {};
+    const onda = result.dati?.onda || null;
+    const proof = onda?.proof || null;
+    const proofLines = proof ? [
+      proof.pid ? 'Processo verificato: ' + proof.pid : '',
+      Array.isArray(proof.agenti_operativi) ? 'Agenti operativi: ' + proof.agenti_operativi.join(', ') : '',
+      proof.verificato_alle_utc ? 'Verificato: ' + dateLabel(proof.verificato_alle_utc) : '',
+      proof.rapporto?.compiti ? 'Compiti: ' + Object.entries(proof.rapporto.compiti).map(([k, v]) => k.toLowerCase().replace('_', ' ') + ' ' + v).join(', ') : '',
+      proof.rapporto?.attivo_da_ore != null ? 'Attiva da ' + proof.rapporto.attivo_da_ore + ' ore' : '',
+    ] : [];
+    window.Approfondimento.open({
+      titolo: record.comando, sopratitolo: dateLabel(record.data) + ' · ' + record.stato,
+      sezioni: [
+        {titolo: 'Risultato', testo: result.testo || record.errore || (pending(record) ? 'In attesa: la ricevuta si aggiorna da sola.' : '')},
+        {titolo: 'Note', elenco: result.note || []},
+        {titolo: 'Prova dal PC (ONDA)', elenco: proofLines},
+        {titolo: 'Esito ONDA', testo: onda ? [onda.codice, onda.verificato ? 'verificato' : 'non verificato'].filter(Boolean).join(' · ') : ''},
+        {titolo: 'Telegram', testo: record.telegram_richiesto ? (record.telegram_inviato ? 'Copia consegnata su Telegram.' : 'Copia Telegram non confermata.') : ''},
+        {titolo: 'Identificativo', testo: record.id},
+      ]});
   }
   async function recover(id = localId()) {
     if (!id || !owner) return;
-    try { const data = await api('/api/agora/richieste/' + id, {}); renderResult(data.richiesta); }
-    catch (error) { showToast('Recupero non riuscito: ' + error.message, 'error'); }
+    const version = ++selectionVersion;
+    clearTimeout(recoveryTimer);
+    try {
+      const data = await api('/api/agora/richieste/' + id, {});
+      if (version !== selectionVersion || !owner) return;
+      recoveryAttempts = 0; renderResult(data.richiesta);
+    } catch (error) {
+      if (version !== selectionVersion || !owner) return;
+      showToast('Recupero non riuscito: ' + error.message + '. Il risultato resta in archivio.', 'error');
+      if (currentRecord?.id === id && currentRecord?.onda && pending(currentRecord) && document.visibilityState !== 'hidden') {
+        recoveryAttempts++;
+        recoveryTimer = setTimeout(() => recover(id), Math.min(60000, 5000 * (2 ** Math.min(recoveryAttempts, 4))));
+      }
+    }
   }
   async function refreshHistory() {
     if (!owner) { $('history-status').textContent = 'Accedi per consultare la cronologia privata.'; return; }
     try {
       const data = await api('/api/agora/history', {});
+      historyPending = data.richieste.some(pending);
       $('command-history').replaceChildren(...data.richieste.map(item => {
         const button = document.createElement('button'); button.type = 'button'; button.className = 'history-button';
         button.textContent = dateLabel(item.data) + ' · ' + item.comando + ' · ' + item.stato;
-        button.addEventListener('click', () => recover(item.id)); return button;
+        button.addEventListener('click', async () => { await recover(item.id); if (currentRecord?.id === item.id) deepenRecord(currentRecord); }); return button;
       }));
-      $('history-status').textContent = data.richieste.length + ' richieste recenti. Risultati conservati per ' + data.conservazione_giorni + ' giorni nell’archivio privato del sito.';
+      $('history-status').textContent = data.richieste.length + ' richieste recenti. Risultati conservati per ' + data.conservazione_giorni + ' giorni nell’archivio privato del sito.' + (historyPending ? ' Aggiornamento automatico finché ci sono richieste in attesa.' : '');
     } catch (error) { $('history-status').textContent = 'Cronologia non disponibile: ' + error.message; }
   }
   async function initializeOwner() {
@@ -80,7 +127,7 @@
     $('consilioInput').readOnly = value;
     $('owner-logout').disabled = value;
   }
-  async function sendCmd(command) {
+  async function sendCmd(command, reference) {
     if (busy) return {sent: false, pending: true};
     if (!owner) {
       showToast('Accedi all’area privata del sito per eseguire il comando. Non è stato inviato alcun comando.'); $('owner-password').focus();
@@ -88,17 +135,21 @@
     }
     lock(true); showToast('Esecuzione in corso. Il risultato apparirà qui.', 'pending');
     const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, '0')).join('');
+    const version = ++selectionVersion;
+    clearTimeout(recoveryTimer); recoveryAttempts = 0;
     localId(id); $('request-recover').hidden = false;
     const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 180000);
     try {
-      const data = await api('/api/agora', {comando: command, id, telegram: $('telegram-copy').checked}, 'POST', controller.signal);
+      const data = await api('/api/agora', {comando: command, id, telegram: command.startsWith('/onda ') || command.startsWith('/raffaello ') ? false : $('telegram-copy').checked, ...(reference ? {riferimento: reference} : {})}, 'POST', controller.signal);
+      if (version !== selectionVersion || !owner) return {sent: data.richiesta?.stato === 'completato'};
       if (!data.richiesta || !data.richiesta.risultato || !['completato', 'parziale', 'errore'].includes(data.richiesta.stato)) {
-        if (data.richiesta?.stato === 'in_corso') { renderResult(data.richiesta); return {sent: false, pending: true}; }
+        if (pending(data.richiesta)) { renderResult(data.richiesta); return {sent: false, pending: true}; }
         throw new Error(data.richiesta?.errore || 'Il server non ha restituito un risultato.');
       }
       renderResult(data.richiesta); await refreshHistory();
       return {sent: data.richiesta.stato === 'completato'};
     } catch (error) {
+      if (version !== selectionVersion || !owner) return {sent: false};
       showToast(error.name === 'AbortError'
         ? 'Conferma non ricevuta in tempo. Il comando potrebbe essere arrivato: premi Recupera l’ultima richiesta o apri la cronologia. La domanda resta qui.'
         : 'Invio non confermato: ' + (error.message || 'rete non disponibile') + '. La domanda resta qui.', 'error');
@@ -116,7 +167,7 @@
     if (busy) return;
     const input = $('consilioInput'), question = input.value.trim();
     if (!question) { showToast('Scrivi la questione su cui deliberare.'); input.focus(); return; }
-    const result = await sendCmd('/consiglio ' + question);
+    const result = await sendCmd(question.startsWith('/raffaello ') ? question : '/consiglio ' + question);
     if (result.sent) {
       if (input.value.trim() === question) {
         input.value = ''; $('consilioWrap').classList.remove('visible');
@@ -196,7 +247,7 @@
     finally { $('owner-login').disabled = false; }
   });
   $('owner-logout').addEventListener('click', async () => {
-    try { await api('/api/agora/session', {}, 'DELETE'); cookieOwner = false; accessState(false); currentRecord = null; $('result-text').textContent = ''; $('result-meta').textContent = ''; $('command-history').replaceChildren(); $('result-download').hidden = true; }
+    try { await api('/api/agora/session', {}, 'DELETE'); try { sessionStorage.removeItem('raffaello.private.session.v1'); } catch (_) {} cookieOwner = false; accessState(false); clearTimeout(recoveryTimer); currentRecord = null; $('onda-execute').hidden = true; $('result-text').textContent = ''; $('result-meta').textContent = ''; $('command-history').replaceChildren(); $('result-download').hidden = true; }
     catch (error) { $('owner-status').textContent = error.message; }
   });
   $('result-download').addEventListener('click', () => {
@@ -204,10 +255,16 @@
     const url = URL.createObjectURL(new Blob([JSON.stringify(currentRecord, null, 2)], {type: 'application/json'}));
     const anchor = document.createElement('a'); anchor.href = url; anchor.download = 'agora-' + currentRecord.id + '.json'; anchor.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
+  $('onda-execute').addEventListener('click', () => {
+    if (canActivateOnda(currentRecord)) sendCmd('/onda attiva', currentRecord.id);
+  });
   $('request-recover').addEventListener('click', () => recover());
+  $('result-text').addEventListener('click', () => { if (currentRecord) deepenRecord(currentRecord); });
   $('history-refresh').addEventListener('click', refreshHistory); initializeOwner();
   $('consilioInput').addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); inviaConsiglio(); } });
   $('activity-refresh').addEventListener('click', () => { refreshActivity(); refreshPortfolio(); }); renderPortfolio(); refreshActivity();
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refreshActivity(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { refreshActivity(); if (owner) refreshHistory(); if (owner && currentRecord?.onda && pending(currentRecord)) recover(currentRecord.id); } });
   setInterval(() => { if (document.visibilityState !== 'hidden') refreshActivity(); }, 60000);
+  // The archive follows pending receipts on its own: the PC answers within five minutes.
+  setInterval(() => { if (owner && historyPending && document.visibilityState !== 'hidden') refreshHistory(); }, 20000);
 })();

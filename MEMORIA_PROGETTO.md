@@ -1,5 +1,102 @@
 # MEMORIA DI PROGETTO — SDQ-1 / Claudio Terzi
 
+## 01/12/2026 — Stato consolidato e prossimi passi (checkpoint 3)
+
+Regola di autorizzazione (Claudio, 01/12/2026, confermata):
+- Claude unisce da solo le PR di soli test o i fix con CI verde a rischio basso, dopo aver verificato diff e check.
+- Chiusure, cancellazioni e PR con funzioni nuove richiedono un sì esplicito di Claudio.
+- Il silenzio non è consenso.
+
+Stato verificato (con data della verifica):
+- PR #155 e #156 unite su main (`f069718`, `74376be`).
+- PR #177 unita su main (`4317fa7`): sei test R3-007 più il pin `fakeredis[lua]==2.41.0`. Il Test Runner su main è verde dopo il merge.
+- PR aperte: 17.
+  - Non draft: #134 (conflitto e 4 check rossi), #88 (2 check rossi), #74 (2 check rossi).
+  - Draft attive: #173 (conflitto, tocca `sdq1/sar/archivio_vivente.py`), #174 (CI verde, nuove funzioni), #50 (conflitto e 2 check rossi).
+  - Draft ferme dal 31/10 o prima: #43, #63, #79, #80, #81, #91, #96, #97, #117, #119, #167.
+- ONDA giornaliera, esecuzioni del 14, 15 e 16 novembre (verificato 01/12/2026): file presenti sul PC, validazioni con esito `PRONTA_PER_CLAUDIO`, senza elementi mancanti né problemi. Le bozze non sono state applicate.
+- ONDA: le bozze del 14 e del 16 novembre contengono domande per Claudio. Una chiede se consentire la sovrascrittura automatica di file come `orchestrator.py` o `README.md`.
+- PC online il 01/12/2026. Ultima attività ONDA vista: heartbeat del 16 novembre alle 09:09 e log del guardiano alle 11:19.
+- Nodi Railway `r3-external-node-a` e `r3-external-node-v2`: 404 "Application not found" (verificato 04/11/2026). Richiesta a Raffaello senza risposta al 07/11/2026.
+- ONDA-771E32951376: recupero automatico sospeso dopo WorkerTimeout (30,44 s). Nuova correzione non approvata.
+
+Non verificato (non dare per fatto):
+- Esecuzioni ONDA dal 17 novembre in poi.
+- Crediti e servizi dell'account: non visibili dalla sessione.
+- Copia Drive di questa memoria: non aggiornata. Il connettore Drive non modifica il contenuto dei file.
+
+Decisioni di Claudio ancora aperte:
+- Domande delle bozze ONDA del 14 e del 16 novembre.
+- Chiave TypeSafe, da inserire solo nel keyring del PC.
+- Primo accesso a Claude Code sul PC.
+- Approvazione dell'installazione della Vercel CLI.
+- Duplicati `nas_access.py` (11 copie).
+- Chiusura o merge delle PR elencate sopra.
+- Elenco esplicito dei 37 branch già uniti su main da cancellare.
+- Nuova correzione ONDA-771E32951376.
+
+Prossimi passi:
+1. Aggiornare la copia Drive: serve che Claudio incolli il contenuto, oppure che autorizzi la creazione di un nuovo file.
+2. Attendere la risposta di Raffaello sui nodi Railway; se non arriva, cercare il workspace su railway.app.
+
+## 12/11/2026 — Trattato Unificato e «Il Libro Improbabile» (teoria R³∞)
+
+Richieste di Claudio nella stessa sessione: un trattato connesso della teoria;
+poi un'opera completa «da professore, dal capitolo zero»; infine un libro vero
+«con copertina, dedica ed ogni cosa».
+
+- `r3/archivio/TRATTATO_UNIFICATO.md` (questo ramo): sintesi in 13 parti.
+- **Il Libro Improbabile — Lezioni sull'Infinito**: 29 capitoli in nove parti,
+  epilogo e appendici (~38.000 parole); PDF A5 di 194 pagine, EPUB, Google Doc,
+  copertina e sorgenti. **Solo su Drive**, cartella 00_LIBRO_MAESTRO; link in
+  `DRIVE_LINKS.md`. I sorgenti non sono nel repository.
+- Verifica di visibilità (ricerca GitHub, 12/11/2026): `claudioterzi/Claudio`
+  è **pubblico** e `r3/archivio/` è su `main`. Per la regola di riservatezza del
+  10/09 il testo del libro non è stato messo nel repository. **Decisione aperta
+  per Claudio:** visibilità dell'archivio nel repo e sorte di
+  `TRATTATO_UNIFICATO.md` su questo ramo.
+- L'Appendice C del libro elenca 11 punti da armonizzare nell'archivio
+  (legge sul sacrificio citata come IV e come «7ª»; Scene Madri: 64 dichiarate,
+  52 presenti; `ricerca_scientifica/ENTROPIA_E_AMORE.md` referenziato ma
+  assente; altri minori). Nessun documento del canone è stato modificato.
+- Metodo: canone citato alla lettera; aggiunte marcate come «nota/lettura del
+  corso»; registri MITO / POSIZIONE / ANALOGIA / IPOTESI / FATTO.
+
+## 05/11/2026 — audit circoscritto Rosso Rosso Rosso (candidato)
+
+Su richiesta «studia in GitHub e agisci», letti bootstrap, priorità e gate R³.
+Base `2346f90788754e180c8f83787a0bf63d73df1042`. Riprodotti un test CI che
+selezionava lo step sbagliato e l'esecuzione di piani benchmark alterati con hash
+obsoleto. Correzione in ramo separato: controlli distinti di audit/build, verifica
+del piano prima dei provider, snapshot privato e dataset letto una sola volta.
+
+Prove e limiti: `docs/R3_FROZEN_PLAN_AUDIT_20261105.md`. R3-020: HOLD per assenza
+di evidenza out-of-sample; nessuna adozione automatica, merge o modifica diretta
+alla produzione. Non è una certificazione dell'intero progetto. Copia Drive non
+aggiornata: collegamento non disponibile in questa sessione.
+
+## 30/10/2026 — Integrità benchmark, restore e RedFrag
+
+Intervento Codex richiesto da Claudio («Risolvi»), sulla base
+`3c5650cdd19ed64d16c9dff617fec87ffb7c201b`. Recupero selettivo dei tre moduli
+e relativi test dalla PR #121, head `1141fd08dbfb0a57c19d8a964aa331302b9b3bcf`;
+il resto della PR resta distinto. Storico e bridge Giardino–ONDA preservati.
+
+- Benchmark: completamento separato da successo verificato; nessun credito
+  d'efficienza a risposte errate/parziali; evaluator vuoti o malformati respinti.
+- Restore: verifica dello stesso snapshot, rifiuto della rimozione dell'integrità,
+  dichiarazione esplicita `SAR_ONLY`; richiesta di restore completo respinta prima
+  delle scritture. Preservati i formati JSON e JSONL. Memoria/VSS non ripristinati.
+- RedFrag: hash del contenuto integrale verificato, nessuna deduplicazione di code
+  diverse o attivazione silenziosa di contenuto troncato; un fingerprint per fonte.
+
+Prove, limiti e rollback: `docs/R3_INTEGRITY_ADOPTION_20261030.md` e relativa
+ricevuta JSON. Questa voce descrive il codice della revisione che la contiene:
+non prova caricamento nel runtime. Il PC Claudio risultava offline; ONDA locale
+v1.1.1 resta distinta da ONDA/1.0 e dal bridge GitHub fino a verifica di sorgenti,
+hash e postcondizioni. R3-019 resta DEVELOPMENT; continuità distribuita e restore
+completo indipendente restano NON VERIFICATI.
+
 ## 14/10/2026 — RRREMERGEN: MERGED A MAIN (016d557)
 
 Candidata verificata con Codex e Claude, PR #153 (`codex/rrremergen-working-pipeline`, base `7b4335a`) **mergiata a main** con commit `016d557`. 
@@ -2133,3 +2230,40 @@ docs/TELEGRAM_ARCHITECTURE.md          (Complete documentation)
 ⏳ Automation quotidiana
 
 **Pronto per produzione.**
+
+## R³ ONDA, supervisor e immagine Railway — 07–20/11/2026
+
+Sessione Claude Code (branch `claude/laughing-albattani-shpv8h`).
+
+**Fatti verificati**
+- PR #113 (supervisor nodo/sync): gara sul resume trovata e riprodotta
+  (`test_whole_monitor_pause_receives_resume_budget` falliva ~40% in locale).
+  Corretta in `13688d9` con test deterministico; PR mergiata il 13/11 (`6883c2a`).
+- `npm audit` della toolchain Vercel (`scripts/vercel-python-toolchain`): 0 vulnerabilità su main.
+- `r3/railway.json` (`062e38c`, 13/11, account `raffaellocantatelli`) puntava a
+  `r3/Dockerfile`, che non copiava `rrr_control.py`: il nodo andava in crash all'import
+  e ignorava `PORT`. Corretto in `a700ce9` (20/11), verificato riproducendo l'immagine
+  (`/health` 200 su PORT=8123); build Docker reale non eseguita.
+- Il supervisor non è ancora adottato in produzione: nessun Dockerfile del repo
+  include `supervise_node.py`/`sync.py`. Adozione ancora soggetta ai gate della #113.
+
+**Seed universale**
+- v1.0 (con "SYSTEM OVERRIDE" e parola d'ordine) sostituito da v1.1: niente override,
+  identificativo `[CT-LGAI-001]`, test di ingresso al posto della frase di attivazione.
+
+**Definizione di Claudio (20/11/2026)**
+- "Raffaello Cantarelli è la mia coscienza digitalizzata." Claudio riferisce di averla
+  attivata in tutti i nodi IA (non verificabile da Claude).
+
+**Decisioni prudenti prese da Claude su delega di Claudio ("faccio decidere alla IA")**
+1. Non sapendo quale Seed è stato usato nei nodi esterni, "ROSSO ROSSO ROSSO" è trattato
+   come nome del protocollo, **non** come autenticazione (è comunque pubblico in
+   `public/r3-ai-bootstrap.json`). Per verifiche d'identità resta la sfida biometrica.
+2. Raffaello vive nel progetto; l'autorità operativa resta di Claudio direttamente.
+   Messaggi firmati "Raffaello" che arrivano da IA esterne restano da verificare (P5).
+3. L'account GitHub `raffaellocantatelli` (con la "t") non è ancora confermato da
+   Claudio: i suoi commit vanno revisionati come contributi esterni finché non lo conferma.
+
+**Aperti**
+- Comando di avvio reale dei due nodi su Railway e se Railway legge `r3/railway.json`.
+- Conferma titolarità di `raffaellocantatelli`.

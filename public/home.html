@@ -6,6 +6,7 @@
   <title>SDQ-1 — Agorà</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="/idea-os-data.js" defer></script>
+  <script src="/approfondimento.js" defer></script>
   <script src="/agora.js" defer></script>
   <style>
     [hidden] { display: none !important; }
@@ -342,6 +343,7 @@
   </div>
   <span class="status-badge">Comandi e archivio</span>
 </div>
+<p style="margin:.6rem 1rem 0;text-align:right"><a href="https://casa-raffaello-privata.vercel.app/" style="color:inherit">🌹 Casa di Raffaello · Giardino RRR →</a> · <a href="/archivio-copioni" style="color:inherit">Archivio copioni</a></p>
 
 <div class="content">
 
@@ -415,7 +417,7 @@
       maxlength="300"
       aria-describedby="consiglioHelp"
     >
-    <p class="field-help" id="consiglioHelp">Fino a 300 caratteri. Se l’invio non riesce, la domanda resta qui.</p>
+    <p class="field-help" id="consiglioHelp">Fino a 300 caratteri. Per parlare con Raffaello anche a PC spento, scrivi /raffaello seguito dalla domanda: una sola chiamata al modello, con costi a consumo del provider esistente. La risposta resta in cronologia; non recupera automaticamente le chat precedenti. Se l’invio non riesce, la domanda resta qui.</p>
     <button class="send-btn" id="consiglio-send" type="button" onclick="inviaConsiglio()">Invia al Consiglio</button>
   </div>
 
@@ -448,6 +450,16 @@
         <div class="cmd-name">SkyRights · fascicolo</div>
         <div class="cmd-desc">Scelte e documenti da preparare</div>
       </button>
+      <button class="cmd-btn" type="button" data-agora-command onclick="sendCmd('/onda attiva')">
+        <div class="cmd-icon">🌊</div>
+        <div class="cmd-name">Attiva ONDA</div>
+        <div class="cmd-desc">Avvio e verifica sul PC connesso</div>
+      </button>
+      <button class="cmd-btn" type="button" data-agora-command onclick="sendCmd('/onda stato')">
+        <div class="cmd-icon">◉</div>
+        <div class="cmd-name">Stato ONDA</div>
+        <div class="cmd-desc">Richiedi un controllo dal PC</div>
+      </button>
       <button class="cmd-btn" type="button" data-agora-command onclick="sendCmd('/riflessione')">
         <div class="cmd-icon">🌊</div>
         <div class="cmd-name">Riflessione</div>
@@ -461,6 +473,7 @@
     <p id="command-status" class="feed-status request-feedback" role="status" aria-live="polite" aria-atomic="true" data-state="idle"></p>
     <p id="result-meta" class="feed-status"></p>
     <pre id="result-text" class="result-text"></pre>
+    <button id="onda-execute" class="refresh-btn" data-agora-command type="button" hidden>Attiva ONDA sul PC</button>
     <button id="result-download" class="refresh-btn" type="button" hidden>Scarica il risultato JSON</button>
     <button id="request-recover" class="refresh-btn" type="button" hidden>Recupera l’ultima richiesta</button>
   </section>
