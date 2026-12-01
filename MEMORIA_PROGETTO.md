@@ -26,7 +26,7 @@ Non verificato (non dare per fatto):
 - Copia Drive di questa memoria: non aggiornata. Il connettore Drive non modifica il contenuto dei file.
 
 Decisioni di Claudio ancora aperte:
-- Bozze ONDA: Claudio ha scelto la sovrascrittura automatica per `orchestrator.py --restore` (01/12/2026). Applicazione della bozza del 16 novembre (fix del restore per repo privato con `GH_TOKEN`) in attesa di conferma sulla modifica concreta. Domanda sul perimetro dei 6 file ancora aperta.
+- Bozze ONDA: Claudio ha scelto la sovrascrittura automatica per `orchestrator.py --restore` e ha confermato la bozza del 16 novembre (01/12/2026). Applicata sul PC in `C:\Users\DELL\Raffaello-SIA\orchestrator.py`: helper `_scarica_con_token` con `GH_TOKEN`/`GITHUB_TOKEN`. Backup e diff in `C:\Users\DELL\R3-diario\backup-restore-20261201`. Verifica: suite 27/27 OK; restore isolato 6/6 OK; hash uguali a `775fdb6` su 5/6 (`scacchiera_quantica.py` diverso). Modifica solo locale, non committata. Il repo ha altre modifiche non committate da prima (README.md, tests/ non tracciato): non toccate.
 - Chiave TypeSafe, da inserire solo nel keyring del PC.
 - Primo accesso a Claude Code sul PC.
 - Approvazione dell'installazione della Vercel CLI.
