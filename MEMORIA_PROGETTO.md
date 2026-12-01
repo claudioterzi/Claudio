@@ -26,7 +26,7 @@ Non verificato (non dare per fatto):
 - Copia Drive di questa memoria: non aggiornata. Il connettore Drive non modifica il contenuto dei file.
 
 Decisioni di Claudio ancora aperte:
-- Domande delle bozze ONDA del 14 e del 16 novembre.
+- Bozze ONDA: Claudio ha scelto la sovrascrittura automatica per `orchestrator.py --restore` (01/12/2026). Applicazione della bozza del 16 novembre (fix del restore per repo privato con `GH_TOKEN`) in attesa di conferma sulla modifica concreta. Domanda sul perimetro dei 6 file ancora aperta.
 - Chiave TypeSafe, da inserire solo nel keyring del PC.
 - Primo accesso a Claude Code sul PC.
 - Approvazione dell'installazione della Vercel CLI.
