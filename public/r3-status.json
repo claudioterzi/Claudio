@@ -1,12 +1,12 @@
 {
   "schema": "r3-public-status-v1",
-  "generated_at": "2026-11-30T18:21:00.258972+00:00",
+  "generated_at": "2026-12-02T01:11:15.105381+00:00",
   "source": "repository-derived",
-  "commit": "08a9de3606194f8df7b1cbd309f40fdc932cb032",
+  "commit": "c3ccb0e3564c9c1bc1c9fe1c005b786e8cca6265",
   "heartbeat": {
-    "last_daily": "2026-11-30",
+    "last_daily": "2026-12-02",
     "gap_days": 0,
-    "source_file": "output/daily_2026-11-30.txt"
+    "source_file": "output/daily_2026-12-02.txt"
   },
   "hypotheses": {
     "total": 6,
