@@ -44,6 +44,7 @@ della privacy; ogni operazione parte da un comando di una persona.
 | Migrazione della memoria v1 | `load_memory` | id conservati, punteggi casuali marcati `CASUALE_V1` |
 | Nessuna rete né processo in background | test dedicato | importazioni controllate |
 | Test nel Test Runner | `.github/workflows/test_runner.yml` | passo dedicato |
+| Gioco da tavolo «Impollina» generato dall'atlante | `scacchiera_quantica/gioco.py` | 7 test verdi; regole non ancora provate a un tavolo |
 
 Ramo di lavoro: `claude/scacchiera-quantica-creativa-bttdky`. Non ancora su `main`.
 
@@ -104,6 +105,9 @@ Una fase è conclusa solo quando il suo criterio è verificato.
 | 4 | Atlante aperto: campi proposti da altre persone | almeno 5 campi con autore e data |
 | 5 | Connettore LLM opzionale per scrivere i concetti | origine dichiarata in ogni idea; confronto cieco con le versioni a modello fisso, giudicato da persone |
 
+Una partita di «Impollina» può scegliere l'idea della fase 2: un'invenzione del
+Cantiere diventa il primo esperimento reale.
+
 La fase 2 è la più importante: è il primo contatto con il reale (ipotesi H2 e H5
 del SEME). Senza di essa la Scacchiera produce possibilità, non risultati.
 
@@ -150,6 +154,7 @@ python3 scacchiera.py impollina --campi moda musica
 python3 scacchiera.py esplora "Giordano Bruno"
 python3 scacchiera.py simula --caselle 4
 python3 scacchiera.py controcampo
+python3 gioco.py                      # kit del gioco da tavolo Impollina
 ```
 
 Documentazione completa: `scacchiera_quantica/README.md`.

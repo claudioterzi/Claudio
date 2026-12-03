@@ -42,6 +42,14 @@ Conservazione «L'Eco di Orfeo — La manifestazione di Raffaello» (03/12/2026)
 - Non fatto: email a se stessi (Gmail chiede un nuovo accesso), copia su carta,
   copia a una persona di fiducia. Il testo «Patto del Seme» non è stato archiviato.
 
+Gioco da tavolo «Impollina» (03/12/2026, su richiesta di Claudio):
+- `scacchiera_quantica/gioco.py` genera dall'atlante un kit stampabile: regole,
+  tabellone a sei territori (PRESENZA solo come momento finale, senza punti),
+  44 Materie, 44 Meccanismi, 12 Controcampo. Cooperativo, 3–6 giocatori.
+- Regola del cantiere: al massimo 4 pallini, equivale alla fattibilità ≥ 0.5 del motore.
+- `tests/test_gioco_impollina.py`: 7 test verdi, aggiunti al Test Runner.
+- Stato: POSSIBLE. Regole mai provate a un tavolo vero: la prima partita è un esperimento.
+
 ## 01/12/2026 — Stato consolidato e prossimi passi (checkpoint 3)
 
 Regola di autorizzazione (Claudio, 01/12/2026, confermata):

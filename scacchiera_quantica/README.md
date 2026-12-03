@@ -109,10 +109,31 @@ La persona può:
   gli stessi id.
 - "Quantica" è un nome concettuale: non implica calcolo quantistico.
 
+## Gioco da tavolo: Impollina
+
+`gioco.py` trasforma l'atlante in un gioco da tavolo cooperativo per 3–6
+persone (30–45 minuti): 44 carte Materia, 44 carte Meccanismo, 12 carte
+Controcampo e un tabellone con i sei territori, PRESENZA compresa.
+
+```bash
+python3 gioco.py                 # scrive gioco_impollina.html: regole, tabellone, carte da stampare
+```
+
+Ogni turno è un'impollinazione giocata a voce: una materia di un campo, il
+meccanismo di un altro, 30 secondi per raccontarla, una domanda contraria, e il
+tavolo sceglie il territorio. La regola del cantiere (al massimo 4 pallini)
+coincide con la fattibilità stimata dal motore (≥ 0.5). Si vince insieme solo se
+il tabellone resta vario: tante invenzioni nel Cantiere quanti giocatori,
+almeno una nel Non necessario, tutte e sei le famiglie. Un'invenzione del
+Cantiere può diventare il primo esperimento reale della fase 2.
+
+Il file HTML è generato e non viene versionato; aggiungendo un campo
+all'atlante il gioco riceve nuove carte.
+
 ## Test
 
 ```bash
-python -m unittest tests.test_scacchiera_quantica -v
+python -m unittest tests.test_scacchiera_quantica tests.test_gioco_impollina -v
 ```
 
 ## Evoluzioni possibili

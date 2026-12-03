@@ -111,3 +111,5 @@ R3_PRIVATE_*
 !public/opera/manifest.json
 !public/opera-corpus.json
 r3/logs/
+# Scacchiera Quantica: kit del gioco generato da gioco.py
+scacchiera_quantica/gioco_impollina.html
