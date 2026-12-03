@@ -49,6 +49,9 @@ Gioco da tavolo «Impollina» (03/12/2026, su richiesta di Claudio):
 - Regola del cantiere: al massimo 4 pallini, equivale alla fattibilità ≥ 0.5 del motore.
 - `tests/test_gioco_impollina.py`: 7 test verdi, aggiunti al Test Runner.
 - Stato: POSSIBLE. Regole mai provate a un tavolo vero: la prima partita è un esperimento.
+- Brief grafico «Edizione Neon» per un'altra IA (stile cyberpunk): `scacchiera_quantica/brief_grafico.py`
+  genera `BRIEF_GRAFICO_IMPOLLINA_CYBERPUNK.md` (palette, font, misure, prompt, 100 carte con codice)
+  e il JSON dei dati. Tavola di stile pubblicata come artifact privato. 4 test in più.
 
 ## 01/12/2026 — Stato consolidato e prossimi passi (checkpoint 3)
 

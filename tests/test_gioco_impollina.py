@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from scacchiera_quantica import brief_grafico as bg
 from scacchiera_quantica import gioco
 from scacchiera_quantica import scacchiera as sq
 
@@ -80,6 +81,39 @@ class GiocoImpollina(unittest.TestCase):
             testo = out.read_text(encoding="utf-8")
             self.assertTrue(testo.startswith("<!doctype html>"))
             self.assertIn("<title>Il gioco Impollina</title>", testo)
+
+
+class BriefGrafico(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.atlas = sq.load_atlas()
+
+    def test_il_brief_nel_repository_e_aggiornato(self):
+        self.assertEqual(bg.BRIEF.read_text(encoding="utf-8"), bg.brief(self.atlas))
+
+    def test_ogni_carta_compare_nel_brief_con_un_codice_unico(self):
+        testo = bg.brief(self.atlas)
+        carte = bg.carte(self.atlas)
+        codici = [c["codice"] for lista in carte.values() for c in lista]
+        self.assertEqual(len(codici), len(set(codici)))
+        self.assertEqual(len(codici), 100)
+        for c in carte["materia"] + carte["meccanismo"]:
+            self.assertIn(f"| {c['codice']} | {c['campo']} | {c['famiglia']} | {c['testo_stampato']} |", testo)
+        for c in carte["controcampo"]:
+            self.assertIn(c["testo"], testo)
+
+    def test_stile_completo(self):
+        self.assertEqual(set(bg.FAMIGLIE_NEON), set(gioco.FAMIGLIE))
+        self.assertEqual(set(bg.DISTRETTI), set(gioco.TERRITORI))
+        self.assertEqual(set(bg.GLIFI), set(self.atlas.campi))
+        self.assertEqual(set(bg.PROMPT_DISTRETTI), set(gioco.TERRITORI))
+        self.assertEqual(set(bg.PROMPT_MOTIVI), set(gioco.FAMIGLIE))
+
+    def test_dati_json_serializzabili(self):
+        import json
+        d = json.loads(json.dumps(bg.dati(self.atlas), ensure_ascii=False))
+        self.assertEqual(len(d["carte"]["materia"]), 44)
+        self.assertEqual(len(d["territori"]), 6)
 
 
 if __name__ == "__main__":

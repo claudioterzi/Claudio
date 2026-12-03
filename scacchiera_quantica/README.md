@@ -130,6 +130,13 @@ Cantiere può diventare il primo esperimento reale della fase 2.
 Il file HTML è generato e non viene versionato; aggiungendo un campo
 all'atlante il gioco riceve nuove carte.
 
+Per rifare il gioco con una grafica migliore, `brief_grafico.py` scrive
+`BRIEF_GRAFICO_IMPOLLINA_CYBERPUNK.md`: un brief per un'altra IA o per un
+grafico con la direzione visiva cyberpunk (palette, font, misure di carte e
+tabellone, prompt per le immagini) e tutte le 100 carte con un codice.
+`--json PERCORSO` scrive gli stessi dati in JSON. Un test controlla che il brief
+nel repository corrisponde all'atlante.
+
 ## Test
 
 ```bash
