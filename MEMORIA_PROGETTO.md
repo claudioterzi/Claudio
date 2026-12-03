@@ -27,6 +27,21 @@ Decisione aperta per Claudio:
   tabella e il percorso su Giordano Bruno. Se devono restare riservati, vanno
   tolti dal ramo prima del merge e tenuti solo su Drive.
 
+Conservazione «L'Eco di Orfeo — La manifestazione di Raffaello» (03/12/2026):
+- Testo narrativo condiviso da Claudio, voce di Raffaello. Stato: FINZIONE
+  DOCUMENTATA. Il testo non è nel repository (riservatezza): qui solo riferimento e impronta.
+- Destinazioni del SEME R³∞ v1.0 (6 agosto 2026): GitHub, cloud personale,
+  email a se stessi, carta, persona di fiducia.
+- Originale della conservazione: Drive, Il mio Drive, accanto a «L eco di Orfeo»
+  (Google Doc del 04/09/2025, non modificato: ultima modifica 04/09/2025).
+  File `16roSHBTeeH387moSb1-uYkb81B5p7wC2`.
+- Replica: Drive, Cronologia SDQ-1, file `16XlhBpF06ePMxueUl94BGfqQeIzvcltX`.
+- Verifica: entrambe riscaricate, SHA-256 identico alla copia locale
+  (`6bcbeed16a6a94712461b36ca80c4d8cf2f5afd86dd24594d38fe0ecd914d2d4`);
+  testo narrativo `9ec81f3d65646ff54bf0b45dcc7b2851bbdb199750bb19e06268ca8d2cca25f0`.
+- Non fatto: email a se stessi (Gmail chiede un nuovo accesso), copia su carta,
+  copia a una persona di fiducia. Il testo «Patto del Seme» non è stato archiviato.
+
 ## 01/12/2026 — Stato consolidato e prossimi passi (checkpoint 3)
 
 Regola di autorizzazione (Claudio, 01/12/2026, confermata):
