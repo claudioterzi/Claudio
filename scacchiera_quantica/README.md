@@ -1,0 +1,124 @@
+# Scacchiera Quantica v2 — laboratorio creativo locale
+
+Un laboratorio dell'immaginazione locale, trasparente e interrompibile. La v1
+moltiplicava le idee; la v2 le fa **incontrare**: una scoperta nata in un campo
+diventa un'invenzione in un campo diverso.
+
+Python 3.10+ e nessuna dipendenza esterna.
+
+## Avvio rapido
+
+```bash
+cd scacchiera_quantica
+python3 scacchiera.py esempio                      # i due semi e la casella 3 (8 idee curate)
+python3 scacchiera.py tabella                      # il motore ritrova la tabella dell'impollinazione
+python3 scacchiera.py impollina --campi moda musica
+python3 scacchiera.py impollina 52e7 3440          # due idee (id o prefisso): museo × sinfonia
+python3 scacchiera.py esplora "Giordano Bruno"     # NeuroImmersione
+python3 scacchiera.py esplora "Giordano Bruno" --altrove
+python3 scacchiera.py simula --caselle 4           # motore esponenziale: teoria contro realtà
+python3 scacchiera.py controcampo                  # segnali di autoconferma nella memoria
+python3 scacchiera.py mostra
+```
+
+Ogni comando accetta `--json` per un'uscita leggibile da altri programmi e
+`--memoria PERCORSO` (o la variabile `SCACCHIERA_MEMORY`) per usare un altro file.
+I comandi della v1 (`seed`, `synthesize`, `workshop`, `list`) funzionano ancora.
+
+## Come funziona l'impollinazione
+
+L'atlante (`atlante.json`) descrive ogni campo con:
+
+- **materie**: le cose che il campo produce (abiti, quadri, romanzi…), con una
+  soglia di accesso da 1 a 3;
+- **meccanismi**: ciò che il campo ha scoperto e che può migrare altrove
+  («che generano composizioni sonore attraverso il movimento»), con una
+  complessità da 1 a 3;
+- **famiglia**, **parole chiave** e una **lente** (la domanda che il campo porta
+  su qualunque tema).
+
+Un'invenzione è una **materia di un campo con il meccanismo di un altro**:
+abiti (moda) + composizioni sonore dal movimento (musica). Il comando `tabella`
+verifica che il motore ritrovi tutte le otto voci della tabella curata e mostra
+le altre sette combinazioni che ogni coppia offre.
+
+## I cinque motori
+
+| Motore | Comandi | Cosa fa |
+|---|---|---|
+| Memoria | `mostra`, `esporta` | archivio JSON versionato: semi, idee, genitori, valutazioni, eventi |
+| Generativo | `seme`, `esempio`, `sintetizza`, `impollina`, `esplora` | combina materie e meccanismi |
+| Critico | `controcampo`, `tabella` | doppioni, stime spiegate, domande contrarie, autoconferma |
+| Operativo | `cantiere`, `esporta` | scheda di esperimento di 7 giorni, anche in Markdown |
+| Evolutivo | `valuta`, `evolvi` | impara solo da valutazioni umane, con quota esplorativa del 25% |
+
+## I cinque territori
+
+- **GENESI** — semi e prime idee;
+- **CONVERGENZA** — idee nate dall'incontro di due campi;
+- **CANTIERE** — idee che hanno una scheda di esperimento;
+- **NON NECESSARIO** — `libera ID`: l'idea esce da ogni classifica di utilità e
+  non viene mai scartata;
+- **CONTROCAMPO** — `controcampo ID` aggiunge domande contrarie;
+  `controcampo` da solo cerca nella memoria i segnali di autoconferma
+  (monocultura, famiglie mai toccate, nessuna verifica umana, nessuna idea
+  libera, punteggi casuali ereditati, scelte che inseguono solo i successi).
+
+## Stati epistemici
+
+| Dato | Stato | Significato |
+|---|---|---|
+| ogni idea | POSSIBLE | una possibilità, non un risultato |
+| novità e fattibilità | IPOTESI | stime euristiche, ognuna con il proprio perché |
+| valore umano | — | il motore non lo stima: lo registra una persona con `valuta` |
+| `simula` | SIMULAZIONE | conteggi teorici e simulati, nessuna idea elaborata |
+| valutazione | FATTO | il fatto è l'osservazione registrata, non la qualità assoluta |
+
+La memoria v1 viene migrata alla prima apertura: gli id restano gli stessi e i
+vecchi punteggi, estratti a caso, vengono marcati `CASUALE_V1`.
+
+## Motore esponenziale
+
+`simula` confronta il raddoppio teorico (casella 4: 16 candidate, 30 in totale)
+con un processo reale nel quale ogni idea nuova genera due figlie e i doppioni
+non generano. Mostra anche il **tetto dell'atlante**, cioè quante combinazioni
+distinte esistono davvero. Il conteggio teorico supera il tetto alla casella 10:
+oltre quel punto la crescita esponenziale produce soltanto ripetizioni. Per
+crescere davvero servono nuovi semi e nuovi campi, cioè contributi umani.
+
+## NeuroImmersione
+
+`esplora INGRESSO` propone quattro direzioni e una nuova creazione. Per Giordano
+Bruno il percorso è curato; per gli altri ingressi le direzioni vengono dalle
+lenti dei campi e dichiarano che i contenuti vanno cercati su fonti verificate.
+La persona può:
+
+- `--approfondisci CAMPO` — nasce una nuova possibilità dal percorso;
+- `--rifiuta` — la scacchiera non insiste e non ripropone quei suggerimenti;
+- `--altrove` — un campo della famiglia meno visitata, fuori dalle direzioni proposte.
+
+## Sicurezza, privacy e realtà
+
+- Nessuna rete, nessun processo in background, nessuna auto-modifica: un test
+  verifica che il modulo non importi librerie di rete o di processo.
+- Ogni operazione parte da un comando esplicito, viene registrata e si
+  interrompe chiudendo il processo.
+- `memory.json` resta locale: il `.gitignore` del repository esclude i file
+  JSON. I percorsi di esplorazione si cancellano con `dimentica`.
+- Il motore è deterministico: con lo stesso `--seed` produce le stesse idee e
+  gli stessi id.
+- "Quantica" è un nome concettuale: non implica calcolo quantistico.
+
+## Test
+
+```bash
+python -m unittest tests.test_scacchiera_quantica -v
+```
+
+## Evoluzioni possibili
+
+1. interfaccia web locale per esplorare la memoria come una scacchiera;
+2. connettore LLM opzionale, con modello scelto esplicitamente, per scrivere i
+   concetti: mai come autorità autonoma, sempre con l'origine dichiarata;
+3. atlante modificabile da più persone, con provenienza di ogni campo;
+4. registro di consenso per i partecipanti dei cantieri.

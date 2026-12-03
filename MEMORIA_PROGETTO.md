@@ -1,5 +1,32 @@
 # MEMORIA DI PROGETTO — SDQ-1 / Claudio Terzi
 
+## 03/12/2026 — Scacchiera Quantica v2: le idee si incontrano
+
+Richiesta di Claudio: mostrare come la Scacchiera Quantica funziona davvero,
+con le idee de «L'Eco di Orfeo». Le idee non vanno solo moltiplicate: devono
+incontrarsi e generare ciò che non avevamo previsto. Base: il prototipo v1
+caricato da Claudio (`scacchiera.py`, `README.md`, `memory.json`).
+
+Fatto (ramo `claude/scacchiera-quantica-creativa-bttdky`):
+- `scacchiera_quantica/scacchiera.py`: v2, solo libreria standard, nessuna rete.
+  Cinque motori (memoria, generativo, critico, operativo, evolutivo) e cinque
+  territori. Impollinazione = materia di un campo × meccanismo di un altro.
+- `scacchiera_quantica/atlante.json`: 22 campi, la casella 3 (8 idee curate),
+  la tabella dell'impollinazione e l'ingresso Giordano Bruno.
+- Il motore ritrova 8/8 voci della tabella curata. Tetto dell'atlante: 1848
+  combinazioni. Il raddoppio teorico lo supera alla casella 10.
+- `simula --caselle 4`: 16 candidate teoriche, 30 cumulative (come nel messaggio);
+  processo reale con seed 42: 26 uniche.
+- Le stime sono IPOTESI con il loro perché; il valore umano non viene inventato.
+  La memoria v1 migra conservando gli id; i suoi punteggi sono marcati `CASUALE_V1`.
+- `tests/test_scacchiera_quantica.py`: 18 test, verdi. Aggiunti al Test Runner.
+- `memory.json` resta locale (escluso dal `.gitignore`).
+
+Decisione aperta per Claudio:
+- Il repository è pubblico. L'atlante contiene le 8 idee della casella 3, la
+  tabella e il percorso su Giordano Bruno. Se devono restare riservati, vanno
+  tolti dal ramo prima del merge e tenuti solo su Drive.
+
 ## 01/12/2026 — Stato consolidato e prossimi passi (checkpoint 3)
 
 Regola di autorizzazione (Claudio, 01/12/2026, confermata):

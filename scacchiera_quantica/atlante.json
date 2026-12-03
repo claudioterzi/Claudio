@@ -1,0 +1,287 @@
+{
+  "versione": 1,
+  "provenienza": {
+    "fonte": "messaggio di Claudio Terzi del 03/12/2026 (Scacchiera Quantica e L'Eco di Orfeo)",
+    "nota": "casella_3, tabella e ingressi sono curati da una persona. I campi sono un vocabolario iniziale: si possono correggere, ampliare o sostituire. Il motore combina ciò che trova qui e non sa nulla di più."
+  },
+  "semi_esempio": [
+    "un'intelligenza artificiale che crea senza uno scopo assegnato",
+    "un essere umano che desidera esplorare mondi impossibili"
+  ],
+  "forme": [
+    "un museo", "un musical", "una sinfonia", "un universo esplorabile", "un'accademia",
+    "una stanza", "un archivio vivente", "un laboratorio pubblico", "un rituale civico",
+    "un prototipo didattico", "un'opera partecipativa"
+  ],
+  "formati": [
+    "corso immersivo", "documentario", "podcast", "laboratorio filosofico", "mostra",
+    "gioco da tavolo", "passeggiata guidata", "spettacolo", "quaderno di esercizi"
+  ],
+  "campi": {
+    "musica": {
+      "famiglia": "arti",
+      "parole_chiave": ["musica", "suono", "suoni", "sinfonia", "melodia", "melodie", "musical", "note", "canzone"],
+      "lente": "che suono avrebbe, e quali silenzi conterrebbe?",
+      "materie": [{"nome": "composizioni", "soglia": 1}, {"nome": "sinfonie", "soglia": 2}],
+      "meccanismi": [
+        {"testo": "che generano composizioni sonore attraverso il movimento", "complessita": 2},
+        {"testo": "che costruiscono il senso con le pause e le note escluse", "complessita": 1}
+      ]
+    },
+    "moda": {
+      "famiglia": "quotidiano",
+      "parole_chiave": ["moda", "abito", "abiti", "tessuto", "tessuti", "indossare", "vestiti"],
+      "lente": "quali abiti, colori e tessuti ne racconterebbero l'essenza?",
+      "materie": [{"nome": "abiti", "soglia": 2}, {"nome": "tessuti", "soglia": 1}],
+      "meccanismi": [
+        {"testo": "che si adattano al corpo e all'umore di chi partecipa", "complessita": 2},
+        {"testo": "che rendono visibile un'identità senza bisogno di parole", "complessita": 1}
+      ]
+    },
+    "filosofia": {
+      "famiglia": "pensiero",
+      "parole_chiave": ["filosofia", "filosofo", "filosofi", "filosofiche", "pensiero", "concezioni", "conoscenza", "senso"],
+      "lente": "quale idea di realtà e di conoscenza presuppone?",
+      "materie": [{"nome": "dialoghi", "soglia": 1}, {"nome": "domande aperte", "soglia": 1}],
+      "meccanismi": [
+        {"testo": "che obbediscono alle diverse concezioni filosofiche", "complessita": 2},
+        {"testo": "che mettono alla prova le proprie premesse", "complessita": 1}
+      ]
+    },
+    "realtà virtuale": {
+      "famiglia": "tecnologie",
+      "parole_chiave": ["virtuale", "virtuali", "vr", "immersivo", "immersiva", "immersione", "mondi", "mondo", "universo", "universi"],
+      "lente": "come si potrebbe attraversare questo tema invece di studiarlo?",
+      "materie": [{"nome": "universi", "soglia": 3}, {"nome": "ambienti immersivi", "soglia": 3}],
+      "meccanismi": [
+        {"testo": "che si espandono in nuove regioni a ogni esplorazione", "complessita": 3},
+        {"testo": "che si attraversano con il corpo e non solo con lo sguardo", "complessita": 3}
+      ]
+    },
+    "teatro": {
+      "famiglia": "arti",
+      "parole_chiave": ["teatro", "scena", "scene", "spettacolo", "attore", "attori", "personaggi", "musical", "pubblico"],
+      "lente": "chi sarebbero i personaggi, e chi il pubblico?",
+      "materie": [{"nome": "personaggi", "soglia": 1}, {"nome": "spettacoli", "soglia": 2}],
+      "meccanismi": [
+        {"testo": "che cambiano a ogni replica secondo il pubblico", "complessita": 2},
+        {"testo": "che trasformano gli spettatori in coautori", "complessita": 2}
+      ]
+    },
+    "intelligenza artificiale": {
+      "famiglia": "tecnologie",
+      "parole_chiave": ["intelligenza", "artificiale", "ia", "ai", "algoritmo", "algoritmi", "modello"],
+      "lente": "che cosa potrebbe variare una macchina, e che cosa no?",
+      "materie": [{"nome": "assistenti generativi", "soglia": 2}, {"nome": "agenti conversazionali", "soglia": 2}],
+      "meccanismi": [
+        {"testo": "che improvvisano entro un universo narrativo coerente", "complessita": 2},
+        {"testo": "che creano variazioni senza uno scopo assegnato", "complessita": 2}
+      ]
+    },
+    "pittura": {
+      "famiglia": "arti",
+      "parole_chiave": ["pittura", "quadro", "quadri", "dipinto", "dipinti", "colore", "colori", "pittore"],
+      "lente": "quale immagine ne condenserebbe il senso in un solo sguardo?",
+      "materie": [{"nome": "quadri", "soglia": 1}, {"nome": "affreschi", "soglia": 2}],
+      "meccanismi": [
+        {"testo": "che mostrano più punti di vista nello stesso istante", "complessita": 1},
+        {"testo": "che rivelano gli strati nascosti sotto la superficie", "complessita": 2}
+      ]
+    },
+    "architettura": {
+      "famiglia": "quotidiano",
+      "parole_chiave": ["architettura", "edificio", "edifici", "stanza", "stanze", "spazio", "spazi", "città", "casa", "abitare"],
+      "lente": "che spazio servirebbe per abitare questo tema?",
+      "materie": [{"nome": "stanze", "soglia": 2}, {"nome": "piazze", "soglia": 2}],
+      "meccanismi": [
+        {"testo": "in cui è possibile entrare e abitare", "complessita": 2},
+        {"testo": "che cambiano destinazione nel corso della giornata", "complessita": 2}
+      ]
+    },
+    "cucina": {
+      "famiglia": "quotidiano",
+      "parole_chiave": ["cucina", "cibo", "gusto", "sapore", "piatto", "piatti", "ricetta", "ricette", "gastronomia"],
+      "lente": "che sapore avrebbe, e chi siederebbe alla stessa tavola?",
+      "materie": [{"nome": "esperienze gastronomiche", "soglia": 1}, {"nome": "ricette", "soglia": 1}],
+      "meccanismi": [
+        {"testo": "che trasformano ingredienti poveri in una festa", "complessita": 1},
+        {"testo": "che si tramandano modificandosi a ogni passaggio di mano", "complessita": 1}
+      ]
+    },
+    "memoria": {
+      "famiglia": "concetti",
+      "parole_chiave": ["memoria", "memorie", "ricordo", "ricordi", "passato", "archivio", "epoche"],
+      "lente": "che cosa ne resta, e che cosa è stato dimenticato?",
+      "materie": [{"nome": "archivi personali", "soglia": 1}, {"nome": "ricordi condivisi", "soglia": 1}],
+      "meccanismi": [
+        {"testo": "che evocano epoche e ricordi", "complessita": 1},
+        {"testo": "che conservano anche ciò che è stato scartato", "complessita": 1}
+      ]
+    },
+    "letteratura": {
+      "famiglia": "pensiero",
+      "parole_chiave": ["letteratura", "romanzo", "romanzi", "racconto", "racconti", "libro", "libri", "narrativa", "poesia"],
+      "lente": "quale racconto ne farebbe capire il senso a chi non ne sa nulla?",
+      "materie": [{"nome": "romanzi", "soglia": 1}, {"nome": "racconti", "soglia": 1}],
+      "meccanismi": [
+        {"testo": "che si leggono in ordini diversi producendo storie diverse", "complessita": 1},
+        {"testo": "che danno voce a chi di solito resta fuori campo", "complessita": 1}
+      ]
+    },
+    "simulazione": {
+      "famiglia": "tecnologie",
+      "parole_chiave": ["simulazione", "simulazioni", "simulare", "scenario", "scenari"],
+      "lente": "che cosa cambierebbe modificando una sola condizione?",
+      "materie": [{"nome": "scenari simulati", "soglia": 3}, {"nome": "modelli sperimentali", "soglia": 2}],
+      "meccanismi": [
+        {"testo": "che si esplorano dall'interno", "complessita": 3},
+        {"testo": "che mostrano le conseguenze di una scelta prima di compierla", "complessita": 3}
+      ]
+    },
+    "educazione": {
+      "famiglia": "pensiero",
+      "parole_chiave": ["educazione", "scuola", "corso", "corsi", "lezione", "lezioni", "imparare", "studenti", "didattico", "accademia"],
+      "lente": "come se ne potrebbe insegnare il senso senza una lezione frontale?",
+      "materie": [{"nome": "corsi", "soglia": 1}, {"nome": "lezioni", "soglia": 1}],
+      "meccanismi": [
+        {"testo": "in cui sperimentare decisioni sociali", "complessita": 2},
+        {"testo": "che si imparano spiegando a qualcun altro", "complessita": 1}
+      ]
+    },
+    "gioco": {
+      "famiglia": "quotidiano",
+      "parole_chiave": ["gioco", "giochi", "giocare", "partita", "regole", "giocatori", "punteggi"],
+      "lente": "con quali regole se ne potrebbe fare un gioco?",
+      "materie": [{"nome": "civiltà virtuali", "soglia": 3}, {"nome": "giochi da tavolo", "soglia": 1}],
+      "meccanismi": [
+        {"testo": "che premiano la collaborazione invece della vittoria", "complessita": 1},
+        {"testo": "con regole che i partecipanti possono riscrivere", "complessita": 1}
+      ]
+    },
+    "arte": {
+      "famiglia": "arti",
+      "parole_chiave": ["arte", "opera", "opere", "museo", "musei", "artista", "artisti", "mostra", "crea", "creare"],
+      "lente": "quale opera ne renderebbe visibile l'essenza?",
+      "materie": [{"nome": "musei", "soglia": 2}, {"nome": "opere partecipative", "soglia": 2}],
+      "meccanismi": [
+        {"testo": "che accolgono il contributo di chi arriva dopo", "complessita": 1},
+        {"testo": "che espongono anche le versioni abbandonate", "complessita": 1}
+      ]
+    },
+    "possibilità": {
+      "famiglia": "concetti",
+      "parole_chiave": ["possibile", "possibili", "possibilità", "impossibile", "impossibili", "alternativa", "alternative", "esplorare", "esplora"],
+      "lente": "quali strade alternative erano possibili?",
+      "materie": [{"nome": "mappe delle alternative", "soglia": 1}, {"nome": "versioni parallele", "soglia": 2}],
+      "meccanismi": [
+        {"testo": "che cambiano attraverso le scelte dei visitatori", "complessita": 2},
+        {"testo": "che mostrano le strade non prese senza presentarle come previsioni", "complessita": 2}
+      ]
+    },
+    "storia": {
+      "famiglia": "pensiero",
+      "parole_chiave": ["storia", "storico", "storica", "epoca", "secoli", "rinascimento", "bruno"],
+      "lente": "in quale contesto nasce, e che cosa ha cambiato?",
+      "materie": [{"nome": "cronache", "soglia": 1}, {"nome": "mappe storiche", "soglia": 1}],
+      "meccanismi": [
+        {"testo": "che seguono una stessa idea attraverso i secoli", "complessita": 1},
+        {"testo": "che raccontano il prezzo pagato per la libertà di pensiero", "complessita": 1}
+      ]
+    },
+    "astronomia": {
+      "famiglia": "scienze",
+      "parole_chiave": ["astronomia", "cosmo", "cosmologia", "stelle", "infinito", "infinità", "pianeti", "cielo", "galassie"],
+      "lente": "come cambia lo sguardo alla scala del cosmo?",
+      "materie": [{"nome": "planetari", "soglia": 2}, {"nome": "mappe del cielo", "soglia": 1}],
+      "meccanismi": [
+        {"testo": "che cambiano scala dal granello di sabbia alle galassie", "complessita": 2},
+        {"testo": "che rendono percepibile ciò che è troppo lontano per i sensi", "complessita": 2}
+      ]
+    },
+    "ecologia": {
+      "famiglia": "scienze",
+      "parole_chiave": ["ecologia", "natura", "ecosistema", "ecosistemi", "ambiente", "piante", "clima"],
+      "lente": "con quali altri esseri viventi è in relazione?",
+      "materie": [{"nome": "giardini", "soglia": 1}, {"nome": "ecosistemi urbani", "soglia": 2}],
+      "meccanismi": [
+        {"testo": "che si rigenerano usando i propri scarti", "complessita": 2},
+        {"testo": "che crescono solo se tutte le parti collaborano", "complessita": 1}
+      ]
+    },
+    "comunità": {
+      "famiglia": "quotidiano",
+      "parole_chiave": ["comunità", "quartiere", "cittadini", "insieme", "persone", "civico", "civica", "partecipativa"],
+      "lente": "chi potrebbe condividerne l'esperienza, e chi ne resterebbe fuori?",
+      "materie": [{"nome": "assemblee di quartiere", "soglia": 1}, {"nome": "feste civiche", "soglia": 1}],
+      "meccanismi": [
+        {"testo": "che decidono insieme che cosa conservare", "complessita": 1},
+        {"testo": "che si reggono sul dono e non sullo scambio", "complessita": 1}
+      ]
+    },
+    "scienza dei dati": {
+      "famiglia": "scienze",
+      "parole_chiave": ["dati", "statistica", "misura", "misurare", "misure"],
+      "lente": "che cosa se ne potrebbe misurare senza tradirne il senso?",
+      "materie": [{"nome": "visualizzazioni di dati", "soglia": 2}, {"nome": "osservatori civici", "soglia": 2}],
+      "meccanismi": [
+        {"testo": "che rendono visibili le assenze nei dati", "complessita": 2},
+        {"testo": "che misurano senza sorvegliare", "complessita": 2}
+      ]
+    },
+    "robotica": {
+      "famiglia": "tecnologie",
+      "parole_chiave": ["robot", "robotica", "macchina", "macchine", "automi"],
+      "lente": "che corpo avrebbe, se dovesse muoversi?",
+      "materie": [{"nome": "robot sociali", "soglia": 3}, {"nome": "macchine lente", "soglia": 2}],
+      "meccanismi": [
+        {"testo": "che imparano dai propri errori davanti a tutti", "complessita": 3},
+        {"testo": "che chiedono aiuto invece di fingere di sapere", "complessita": 2}
+      ]
+    }
+  },
+  "tabella": [
+    {"coppia": "Moda + musica", "invenzione": "Abiti che generano composizioni sonore attraverso il movimento",
+     "campo_materia": "moda", "materia": "abiti", "campo_meccanismo": "musica", "meccanismo": "che generano composizioni sonore attraverso il movimento"},
+    {"coppia": "Filosofia + VR", "invenzione": "Universi governati dalle diverse concezioni filosofiche",
+     "campo_materia": "realtà virtuale", "materia": "universi", "campo_meccanismo": "filosofia", "meccanismo": "che obbediscono alle diverse concezioni filosofiche"},
+    {"coppia": "Teatro + intelligenza artificiale", "invenzione": "Personaggi che improvvisano entro un universo narrativo coerente",
+     "campo_materia": "teatro", "materia": "personaggi", "campo_meccanismo": "intelligenza artificiale", "meccanismo": "che improvvisano entro un universo narrativo coerente"},
+    {"coppia": "Pittura + architettura", "invenzione": "Quadri nei quali è possibile entrare e abitare",
+     "campo_materia": "pittura", "materia": "quadri", "campo_meccanismo": "architettura", "meccanismo": "in cui è possibile entrare e abitare"},
+    {"coppia": "Cucina + memoria", "invenzione": "Esperienze gastronomiche ispirate a epoche e ricordi",
+     "campo_materia": "cucina", "materia": "esperienze gastronomiche", "campo_meccanismo": "memoria", "meccanismo": "che evocano epoche e ricordi"},
+    {"coppia": "Letteratura + simulazione", "invenzione": "Romanzi esplorabili dall'interno",
+     "campo_materia": "letteratura", "materia": "romanzi", "campo_meccanismo": "simulazione", "meccanismo": "che si esplorano dall'interno"},
+    {"coppia": "Educazione + gioco", "invenzione": "Civiltà virtuali nelle quali sperimentare decisioni sociali",
+     "campo_materia": "gioco", "materia": "civiltà virtuali", "campo_meccanismo": "educazione", "meccanismo": "in cui sperimentare decisioni sociali"},
+    {"coppia": "Arte + possibilità", "invenzione": "Musei che cambiano attraverso le scelte dei visitatori",
+     "campo_materia": "arte", "materia": "musei", "campo_meccanismo": "possibilità", "meccanismo": "che cambiano attraverso le scelte dei visitatori"}
+  ],
+  "casella_3": [
+    {"numero": "01", "titolo": "Il museo dell'impossibile", "concetto": "Un museo virtuale dedicato a opere che non potrebbero esistere nel mondo fisico.", "campi": ["arte", "realtà virtuale"], "territori": ["GENESI"]},
+    {"numero": "02", "titolo": "Il museo delle opere mai nate", "concetto": "Un'esposizione delle possibilità abbandonate dagli artisti durante la creazione.", "campi": ["arte", "memoria"], "territori": ["GENESI"]},
+    {"numero": "03", "titolo": "Il musical infinito", "concetto": "Uno spettacolo in cui le scelte del pubblico generano nuove scene e composizioni musicali.", "campi": ["teatro", "musica"], "territori": ["GENESI"]},
+    {"numero": "04", "titolo": "La sinfonia delle assenze", "concetto": "Una composizione costruita intorno alle pause, alle note escluse e alle melodie alternative.", "campi": ["musica", "possibilità"], "territori": ["GENESI"]},
+    {"numero": "05", "titolo": "Dimensione ∞", "concetto": "Un universo digitale esplorabile che si espande attraverso nuove regioni e leggi narrative.", "campi": ["realtà virtuale", "letteratura"], "territori": ["GENESI"]},
+    {"numero": "06", "titolo": "L'accademia degli immortali", "concetto": "Incontri immersivi con ricostruzioni virtuali di filosofi, artisti e scienziati, fondate sulle loro opere documentate.", "campi": ["filosofia", "storia", "realtà virtuale"], "territori": ["GENESI"], "rischi": ["una ricostruzione può essere scambiata per la persona reale: dichiararla sempre come ricostruzione e citare le fonti"]},
+    {"numero": "07", "titolo": "La stanza senza scopo", "concetto": "Un ambiente creativo nel quale non esistono obiettivi, punteggi o percorsi obbligatori.", "campi": ["architettura", "gioco"], "territori": ["GENESI", "NON NECESSARIO"]},
+    {"numero": "08", "titolo": "L'archivio delle vite possibili", "concetto": "Un'esperienza narrativa che permette di esplorare scenari alternativi senza presentarli come previsioni del futuro.", "campi": ["letteratura", "possibilità"], "territori": ["GENESI"]}
+  ],
+  "ingressi": {
+    "giordano bruno": {
+      "nome": "Giordano Bruno",
+      "lezione": "l'infinità dei mondi",
+      "direzioni": [
+        {"campo": "astronomia", "tema": "l'universo infinito"},
+        {"campo": "storia", "tema": "la libertà di pensiero"},
+        {"campo": "filosofia", "tema": "il rapporto tra conoscenza e realtà"},
+        {"campo": "realtà virtuale", "tema": "esplorare una rappresentazione dell'infinito"}
+      ],
+      "creazione": {
+        "titolo": "L'infinito, da Giordano Bruno alla cosmologia contemporanea",
+        "forma": "corso immersivo",
+        "accompagnamenti": ["documentario", "podcast", "laboratorio filosofico"]
+      }
+    }
+  }
+}

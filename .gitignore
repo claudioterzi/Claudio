@@ -18,6 +18,7 @@ data/
 !studio/web/package.json
 !studio/web/package-lock.json
 !studio/web/vercel.json
+!scacchiera_quantica/atlante.json
 
 # Python
 __pycache__/
