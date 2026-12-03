@@ -2,7 +2,7 @@
 
 > Indice master. Ogni progetto è indipendente e ha il proprio documento.
 > Aggiornare quando un progetto cambia fase o stato.
-> Ultimo aggiornamento: 2026-09-11
+> Ultimo aggiornamento: 2026-12-03
 
 ---
 
@@ -19,6 +19,7 @@
 | **Benchmark** — Wayback Machine AI | `PROGETTO_BENCHMARK.md` | 2026–2033 | Metodo aggiornato | Primo confronto controllato fuori campione |
 | **The Intruder Engine** — Pattern detector vita digitale | `PROGETTO_INTRUDER_ENGINE.md` | 2026–2028 | Skeleton avviato | V1: Collector + SQLite + Report CLI |
 | **Rotta** — Viaggio + operatività al rientro | `PROGETTO_ROTTA.md` | attivo | Storico | Nessuna priorità R3 |
+| **Scacchiera Quantica** — Laboratorio dell'immaginazione | `PROGETTO_SCACCHIERA_QUANTICA.md` | 2026–2028 | Fase 0 completata (prototipo v2, 18 test) | Fase 1: territorio PRESENZA; fase 2: primo cantiere reale |
 
 ---
 
@@ -58,6 +59,10 @@ Benchmark
 Impatto
  ├── Tarocchi (touchpoint pubblico)
  └── SkyID (impatto misurabile)
+
+Scacchiera Quantica (laboratorio creativo, indipendente)
+ ├── Protocollo RRR (stati epistemici, controcampo)
+ └── Impatto (primo cantiere reale con persone)
 ```
 
 ---
