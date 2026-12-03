@@ -45,6 +45,7 @@ della privacy; ogni operazione parte da un comando di una persona.
 | Nessuna rete né processo in background | test dedicato | importazioni controllate |
 | Test nel Test Runner | `.github/workflows/test_runner.yml` | passo dedicato |
 | Gioco da tavolo «Impollina» generato dall'atlante | `scacchiera_quantica/gioco.py` | 7 test verdi; regole non ancora provate a un tavolo |
+| Collaudo simulato delle regole (2000 partite per configurazione) | `scacchiera_quantica/collaudo.py` | 8 test verdi; 2 difetti corretti; SIMULAZIONE |
 | Porte della Creazione: dal gioco a canzone, piatto, oggetto… | `scacchiera_quantica/porte.py` | 7 test verdi; nessuna creazione reale ancora registrata |
 
 Ramo di lavoro: `claude/scacchiera-quantica-creativa-bttdky`. Non ancora su `main`.
@@ -156,6 +157,7 @@ python3 scacchiera.py esplora "Giordano Bruno"
 python3 scacchiera.py simula --caselle 4
 python3 scacchiera.py controcampo
 python3 gioco.py                      # kit del gioco da tavolo Impollina
+python3 collaudo.py                   # collaudo simulato delle regole
 ```
 
 Documentazione completa: `scacchiera_quantica/README.md`.

@@ -224,7 +224,7 @@ BODY = """<header class="band"><div class="wrap">
 <li><b>Componi.</b> Gioca una Materia e un Meccanismo di campi diversi e leggi l'invenzione ad alta voce: «Tessuti» + «che generano composizioni sonore attraverso il movimento».</li>
 <li><b>Racconta.</b> In 30 secondi: che cos'è, per chi è, dove la useresti.</li>
 <li><b>Controcampo.</b> Chi siede alla tua sinistra pesca una carta Controcampo e te la legge. Hai un minuto per rispondere.</li>
-<li><b>Il tavolo sceglie.</b> Al tre gli altri indicano insieme un territorio: Cantiere, Convergenza o Non necessario. Decide la maggioranza; in parità decidi tu. Se il tavolo giudica che la domanda è rimasta senza risposta, l'invenzione va in Controcampo.</li>
+<li><b>Il tavolo sceglie.</b> Al tre gli altri indicano insieme un territorio: Cantiere, Convergenza o Non necessario. Decide la maggioranza; in parità decidi tu. Prima del voto, chi ha letto la domanda dice se ha avuto una risposta: se no, l'invenzione va in Controcampo e non si vota.</li>
 <li><b>Pesca</b> fino a tornare a 3 Materie e 3 Meccanismi.</li>
 </ol>
 <h3>Incontro</h3>
@@ -233,7 +233,7 @@ BODY = """<header class="band"><div class="wrap">
 <div>
 <div class="box">
 <h3>Regola del cantiere</h3>
-<p>Un'invenzione entra nel Cantiere solo se i pallini delle due carte sommano al massimo 4. Con più pallini il tavolo deve descriverne, in una frase, una versione semplice e senza tecnologia; se non ci riesce, l'invenzione va in Convergenza.</p>
+<p>Un'invenzione votata per il Cantiere ci entra solo se i pallini delle due carte sommano al massimo 4. Con più pallini il tavolo deve descriverne, in una frase, una versione semplice e senza tecnologia; se non ci riesce, l'invenzione va in Convergenza.</p>
 <h3>Si vince insieme se, alla fine</h3>
 <ul class="win">
 <li>nel Cantiere ci sono tante invenzioni quanti giocatori;</li>
@@ -242,7 +242,7 @@ BODY = """<header class="band"><div class="wrap">
 </ul>
 <p>Altrimenti la Scacchiera ha confermato sé stessa: rimescolate e rigiocate.</p>
 <h3>Fine della partita</h3>
-<p>Dopo 4 giri completi, o quando un mazzo finisce. Prima di controllare la vittoria, ognuno sceglie un'invenzione da qualunque territorio, la posa in Presenza e dice perché ci tornerebbe. Non vale niente, ed è il momento più importante.</p>
+<p>Dopo 4 giri completi, o prima se finisce il mazzo Materia o Meccanismo. Il mazzo Controcampo non chiude la partita: quando finisce, rimescolate le domande già lette. Prima si controlla la vittoria. Poi ognuno sceglie un'invenzione da qualunque territorio, la posa in Presenza e dice perché ci tornerebbe. Non vale niente, ed è il momento più importante.</p>
 </div>
 <h3>Dopo la partita</h3>
 <p>Le invenzioni del Cantiere possono diventare un esperimento vero: sceglietene una, registratela con <code>python3 scacchiera.py seme "..."</code> e provatela in 7 giorni con 3 persone. L'esito si registra con <code>valuta</code>.</p>

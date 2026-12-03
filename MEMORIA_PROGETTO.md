@@ -57,6 +57,14 @@ Gioco da tavolo «Impollina» (03/12/2026, su richiesta di Claudio):
   qualcosa di reale. Le porte sono sette: canzone (Suno), cucina, immagine, racconto, prototipo, oggetto,
   incontro. Nessuna rete: la persona usa i servizi. 7 test. Studio dei giochi simili e 5 proposte di regole
   su Drive, in attesa della decisione di Claudio.
+- Collaudo simulato (Claudio: «testa»): `scacchiera_quantica/collaudo.py`, 2000 partite per configurazione,
+  giocatori modello. SIMULAZIONE, non partita vera. Due difetti delle regole trovati e corretti in `gioco.py`
+  e nel brief: il mazzo Controcampo (12 carte) chiudeva la partita dopo 12 turni (6 giocatori: 0% di
+  vittorie); Presenza toglieva invenzioni prima della verifica della vittoria. Con le regole corrette il
+  tavolo cooperativo vince il 99–100%: manca tensione. «Luci della città» è sbilanciata (6 giocatori 0%,
+  4 giocatori 95%) e il suo livello iniziale non conta. Nuova proposta «La notte di Neo-Agorà»
+  (12 domande come orologio, sei banchi nel Cantiere): 78–84% con 5 banchi da 3 a 6 giocatori.
+  IPOTESI, in attesa di Claudio e di un tavolo vero. `tests/test_collaudo_impollina.py`: 8 test.
 
 ## 01/12/2026 — Stato consolidato e prossimi passi (checkpoint 3)
 

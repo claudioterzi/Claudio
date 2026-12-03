@@ -137,6 +137,30 @@ tabellone, prompt per le immagini) e tutte le 100 carte con un codice.
 `--json PERCORSO` scrive gli stessi dati in JSON. Un test controlla che il brief
 nel repository corrisponde all'atlante.
 
+### Collaudo simulato
+
+`collaudo.py` gioca migliaia di partite con giocatori modello, per trovare i
+difetti meccanici delle regole. È una SIMULAZIONE: non misura il divertimento e
+non sostituisce una partita vera.
+
+```bash
+python3 collaudo.py --partite 2000
+```
+
+Il primo collaudo (3 dicembre 2026) ha trovato due difetti, ora corretti:
+- il mazzo Controcampo ha 12 carte e la regola «quando un mazzo finisce» chiudeva
+  la partita dopo 12 turni: con 6 giocatori si perdeva sempre. Ora il Controcampo
+  si rimescola;
+- Presenza toglieva invenzioni dai territori prima della verifica della vittoria.
+  Ora si controlla prima la vittoria.
+
+Con le regole corrette un tavolo che collabora vince quasi sempre (99–100%): il
+gioco non ha ancora tensione. Il collaudo prova anche due proposte: «Luci della
+città» (sbilanciata: 0% di vittorie con 6 giocatori, 95% con 4) e «La notte di
+Neo-Agorà» (12 domande come orologio, sei banchi nel Cantiere; tra 3 e 6 giocatori
+la percentuale di vittorie cambia di poco). Sono IPOTESI: decide Claudio, dopo una
+partita vera.
+
 ## Porte della Creazione: dal gioco al mondo reale
 
 Un'invenzione di Impollina può uscire dal tavolo e diventare una cosa vera.
@@ -165,7 +189,7 @@ Ogni kit finisce riportando la creazione nella Scacchiera come nuovo seme.
 ## Test
 
 ```bash
-python -m unittest tests.test_scacchiera_quantica tests.test_gioco_impollina tests.test_porte_creazione -v
+python -m unittest tests.test_scacchiera_quantica tests.test_gioco_impollina tests.test_porte_creazione tests.test_collaudo_impollina -v
 ```
 
 ## Evoluzioni possibili
