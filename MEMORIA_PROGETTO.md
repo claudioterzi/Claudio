@@ -52,6 +52,11 @@ Gioco da tavolo «Impollina» (03/12/2026, su richiesta di Claudio):
 - Brief grafico «Edizione Neon» per un'altra IA (stile cyberpunk): `scacchiera_quantica/brief_grafico.py`
   genera `BRIEF_GRAFICO_IMPOLLINA_CYBERPUNK.md` (palette, font, misure, prompt, 100 carte con codice)
   e il JSON dei dati. Tavola di stile pubblicata come artifact privato. 4 test in più.
+- Porte della Creazione (idea di Claudio: «chi vuole creare musica userà Suno; chi farà cucina aprirà
+  davvero il frigo»): `scacchiera_quantica/porte.py` trasforma due carte del gioco in un kit per creare
+  qualcosa di reale. Le porte sono sette: canzone (Suno), cucina, immagine, racconto, prototipo, oggetto,
+  incontro. Nessuna rete: la persona usa i servizi. 7 test. Studio dei giochi simili e 5 proposte di regole
+  su Drive, in attesa della decisione di Claudio.
 
 ## 01/12/2026 — Stato consolidato e prossimi passi (checkpoint 3)
 

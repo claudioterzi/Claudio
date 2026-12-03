@@ -45,6 +45,7 @@ della privacy; ogni operazione parte da un comando di una persona.
 | Nessuna rete né processo in background | test dedicato | importazioni controllate |
 | Test nel Test Runner | `.github/workflows/test_runner.yml` | passo dedicato |
 | Gioco da tavolo «Impollina» generato dall'atlante | `scacchiera_quantica/gioco.py` | 7 test verdi; regole non ancora provate a un tavolo |
+| Porte della Creazione: dal gioco a canzone, piatto, oggetto… | `scacchiera_quantica/porte.py` | 7 test verdi; nessuna creazione reale ancora registrata |
 
 Ramo di lavoro: `claude/scacchiera-quantica-creativa-bttdky`. Non ancora su `main`.
 

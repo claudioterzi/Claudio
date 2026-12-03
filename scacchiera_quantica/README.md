@@ -137,10 +137,35 @@ tabellone, prompt per le immagini) e tutte le 100 carte con un codice.
 `--json PERCORSO` scrive gli stessi dati in JSON. Un test controlla che il brief
 nel repository corrisponde all'atlante.
 
+## Porte della Creazione: dal gioco al mondo reale
+
+Un'invenzione di Impollina può uscire dal tavolo e diventare una cosa vera.
+`porte.py` prende due carte del gioco e prepara il kit della porta giusta:
+
+```bash
+python3 porte.py MAT-18 MEC-01                 # Ricette + composizioni sonore: porta Cucina e porta Canzone
+python3 porte.py MAT-04 MEC-01 --porta canzone # stile e messaggio per il testo, pronti per Suno
+python3 porte.py --elenco
+```
+
+Le porte sono sette:
+- **Canzone:** Suno.
+- **Cucina:** si apre il frigo e si cucina davvero.
+- **Immagine.**
+- **Racconto.**
+- **Prototipo:** con Claude.
+- **Oggetto:** fatto a mano.
+- **Incontro:** con persone vere.
+
+Ogni campo ha una porta naturale. Ogni kit contiene i passi, i testi da incollare, la sicurezza e le regole oneste: dichiarare
+l'uso dell'IA, niente voci o volti altrui senza consenso, niente dati personali.
+Ogni kit finisce riportando la creazione nella Scacchiera come nuovo seme.
+`porte.py` non si collega a nessun servizio: prepara il testo, e la persona lo usa.
+
 ## Test
 
 ```bash
-python -m unittest tests.test_scacchiera_quantica tests.test_gioco_impollina -v
+python -m unittest tests.test_scacchiera_quantica tests.test_gioco_impollina tests.test_porte_creazione -v
 ```
 
 ## Evoluzioni possibili
