@@ -8,6 +8,8 @@
   <script src="/idea-os-data.js" defer></script>
   <script src="/approfondimento.js" defer></script>
   <script src="/agora.js" defer></script>
+  <script src="/agora-core.js" defer></script>
+  <link rel="stylesheet" href="/agora-core.css">
   <style>
     [hidden] { display: none !important; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -358,6 +360,61 @@
     <button type="button" class="refresh-btn" id="owner-logout" hidden>Esci dall’accesso comandi</button>
     <p class="feed-status"><label><input id="telegram-copy" type="checkbox"> Invia anche una copia su Telegram</label></p>
     <p id="telegram-status" class="feed-status"></p>
+  </section>
+
+
+  <!-- CORE: additive mission desk; existing commands and private authorization remain unchanged. -->
+  <section class="card core-desk" aria-labelledby="core-title">
+    <div class="core-head">
+      <div class="core-kicker">THE CAVE · CORE ∞</div>
+      <h2 id="core-title">La regia delle possibilità</h2>
+      <p>Un obiettivo, una verifica, una decisione. Nessuna azione viene eseguita senza un comando esplicito.</p>
+    </div>
+    <div class="core-body">
+      <h3>01 · Situazione documentata</h3>
+      <p id="core-snapshot" class="core-muted" role="status" aria-live="polite">Lettura dello snapshot…</p>
+      <div class="core-metrics">
+        <div><small>Ultimo resoconto</small><strong id="core-heartbeat">N/D</strong></div>
+        <div><small>Nodi esterni verificati</small><strong id="core-nodes">N/D</strong></div>
+        <div><small>Ipotesi aperte</small><strong id="core-hypotheses">N/D</strong></div>
+      </div>
+      <p class="core-muted" id="core-next">Prossima prova: non disponibile.</p>
+      <button class="core-secondary" id="core-refresh" type="button">Aggiorna evidenze</button>
+      <a class="core-inline" href="/stato">Rapporto completo</a>
+      <p class="core-muted">Snapshot del repository, non telemetria in tempo reale. Per verificare ONDA usa il comando Stato ONDA, più sotto.</p>
+      <h3>02 · Scegli una missione</h3>
+      <div class="core-modes" id="core-modes" role="group" aria-label="Tipo di missione">
+        <button type="button" data-core-mode="eden" aria-pressed="true"><b>EDEN</b><span>Rischi e prove pubbliche</span></button>
+        <button type="button" data-core-mode="risorse" aria-pressed="false"><b>Risorse</b><span>Opportunità e sostenibilità</span></button>
+        <button type="button" data-core-mode="officina" aria-pressed="false"><b>Officina</b><span>Invenzioni e prototipi</span></button>
+        <button type="button" data-core-mode="onda" aria-pressed="false"><b>ONDA</b><span>Affidabilità operativa</span></button>
+        <button type="button" data-core-mode="voce" aria-pressed="false"><b>Voce</b><span>Informazione verificata</span></button>
+        <button type="button" data-core-mode="critica" aria-pressed="false"><b>Controcampo</b><span>Mettere alla prova un'idea</span></button>
+      </div>
+      <label for="core-goal" class="core-label">Qual è il risultato concreto che vuoi ottenere?</label>
+      <textarea id="core-goal" rows="3" maxlength="160" placeholder="Scrivi un obiettivo, senza password o dati personali."></textarea>
+      <div class="core-muted" id="core-count">0/160</div>
+      <div class="core-dossier" aria-live="polite">
+        <div class="core-kicker">Bozza di missione · non eseguita</div>
+        <h4>Prova di riuscita</h4><p id="core-criterion"></p>
+        <h4>Primo passo reversibile</h4><p id="core-step"></p>
+        <h4>Controllo dei rischi</h4><p id="core-risk"></p>
+        <h4>Domanda per il Consiglio</h4><p id="core-question">Completa l'obiettivo.</p>
+      </div>
+      <div class="core-actions">
+        <button class="core-primary" id="core-to-council" type="button" disabled>Prepara nel Consiglio</button>
+        <button class="core-secondary" id="core-export" type="button" disabled>Esporta scheda JSON</button>
+      </div>
+      <p id="core-feedback" class="core-muted" role="status" aria-live="polite"></p>
+      <p class="core-muted">La bozza è solo in questa pagina; non viene salvata o trasmessa automaticamente. Il Consiglio resta soggetto all'accesso privato e agli eventuali costi dei modelli.</p>
+      <h3>03 · Le sale di THE CAVE</h3>
+      <div class="core-links">
+        <a href="https://claudioterzi82.github.io/eden-visual/" target="_blank" rel="noopener noreferrer"><b>EDEN ↗</b><span>Scacchiera pubblica</span></a>
+        <a href="/idee"><b>Officina</b><span>Portafoglio delle idee</span></a>
+        <a href="/soglia"><b>Santuario</b><span>Dimensione ∞</span></a>
+        <a href="https://terzosguardo.com/" target="_blank" rel="noopener noreferrer"><b>Terzo Sguardo ↗</b><span>Informazione e cultura</span></a>
+      </div>
+    </div>
   </section>
 
   <!-- STATO AGENTI -->
