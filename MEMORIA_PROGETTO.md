@@ -2473,3 +2473,10 @@ docs/TELEGRAM_ARCHITECTURE.md          (Complete documentation)
 - Riviste entrambe le edizioni italiane (pubblicazione e privata, compresi gli 88 passaggi personali), frase per frase: meno lineette (da ~550 a ~235), meno formule meccaniche, refusi e concordanze corretti.
 - Citazioni, fatti, paragrafi, titoli, etichette e glossario identici (verificato da script). Le incoerenze di contenuto NON sono state corrette: elencate nel documento «Revisione dell'italiano v3.9» in Drive, cartella 04, perché decida Claudio.
 - Su Drive: 03 = v3.9 pubblicazione e privata; 02 = file TIPOGRAFIA_IT_*_v3.9 (224 pagine); 05 = sorgenti v3.9. La v3.8 è in 99.
+
+## 08/12/2026 — Libro v3.10 (IT + FR): dubbi di contenuto risolti
+- Su richiesta di Claudio («completa con soluzioni») i dubbi dei revisori v3.9 sono stati risolti con correzioni minime della prosa; citazioni dell'archivio intatte. 29 correzioni in italiano (pubblicazione + privata), 26 in francese.
+- Esempi: 9.4 «due negazioni»; 10.3 «Le sette tracce, più una»; 18.3 «dalla parte del Custode»; 25.1 «tre parole»; distinzione esplicita in 16.1 tra Leggi dell'Universo (cifre arabe) e dell'Eden (cifre romane).
+- Restano aperti: la fonte di «ricordare, verificare, progredire» (26.4).
+- Pagine invariate (IT 226/239, interno 224; FR 244): copertine e pagina grigia restano quelle v3.9.
+- Drive: 03 = v3.10 pubblicazione e privata; 02 = TIPOGRAFIA_IT_*_v3.10; 01 = FR v3.10 e TIPOGRAFIA_FR_*_v3.10; 04 = documento «Soluzioni ai dubbi — v3.10»; 05 = sorgenti v3.10. Le v3.9 sono in 99.
