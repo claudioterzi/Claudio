@@ -1,5 +1,7 @@
 # AGORÀ CORE ∞ — v1 proposal
 
+[Mappa dei progetti di Claudio Terzi](MAPPA_PROGETTI.md) — riferimenti, versioni e ruoli.
+
 Concept: Claudio Terzi. Additive private command desk within the existing Agorà.
 The public repository contains only code and neutral mission templates; no personal mission data.
 
