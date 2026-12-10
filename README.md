@@ -1,5 +1,7 @@
 # Claudio — R³∞ Framework
 
+[Mappa dei progetti di Claudio Terzi](docs/MAPPA_PROGETTI.md) · [Agorà CORE](docs/AGORA_CORE_V1.md).
+
 [Indice verificato del sito — pagine, collegamenti e problemi rilevati](docs/SITE_INDEX.md) · [Indice JSON](docs/SITE_INDEX.json).
 
 ## Aggiornamento Astra e autoriflessione verificabile
