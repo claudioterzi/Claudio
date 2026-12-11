@@ -28,7 +28,7 @@ def validate(data):
             errors.append(message)
     try:
         require(data["schema"] == "R3_CANON_INDEX_CANDIDATE/1.0", "schema")
-        require(data["status"] == "CANDIDATE_LOCAL_NOT_PUBLISHED", "candidate status changed")
+        require(data["status"] == "CANDIDATE_SUBMITTED_FOR_REVIEW", "candidate status changed")
         docs, claims, missing, counts = (data[k] for k in ("documents", "claims", "missing", "counts"))
         ids, keys, approved, claim_ids = set(), set(), set(), set()
         primary = candidates = local = 0
@@ -95,7 +95,8 @@ def verify_remote(data):
                 payload = response.read(10_000_001)
             if len(payload) > 10_000_000:
                 raise ValueError("size limit")
-            digest = hashlib.sha1(b"blob " + str(len(payload)).encode() + b"\0" + payload).hexdigest()
+            # Git object ID for compatibility only; not a cryptographic security guarantee.
+            digest = hashlib.sha1(b"blob " + str(len(payload)).encode() + b"\0" + payload, usedforsecurity=False).hexdigest()
             if digest != doc["blob_sha1"]:
                 errors.append(doc["id"] + ": blob mismatch")
         except (OSError, ValueError) as exc:

@@ -1,9 +1,9 @@
 {
   "schema": "R3_CANON_INDEX_CANDIDATE/1.0",
-  "version": "3-unified-approved.1",
+  "version": "3-unified-approved.2",
   "date": "2026-12-10",
   "owner": "Claudio Terzi",
-  "status": "CANDIDATE_LOCAL_NOT_PUBLISHED",
+  "status": "CANDIDATE_SUBMITTED_FOR_REVIEW",
   "approval": {
     "approved_by": "Claudio Terzi",
     "approved_date": "2026-12-10",
@@ -887,7 +887,7 @@
       "canonical_authority": "R3 governance and authorized human decision",
       "proposed_review": "Compare full Muse v3 with this candidate by repository/path/commit/blob; preserve discrepancies and supersession history; independent review before PR.",
       "suggested_branch": "candidate/muse-canon-index-v3-20261210",
-      "branch_created": false,
+      "branch_created": true,
       "main_modified": false
     },
     "muse_principles": [
@@ -905,7 +905,7 @@
     "repository": "claudioterzi/Claudio",
     "branch": "candidate/muse-canon-index-v3-20261210",
     "file": "docs/CANON_INDEX.json",
-    "publication": "via revisione e pull request; nessun push diretto a main; ramo NON creato in questa missione, nessuna pubblicazione eseguita"
+    "publication": "Candidato depositato nel ramo e nella PR #179; nessuna promozione canonica; revisione indipendente e CI richieste prima del merge."
   },
   "confidentiality": {
     "classification": "PUBLIC",
@@ -984,6 +984,12 @@
       "reason": "Approvazione di Claudio del 10-12-2026 della proposta di riconciliazione (confronto, sezione 9).",
       "previous_count": 34,
       "new_count": 35
+    },
+    {
+      "date": "2026-12-11",
+      "version": "3-unified-approved.2",
+      "change": "Aggiornato solo lo stato di deposito e la tracciabilità; 35 riferimenti, 6 claims, 5 missing e 14 conflitti invariati. Originale .1 conservato integralmente in history/unified-approved.1/CANON_INDEX.json.",
+      "reason": "PR #179: correggere lo stato locale obsoleto senza riscrivere le evidenze."
     }
   ]
 }

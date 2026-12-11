@@ -23,6 +23,12 @@ class CanonIndexTests(unittest.TestCase):
     def test_valid(self):
         self.assertEqual(validator.validate(self.data), [])
 
+    def test_stale_publication_status(self):
+        self.reject(lambda d: d.update(status="CANDIDATE_LOCAL_NOT_PUBLISHED"))
+
+    def test_published_is_not_canonical(self):
+        self.reject(lambda d: d.update(status="CANONICAL"))
+
     def test_duplicate(self):
         self.reject(lambda d: d["documents"].append(d["documents"][0]))
 
