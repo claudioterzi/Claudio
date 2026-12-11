@@ -39,7 +39,12 @@ class CanonIndexTests(unittest.TestCase):
         self.reject(lambda d: d["claims"][0]["source_ids"].append("DOES-NOT-EXIST"))
 
     def test_promotion(self):
-        self.reject(lambda d: d["documents"][0].update(index_status="CANONICAL"))
+        modified = copy.deepcopy(self.data)
+        doc = next(d for d in modified["documents"] if d["index_status"] == "CANDIDATE")
+        doc["index_status"] = "CANONICAL"
+        # Balance counts to isolate the forbidden-promotion guard.
+        modified["counts"]["candidate"] -= 1
+        self.assertEqual(validator.validate(modified), ["forbidden promotion: " + doc["id"]])
 
     def test_unapproved_exception(self):
         self.reject(lambda d: d["documents"][0].update(index_status=validator.LOCAL, canonical_note="claimed"))
