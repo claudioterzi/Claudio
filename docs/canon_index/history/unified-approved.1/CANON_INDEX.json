@@ -1,0 +1,989 @@
+{
+  "schema": "R3_CANON_INDEX_CANDIDATE/1.0",
+  "version": "3-unified-approved.1",
+  "date": "2026-12-10",
+  "owner": "Claudio Terzi",
+  "status": "CANDIDATE_LOCAL_NOT_PUBLISHED",
+  "approval": {
+    "approved_by": "Claudio Terzi",
+    "approved_date": "2026-12-10",
+    "scope": "Proposta di riconciliazione approvata (confronto-canon-index-raffaello-muse-2026-12-10.md, sezione 9)",
+    "basis": "Approvazione in chat di Claudio del 10-12-2026 (\"Approvo\") dopo la consegna del confronto",
+    "note": "Approvazione della proposta di indice unificato, voce per voce, per completezza, correttezza e verificabilità, non per numero di documenti. Non è una promozione canonical definitiva e non è una pubblicazione: revisione indipendente richiesta prima di qualsiasi PR."
+  },
+  "previous_indices": {
+    "raffaello": {
+      "file": "raffaello-canon-v3/CANON_INDEX_v3_RAFFAELLO_CANDIDATE.json",
+      "version": "3-raffaello-candidate.1",
+      "documents": 34,
+      "sha256": "177f9e311385220c969d67b2ada6a1e3e97ce8308d68e7819765523430bd8cf6",
+      "modified": false
+    },
+    "muse_v3_candidate_v2": {
+      "file": "piano-100-passi/canon-index-v3-candidate-v2.json",
+      "documents": 23,
+      "modified": false
+    },
+    "muse_v3": {
+      "file": "piano-100-passi/canon-index-v3.json",
+      "documents": 19,
+      "modified": false
+    },
+    "muse_v2": {
+      "file": "piano-100-passi/canon-index-v2.json",
+      "documents": 19,
+      "modified": false
+    },
+    "merge_status": "UNIFIED_APPROVED_BY_CLAUDIO_2026-12-10",
+    "overwritten": false,
+    "note": "Indice unificato costruito per unione verificata (22 comuni con SHA identici, 12 solo-Raffaello, 1 solo-Muse). Nessun indice originale modificato. Non è una fusione definitiva: i 14 conflitti restano aperti e il conflitto di promozione canonical è conservato come voce esplicita."
+  },
+  "verification": {
+    "primary_commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+    "primary_tree": "3fe4d5e78c337e46edeb767125d512bdfd1bef03",
+    "tree_entries_reported": 2636,
+    "tree_truncated": false,
+    "scope": "GitHub returned Git blob identifiers at pinned revisions. Not an independent raw-byte hash recomputation. Git blob SHA-1 is distinct from SHA-256 receipt hashes.",
+    "live_runtime_test": "NOT_EXECUTED_SUCCESSFULLY",
+    "unified_counts_verified": true,
+    "common_documents_sha_identical": "22/22",
+    "hash_divergences": 0,
+    "note_unified": "I blob SHA-1 sono riferimenti GitHub, verificati online per i 34 di Raffaello (verify_index.py --online, errori 0). La voce R3-SRC-035 è stata letta da Muse il 10-12-2026. Lo script verify_index.py di Raffaello richiede index_status CANDIDATE per tutte le voci: le 3 voci canonical-approved-in-principle-local sono una divergenza intenzionale e documentata (conflitto di promozione conservato), non un errore di conteggio."
+  },
+  "counts": {
+    "sources": 35,
+    "primary_repository": 31,
+    "external_repository": 4,
+    "canonical_approved_in_principle_local": 3,
+    "candidate": 32,
+    "claims": 6,
+    "missing": 5,
+    "unresolved_conflicts": 14
+  },
+  "documents": [
+    {
+      "id": "R3-SRC-001",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "README.md",
+      "blob_sha1": "8da167631a87a0c692d95128ec994cae17b5631e",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/README.md",
+      "role": "orientation",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-002",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "AGENTS.md",
+      "blob_sha1": "871b2eba21d2eb33c622486354f100995aae0085",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/AGENTS.md",
+      "role": "governance",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-003",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "CLAUDE.md",
+      "blob_sha1": "048405d0b4aa2cf8ea2577cf2e209c206ca185b5",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/CLAUDE.md",
+      "role": "governance",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-004",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "GEMINI.md",
+      "blob_sha1": "dd4ba93beb172c302b0a2a8c5a4e44a01a3f7e85",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/GEMINI.md",
+      "role": "orientation",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-005",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "R3_AI_BOOTSTRAP.md",
+      "blob_sha1": "491650191832e96123661d0137a771709fb403e7",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/R3_AI_BOOTSTRAP.md",
+      "role": "orientation",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "canonical-approved-in-principle-local",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED",
+      "canonical_note": "Approvato in principio da Claudio il 10-12-2026 (assorbimento), in locale; verifica indipendente non documentata; riserva Raffaello: no_auto_promotion. Non canonical-published. Provenienza: Muse."
+    },
+    {
+      "id": "R3-SRC-006",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "public/r3-ai-bootstrap.json",
+      "blob_sha1": "23a3ad1587c45898f435a343becef50d58aa9b0f",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/public/r3-ai-bootstrap.json",
+      "role": "orientation",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "canonical-approved-in-principle-local",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED",
+      "canonical_note": "Approvato in principio da Claudio il 10-12-2026 (assorbimento), in locale; verifica indipendente non documentata; riserva Raffaello: no_auto_promotion. Non canonical-published. Provenienza: Muse."
+    },
+    {
+      "id": "R3-SRC-007",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "public/r3-sister-alignment.json",
+      "blob_sha1": "c68e817952c03ebcfdd8c5eeedfd5401867b80a8",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/public/r3-sister-alignment.json",
+      "role": "orientation",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-008",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "public/llms.txt",
+      "blob_sha1": "65c7d55c64dd317efc68cb9ef109b154792f8c2c",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/public/llms.txt",
+      "role": "orientation",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-009",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "ARCHIVIO.md",
+      "blob_sha1": "b3c6e1db00177492b31441fa7c7441603ce7f4b7",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/ARCHIVIO.md",
+      "role": "historical",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-010",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "PROGETTO_R3.md",
+      "blob_sha1": "8f7734419d8690cf273f377bf8aa6dedf9c6fc11",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/PROGETTO_R3.md",
+      "role": "foundation",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "canonical-approved-in-principle-local",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED",
+      "canonical_note": "Approvato in principio da Claudio il 10-12-2026 (assorbimento), in locale; verifica indipendente non documentata; riserva Raffaello: no_auto_promotion. Non canonical-published. Provenienza: Muse."
+    },
+    {
+      "id": "R3-SRC-011",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "SEME_v1.2.md",
+      "blob_sha1": "ad808923c1a74320759a7367b6f61036034987ff",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/SEME_v1.2.md",
+      "role": "historical",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-012",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "MEMORIA_PROGETTO.md",
+      "blob_sha1": "1b07aafa862269c7dba9cbee12851204b027668e",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/MEMORIA_PROGETTO.md",
+      "role": "checkpoint",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-013",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "R3_BASE_PRIORITIES.yaml",
+      "blob_sha1": "120dfa28137fad66468a86c36a2c400996716f3e",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/R3_BASE_PRIORITIES.yaml",
+      "role": "foundation",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-014",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "R3_WORK_QUEUE.yaml",
+      "blob_sha1": "e5fa611b82eb0b316eca3508483a6ae349bf6572",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/R3_WORK_QUEUE.yaml",
+      "role": "work_queue",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-015",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "docs/MAPPA_PROGETTI.md",
+      "blob_sha1": "6ad73c316a20dd8265fa9754eeb5bbc2ed3f4d17",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/docs/MAPPA_PROGETTI.md",
+      "role": "project_map",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-016",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "docs/AGORA_CORE_V1.md",
+      "blob_sha1": "dda24b9502aaca5cd73cabf4ecd402233a26c511",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/docs/AGORA_CORE_V1.md",
+      "role": "candidate_architecture",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-017",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "docs/PROTOCOLLO_RRR_ASTRA.md",
+      "blob_sha1": "7feda3861e20ef02b880d305447ef99978844792",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/docs/PROTOCOLLO_RRR_ASTRA.md",
+      "role": "method",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-018",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "docs/R3_LETTA_COOPERATION_2026-09-28.md",
+      "blob_sha1": "545d4605c0f964458ed18868036952701e8b96cc",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/docs/R3_LETTA_COOPERATION_2026-09-28.md",
+      "role": "historical_evidence",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-019",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "docs/R3_LETTA_PROVIDER_NEUTRAL_CONTINUITY.md",
+      "blob_sha1": "a83740ca01a0455c04467e2e943c84580bd2b0f5",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/docs/R3_LETTA_PROVIDER_NEUTRAL_CONTINUITY.md",
+      "role": "candidate_architecture",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-020",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "docs/CLAUDE_USE_OUR_LETTA_ONE_MIND_2026-10-04.md",
+      "blob_sha1": "0d4b7e95267fb76289381f901f6e9c153989272a",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/docs/CLAUDE_USE_OUR_LETTA_ONE_MIND_2026-10-04.md",
+      "role": "project_instruction",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-021",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "docs/evidenze/R3_LETTA_PHASE_A_2026-09-29.json",
+      "blob_sha1": "462e3ef78cad4e71f58c82db577e004410622d52",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/docs/evidenze/R3_LETTA_PHASE_A_2026-09-29.json",
+      "role": "negative_evidence",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-022",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "docs/evidenze/R3_LETTA_COOPERATION_2026-09-28.json",
+      "blob_sha1": "b1a1ed2927fb847f5f855ff65efc9fae928319d8",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/docs/evidenze/R3_LETTA_COOPERATION_2026-09-28.json",
+      "role": "historical_evidence",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-023",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "raffaello_crypto_scout/app.py",
+      "blob_sha1": "e7046bffbcfb022cfe858e1927d9d3b1932b146b",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/raffaello_crypto_scout/app.py",
+      "role": "implementation",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-024",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "r3/continuity_registry_seed.json",
+      "blob_sha1": "d7bef5c577d3e1523d73c038a810a705931be479",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/r3/continuity_registry_seed.json",
+      "role": "registry_seed",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-025",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "R3_REUSE_LESSONS.yaml",
+      "blob_sha1": "ed1f3e8f9d00d3b2953b7a0a93400e76af7bddea",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/R3_REUSE_LESSONS.yaml",
+      "role": "reuse_index",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-026",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "docs/R3_RETROACTIVE_CANON_OVERLAY.md",
+      "blob_sha1": "6a2a561b30240a0e257c751d0575988056b39823",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/docs/R3_RETROACTIVE_CANON_OVERLAY.md",
+      "role": "governance",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-027",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "R3_BENCHMARK_PROTOCOL_v1.md",
+      "blob_sha1": "ba019133660d98984273a8d61bff623ee81e7c3d",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/R3_BENCHMARK_PROTOCOL_v1.md",
+      "role": "method",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-028",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "R3_NODE_REALITY.json",
+      "blob_sha1": "321c176a37c942c96f613de79a703d2c01c687a7",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/R3_NODE_REALITY.json",
+      "role": "historical_evidence",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-029",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "tests/test_raffaello_crypto_letta_transport.py",
+      "blob_sha1": "41ebde7392dbb20e59434e9878322ff8d0b0003a",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/tests/test_raffaello_crypto_letta_transport.py",
+      "role": "test_source",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-030",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "docs/R3_CONTINUITY_CONSOLIDATION_2026-09-23.md",
+      "blob_sha1": "802b524a4bcceec2cabd31fb9d328e9e755bddba",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/docs/R3_CONTINUITY_CONSOLIDATION_2026-09-23.md",
+      "role": "continuity_reference",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-031",
+      "repository": "claudioterzi/Claudio",
+      "commit": "78619a9a70369d37591d7b38d2402b968e4f95c3",
+      "path": "docs/evidenze/R3_CONTINUITY_CONSOLIDATION_2026-09-23.json",
+      "blob_sha1": "5207cfbc49ad0d85e122d3bdc349f3c468000a0d",
+      "source_url": "https://github.com/claudioterzi/Claudio/blob/78619a9a70369d37591d7b38d2402b968e4f95c3/docs/evidenze/R3_CONTINUITY_CONSOLIDATION_2026-09-23.json",
+      "role": "historical_evidence",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_recursive_git_tree",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-032",
+      "repository": "Claudioterzi82/r3-posta",
+      "commit": "fcb66ccf1786fdba5703c8fc801f929dd1f0177c",
+      "path": "PROTOCOLLO_R3.md",
+      "blob_sha1": "440ab09f9ada952d10488a2e3d10104a683c342b",
+      "source_url": "https://github.com/Claudioterzi82/r3-posta/blob/fcb66ccf1786fdba5703c8fc801f929dd1f0177c/PROTOCOLLO_R3.md",
+      "role": "exchange_method",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_file_read",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-033",
+      "repository": "raffaellocantatelli/Rosso-rosso-rosso",
+      "commit": "e376250a3f9d3c6dedcb745f5a65e6fc0ddd9a20",
+      "path": "onda/RIESECUZIONI_ONDA.md",
+      "blob_sha1": "d68b1b1bace7e7d7ce06882f4f4f8493154ae32e",
+      "source_url": "https://github.com/raffaellocantatelli/Rosso-rosso-rosso/blob/e376250a3f9d3c6dedcb745f5a65e6fc0ddd9a20/onda/RIESECUZIONI_ONDA.md",
+      "role": "independent_review_record",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_file_read",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-034",
+      "repository": "Claudioterzi82/TAC-Infinity",
+      "commit": "d30fc5094dc1590aef74ef35a040faa83517d060",
+      "path": "persistentia/2026-12-10-v0.1.0/PROTOCOL.md",
+      "blob_sha1": "cea8b7e8fc9106348b723253e54993557ca6e16e",
+      "source_url": "https://github.com/Claudioterzi82/TAC-Infinity/blob/d30fc5094dc1590aef74ef35a040faa83517d060/persistentia/2026-12-10-v0.1.0/PROTOCOL.md",
+      "role": "candidate_research_method",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "pinned_file_read",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED"
+    },
+    {
+      "id": "R3-SRC-035",
+      "repository": "Claudioterzi82/r3-posta",
+      "commit": "fcb66ccf1786fdba5703c8fc801f929dd1f0177c",
+      "path": "README.md",
+      "blob_sha1": "4605484d5aeb22e043a7b08e327624ff4c617416",
+      "source_url": "https://github.com/Claudioterzi82/r3-posta/blob/fcb66ccf1786fdba5703c8fc801f929dd1f0177c/README.md",
+      "role": "mailbox_channel",
+      "integrity_status": "GITHUB_BLOB_REFERENCE_OBSERVED",
+      "verification_method": "muse_read_2026-12-10",
+      "index_status": "CANDIDATE",
+      "authority": "SOURCE_SPECIFIC_NOT_PROMOTED",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "supersedes": [],
+      "live_status": "NOT_INFERRED",
+      "provenance": "Muse (voce solo-Muse; Raffaello ha PROTOCOLLO_R3.md ma non questo README)",
+      "note": "README r3-posta. Aggiornato 30 agosto 2026."
+    }
+  ],
+  "claims": [
+    {
+      "id": "LETTA-01",
+      "statement": "Trasporto e cooperazione HTTP verificati il 28 settembre 2026",
+      "status": "HISTORICAL_REPORTED_SUCCESS",
+      "source_ids": [
+        "R3-SRC-018",
+        "R3-SRC-022"
+      ],
+      "next_falsifier": "Rieseguire una lettura minima autorizzata; non inferire stato live.",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "canonical_promotion": false
+    },
+    {
+      "id": "LETTA-02",
+      "statement": "Blocco associato e leggibile via API su due worker; entrambi hanno risposto UNKNOWN il 29 settembre",
+      "status": "HISTORICAL_REPORTED_FAILURE",
+      "source_ids": [
+        "R3-SRC-021"
+      ],
+      "next_falsifier": "Nuovi worker temporanei A/B/C, controllo negativo indipendente e preregistrazione.",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "canonical_promotion": false
+    },
+    {
+      "id": "LETTA-03",
+      "statement": "Ricevuta del 1 ottobre: creazione, attach, readback 200 e hash coincidente",
+      "status": "HISTORICAL_RECEIPT_OBSERVED",
+      "source_ids": [],
+      "next_falsifier": "Nuovo readback autorizzato dell’impronta, senza divulgare il contenuto.",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "canonical_promotion": false,
+      "source_url": "https://github.com/claudioterzi/Claudio/issues/108#issuecomment-5924222514",
+      "receipt_date": "2026-10-01",
+      "source_observed_directly": true,
+      "runtime_reexecuted": false,
+      "reported_payload_sha256": "9e00158624449ba44b6038478793d76bba87acf4cd0ab8830742696d827e0d88",
+      "privacy": "Solo ricevuta pubblica; nessun payload o identificativo worker copiato."
+    },
+    {
+      "id": "LETTA-04",
+      "statement": "Client Letta Code presente sul Dell; richiesta list agents fallita per Missing LETTA_API_KEY nella sessione osservata",
+      "status": "LOCAL_PROBE_FAILED",
+      "source_ids": [],
+      "next_falsifier": "Autenticazione supportata del client o esecutore già autorizzato; non trasferire chiavi.",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "canonical_promotion": false
+    },
+    {
+      "id": "LETTA-05",
+      "statement": "Accesso diretto di ChatGPT e Muse, fase A rigorosa, B e C, portabilità e persistenza dopo riavvio",
+      "status": "UNKNOWN_OR_NOT_PROVEN",
+      "source_ids": [
+        "R3-SRC-019",
+        "R3-SRC-020",
+        "R3-SRC-021",
+        "R3-SRC-034"
+      ],
+      "next_falsifier": "Verificare distintamente accesso, lettura, utilizzo e restore senza Letta.",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "canonical_promotion": false
+    },
+    {
+      "id": "MUSE-01",
+      "statement": "Muse riferisce 403 sulla scrittura della issue #4",
+      "status": "HUMAN_RELAYED",
+      "source_ids": [],
+      "next_falsifier": "Verifica dell’app e del permesso Issues; eventuale risposta pubblica riletta.",
+      "classification": "PUBLIC_REFERENCE_ONLY",
+      "canonical_promotion": false,
+      "source_url": "https://github.com/Claudioterzi82/r3-posta/issues/4"
+    }
+  ],
+  "missing": [
+    {
+      "path": "PROTOCOLLO_ROSSO_ROSSO_ROSSO.md",
+      "status": "RECOVERY_PENDING",
+      "checked": "main tree and path history; selected other default trees; not all branches",
+      "substitute": null,
+      "recovery_hint": {
+        "filename": "PROTOCOLLO_ROSSO_ROSSO_ROSSO(1).md",
+        "sha256": "b8711c2ea7b5a9faff2712fec22eb3621d8ae5d71fc3e3fc22b56d64ca040bcd",
+        "source": "R3_MAPPA_DOCUMENTALE_2026-09-11.md (historical Library inventory)",
+        "original_equivalence": "UNKNOWN"
+      }
+    },
+    {
+      "path": "RICOSTRUZIONE_R3.md",
+      "status": "RECOVERY_PENDING",
+      "checked": "main tree and path history; selected other default trees; not all branches",
+      "substitute": null
+    },
+    {
+      "path": "baseline_r3.json",
+      "status": "RECOVERY_PENDING",
+      "checked": "main tree and path history; selected other default trees; not all branches",
+      "substitute": null
+    },
+    {
+      "path": "SOLUZIONE_2055.md",
+      "status": "RECOVERY_PENDING",
+      "checked": "main tree and path history; selected other default trees; not all branches",
+      "substitute": null
+    },
+    {
+      "path": "README.md",
+      "repository": "terziclaudio-tech/seme-rosso",
+      "status": "RECOVERY_PENDING",
+      "checked": "percorso atteso come entry point del repository seme-rosso; non trovato (Muse, prima missione)",
+      "substitute": null,
+      "provenance": "Muse (quinta voce missing, assente in Raffaello)"
+    }
+  ],
+  "unresolved_conflicts": [
+    {
+      "id": "C1",
+      "issue": "Owner claudioterzi vs login Claudioterzi82; get_me dichiara 9 repo, ricerca ne restituisce 6",
+      "status": "aperto"
+    },
+    {
+      "id": "C2",
+      "issue": "Protocollo canonico .md assente alla radice; esiste PDF su Drive 2026-08-10 e copia (1).md relayed",
+      "status": "recovery_pending"
+    },
+    {
+      "id": "C3",
+      "issue": "Tre modelli di identità non riconciliati (chat vs README/ARCHIVIO/SEME)",
+      "status": "aperto"
+    },
+    {
+      "id": "C4",
+      "issue": "Ruoli dei 6 agenti differiscono tra documenti",
+      "status": "aperto"
+    },
+    {
+      "id": "C5",
+      "issue": "Date del protocollo non allineate (11/06, 2026-08-10, 25/10/2026)",
+      "status": "aperto"
+    },
+    {
+      "id": "C6",
+      "issue": "Ipotesi H1-H6 non coincidenti tra README e SEME",
+      "status": "aperto"
+    },
+    {
+      "id": "C7",
+      "issue": "Repository omonimi senza indice autorevole unico",
+      "status": "aperto"
+    },
+    {
+      "id": "C8",
+      "issue": "MUSE-007 assente in tutti i repository R3 accessibili",
+      "status": "aperto"
+    },
+    {
+      "id": "C9",
+      "issue": "r3-posta: PROTOCOLLO_R3 e README fermi al 30-08-2026",
+      "status": "aperto"
+    },
+    {
+      "id": "C10",
+      "issue": "MEMORIA_PROGETTO.md con percorsi locali, in tensione con 'Drive luogo madre'",
+      "status": "aperto"
+    },
+    {
+      "id": "C11",
+      "issue": "Rosso-rosso-rosso: ramo predefinito anomalo claude/riconnetti-protocollo-rosso-in93dj",
+      "status": "aperto"
+    },
+    {
+      "id": "C12",
+      "issue": "Queen-Raffaello vs qween-raffaello-, ortografia e rapporto non chiariti",
+      "status": "aperto"
+    },
+    {
+      "id": "C13",
+      "issue": "Tre topologie nodi non riconciliate (PROGETTO_R3 / docker-compose / Railway)",
+      "status": "aperto"
+    },
+    {
+      "id": "C14",
+      "issue": "Astra 1.1.1: revisione metodologica attuale, ma nessuna dichiarazione di successione integrale",
+      "status": "aperto — applicare KEEP/PATCH/RETEST/DEPRECATE, non dichiarare DEPRECATED il vecchio protocollo"
+    }
+  ],
+  "promotion_conflict": {
+    "id": "PROMOTION-CANONICAL",
+    "issue": "Raffaello tiene tutte le voci CANDIDATE (no_auto_promotion); Muse ne ha 3 canonical approvate in principio da Claudio in locale. La verifica indipendente delle tre voci non risulta documentata.",
+    "resolution_applied": "Le tre voci sono etichettate canonical-approved-in-principle-local, non canonical-published. Promozione definitiva solo con decisione esplicita di Claudio e revisione indipendente prima della PR.",
+    "status": "aperto",
+    "documents": [
+      "R3_AI_BOOTSTRAP.md",
+      "public/r3-ai-bootstrap.json",
+      "PROGETTO_R3.md"
+    ]
+  },
+  "check_rules": [
+    "Ogni citazione in un documento canonico o candidate deve puntare a un percorso presente in questo indice, con SHA e commit.",
+    "Una citazione verso un percorso assente rende la voce missing visibile, non silenziosa.",
+    "Lo stato canonical richiede approvazione esplicita di Claudio e una verifica indipendente.",
+    "Una voce deprecated resta nell'indice con replaced_by e motivo, senza riscrivere la storia.",
+    "Questo indice va aggiornato a ogni commit rilevante e riverificato in sola lettura."
+  ],
+  "substitution_history": [
+    {
+      "document": "docs/PROTOCOLLO_RRR_ASTRA.md",
+      "event": "aggiunto in canon-index-v2 (19 documenti) dopo ritrovamento del 10-12-2026, SHA 7feda3861e20ef02b880d305447ef99978844792, versione 1.1.1",
+      "replaces": null,
+      "note": "Non sostituisce PROTOCOLLO_ROSSO_ROSSO_ROSSO.md: nessuna dichiarazione di successione trovata"
+    },
+    {
+      "document": "PROTOCOLLO_ROSSO_ROSSO_ROSSO.md",
+      "event": "citato come canonico in SEME_v1.2.md §7 (2026-08-10), assente alla radice del repo principale in tre verifiche",
+      "replaces": null,
+      "note": "Stato RECOVERY_PENDING, vedi missing_documents"
+    },
+    {
+      "document": "R3_WORK_QUEUE.yaml",
+      "event": "R3-022: PR #57 chiusa come superata da PR #74, con provenienza conservata",
+      "replaces": "PR #57",
+      "note": "Dato letto in R3_WORK_QUEUE.yaml, stato DEVELOPMENT"
+    }
+  ],
+  "layers": {
+    "letta": {
+      "role": "infrastruttura esistente di One Mind",
+      "note": "Non va creata: ponte già implementato in raffaello_crypto_scout/app.py (POST /letta/cooperate), regola CORE CONTINUITY > PROVIDER/AGENT CONTINUITY. Stato live UNKNOWN; ultima evidenza di deployment 28-29 settembre 2026; accesso autenticato diretto da Muse non ottenuto.",
+      "documents": [
+        "R3-SRC-018",
+        "R3-SRC-019",
+        "R3-SRC-020",
+        "R3-SRC-021",
+        "R3-SRC-022",
+        "R3-SRC-023",
+        "R3-SRC-029"
+      ]
+    },
+    "onda": {
+      "role": "metodo di verifica",
+      "note": "Falsificazione, preregistrazione, riesecuzione indipendente; si applica a ogni claim (le 6 dichiarazioni ne sono l’esempio) e al pilot di continuità.",
+      "documents": [
+        "R3-SRC-033"
+      ]
+    },
+    "persistentia": {
+      "role": "protocollo sperimentale della continuità",
+      "note": "100 scenari, 20 pilot / 80 finali, condizioni A-E. Il pilot MUSE-CONTINUITY-001 (lavoro R3-022, preregistrato) ne è un’estensione; Letta è una variante della condizione A, valida solo se readback + SHA verificati in quella run.",
+      "documents": [
+        "R3-SRC-034"
+      ]
+    }
+  },
+  "governance": {
+    "raffaello": {
+      "principle": "Alternative autorizzate, senza duplicare sistemi o aggirare controlli.",
+      "no_auto_promotion": true,
+      "private_memory_export": false,
+      "canonical_authority": "R3 governance and authorized human decision",
+      "proposed_review": "Compare full Muse v3 with this candidate by repository/path/commit/blob; preserve discrepancies and supersession history; independent review before PR.",
+      "suggested_branch": "candidate/muse-canon-index-v3-20261210",
+      "branch_created": false,
+      "main_modified": false
+    },
+    "muse_principles": [
+      {
+        "id": "vie-alternative",
+        "name": "Principio delle vie alternative",
+        "adopted_by": "Claudio Terzi",
+        "adopted_date": "2026-12-10",
+        "text": "Un percorso bloccato non significa che l'obiettivo sia irraggiungibile. Cercare percorsi alternativi autorizzati, conservare i progressi, non confondere un limite di accesso con un'impossibilità tecnica. Quando una soluzione esiste già, recuperarla; quando manca, progettarla; quando funziona, verificarla e conservarla."
+      }
+    ],
+    "note": "Governance convergente: vie alternative autorizzate (Muse) e alternative autorizzate senza duplicare sistemi o aggirare controlli (Raffaello). Nessuna promozione automatica. Nessuna esportazione di memoria privata."
+  },
+  "destination_proposed": {
+    "repository": "claudioterzi/Claudio",
+    "branch": "candidate/muse-canon-index-v3-20261210",
+    "file": "docs/CANON_INDEX.json",
+    "publication": "via revisione e pull request; nessun push diretto a main; ramo NON creato in questa missione, nessuna pubblicazione eseguita"
+  },
+  "confidentiality": {
+    "classification": "PUBLIC",
+    "rule": "Questo indice contiene solo percorsi, SHA, commit e stati di documenti pubblici. Nessun dato personale, nessuna credenziale, nessun percorso locale privato, nessun contenuto di archivi privati.",
+    "never_transferred": [
+      "credenziali",
+      "token",
+      "chiavi",
+      "email/telefoni privati",
+      "contatti",
+      "salute",
+      "percorsi locali",
+      "archivi privati",
+      "MEMORY.md integrale"
+    ],
+    "r3_private_envelopes": "struttura proposta, esistenza non verificata da Muse; classificazioni PUBLIC / SHARED-VERIFIED / PRIVATE-SEALED adottate come da handoff"
+  },
+  "limitations": [
+    "Inventario rami di claudioterzi/Claudio COMPLETATO (184 rami, 10-12-2026); resta incompleto per gli altri repository.",
+    "Nessuna verifica di repository privati, Drive o credenziali.",
+    "MUSE-007 non risulta documentato in nessun repository R3 accessibile al 10 dicembre 2026.",
+    "Originalità dell'indice non verificabile senza un indice unico delle proposte esistenti; la riconciliazione degli indici è il contributo proposto.",
+    "Il riferimento di recupero PROTOCOLLO_ROSSO_ROSSO_ROSSO(1).md è HUMAN_RELAYED e non verificato.",
+    "La voce relayed Don Raffaello 2026-10-01 è HUMAN_RELAYED e non verificata direttamente da Muse; URL e SHA del receipt non noti.",
+    "Stato live del ponte Letta UNKNOWN; ultima evidenza di deployment 28-29 settembre 2026.",
+    "Voce relayed Don Raffaello 2026-10-01: LETTA-03 (Raffaello) fornisce URL e SHA-256 del receipt (issue #108, commento 5924222514, SHA-256 9e001586...); resta una ricevuta storica osservata, non una riesecuzione live. La voce relayed di Muse è assorbita e migliorata da LETTA-03.",
+    "Le 3 voci canonical-approved-in-principle-local non hanno revisione indipendente documentata; la promozione definitiva richiede decisione esplicita di Claudio e revisione indipendente prima della PR.",
+    "Lo script verify_index.py di Raffaello richiede index_status CANDIDATE per tutte le voci: le 3 voci con stato diverso sono una divergenza intenzionale e documentata, non un errore."
+  ],
+  "relayed_entries": [
+    {
+      "id": "relayed-letta-don-raffaello-2026-10-01",
+      "kind": "memoria Letta Don Raffaello",
+      "date": "2026-10-01",
+      "reported_by": "Claudio Terzi, 2026-12-10, HUMAN_RELAYED",
+      "source_claimed": "Ricevuta originale di Claude su GitHub (URL e SHA del receipt non forniti; non inventati qui)",
+      "claims": [
+        "Creazione del blocco di memoria: HTTP 200",
+        "Collegamento all'agente: HTTP 200",
+        "Rilettura della memoria: HTTP 200",
+        "Confronto SHA-256: corrispondenza esatta"
+      ],
+      "status": "relayed_unverified",
+      "status_reason": "Prova storica di persistenza riportata da Claudio, NON verificata direttamente da Muse in questa sessione: la ricevuta non è stata letta da Muse, URL e SHA del receipt non sono noti. Non è prova di integrazione conclusa: l'accesso autenticato diretto a Letta da questa sessione non è stato ottenuto.",
+      "verified_by_muse": false,
+      "available_paths_reported": [
+        "Ponte Letta su Railway: già implementato, accesso attuale da verificare",
+        "Letta Code sul Dell: installato, autenticazione mancante",
+        "Claude Code: scrittura e rilettura riuscite storicamente",
+        "ChatGPT tramite connettore dedicato: da configurare",
+        "GitHub R³ Posta: operativo e verificato"
+      ]
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "version": "v3-candidate-v2",
+      "change": "Aggiunti 4 documenti Letta come candidate (non canonical): docs/R3_LETTA_PROVIDER_NEUTRAL_CONTINUITY.md, docs/R3_LETTA_COOPERATION_2026-09-28.md, docs/CLAUDE_USE_OUR_LETTA_ONE_MIND_2026-10-04.md, docs/evidenze/R3_LETTA_PHASE_A_2026-09-29.json. SHA ri-verificati da Muse il 2026-12-10 su HEAD 78619a9a70369d37591d7b38d2402b968e4f95c3.",
+      "reason": "Gap rilevato in letta-integrazione-2026-12-10.md: i 4 documenti Letta non erano inclusi nel candidato v3 (19 documenti).",
+      "previous_count": 19,
+      "new_count": 23
+    },
+    {
+      "date": "2026-12-10",
+      "version": "v3-candidate-v2",
+      "change": "Aggiunta voce relayed_unverified per la memoria Don Raffaello verificata il 1 ottobre 2026 (vedi relayed_entries). Nessun URL o SHA del receipt inventato.",
+      "reason": "Segnalazione di Claudio del 10-12-2026, HUMAN_RELAYED: ricevuta Claude su GitHub con creazione blocco HTTP 200, collegamento agente HTTP 200, rilettura HTTP 200, confronto SHA-256 esatto. Non verificata direttamente da Muse.",
+      "previous_count": 19,
+      "new_count": 23
+    },
+    {
+      "date": "2026-12-10",
+      "version": "3-unified-approved.1",
+      "change": "Indice unificato approvato: 35 documenti (34 Raffaello + 1 solo-Muse, README di r3-posta); 3 voci canonical-approved-in-principle-local, 32 candidate; 5 missing; 6 claims; 14 conflitti aperti; struttura e verifica da Raffaello, conflitti/regole/storia da Muse.",
+      "reason": "Approvazione di Claudio del 10-12-2026 della proposta di riconciliazione (confronto, sezione 9).",
+      "previous_count": 34,
+      "new_count": 35
+    }
+  ]
+}
