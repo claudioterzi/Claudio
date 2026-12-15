@@ -9,6 +9,7 @@ Ogni brief espone i motivi della scelta e i dossier precedenti. [Criteri e limit
 
 ## Brief generati
 
+- [15 December 2026 — Protocollo Scudo — Tasking Satellite Personale](./2026-12-15.md) *(Desiderio #2)*
 - [14 December 2026 — Protocollo Scudo — Tasking Satellite Personale](./2026-12-14.md) *(Desiderio #2)*
 - [13 December 2026 — Protocollo Scudo — Tasking Satellite Personale](./2026-12-13.md) *(Desiderio #2)*
 - [12 December 2026 — Protocollo Scudo — Tasking Satellite Personale](./2026-12-12.md) *(Desiderio #2)*
