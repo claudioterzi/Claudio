@@ -3,6 +3,7 @@
 import importlib.util
 from pathlib import Path
 import sys
+import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
@@ -68,6 +69,43 @@ class StudioGenerationTests(unittest.TestCase):
         with patch.object(STUDIO, 'genera_brief', side_effect=RuntimeError('empty section')):
             with self.assertRaisesRegex(RuntimeError, 'empty section'):
                 STUDIO.genera_brief_parallelo(None)
+
+    def test_no_key_uses_public_api_before_saving(self):
+        source = Mock(return_value='documented brief')
+        with patch.dict(STUDIO.os.environ, {'ANTHROPIC_API_KEY': ''}), \
+             patch.dict(sys.modules, {'studio_fonti': SimpleNamespace(genera_brief_fonti=source)}), \
+             patch.object(STUDIO, 'salva') as save:
+            STUDIO.main()
+        selezioni = STUDIO._priorita().seleziona_temi(STUDIO.TEMI)
+        source.assert_called_once_with(STUDIO.TEMI, STUDIO.datetime.date.today(),
+                                       indici=[s['indice'] for s in selezioni])
+        save.assert_called_once()
+        self.assertIn('Perché questi temi', save.call_args.args[0])
+        self.assertTrue(save.call_args.args[0].endswith('documented brief'))
+        self.assertEqual(save.call_args.args[1], STUDIO.get_tema())
+
+    def test_index_replaces_stale_rotation_and_preserves_old_links(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / 'output/morning_brief'
+            folder.mkdir(parents=True)
+            old_link = '- [Old brief](./2026-06-20.md)'
+            (folder / 'INDICE.md').write_text('# Index\n## Piano di Rotazione\n| Domenica | Wildcard Creativo |\n' + old_link + '\n')
+            with patch.object(STUDIO, '__file__', str(Path(tmp) / 'scripts/studio_notturno.py')):
+                STUDIO.salva('new brief', STUDIO.TEMI[1])
+            index = (folder / 'INDICE.md').read_text()
+            self.assertIn(old_link, index)
+            self.assertIn('Fino a tre temi già lavorati', index)
+            self.assertNotIn('Piano di Rotazione', index)
+            self.assertNotIn('Domenica', index)
+            self.assertNotIn('Wildcard Creativo', index)
+
+    def test_repeated_run_links_the_day_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch.object(STUDIO, '__file__', str(Path(tmp) / 'scripts' / 'studio_notturno.py')):
+                STUDIO.salva('first', STUDIO.TEMI[0])
+                brief = STUDIO.salva('second', STUDIO.TEMI[0])
+            self.assertEqual(brief.read_text(), 'second')
+            self.assertEqual((brief.parent / 'INDICE.md').read_text().count(f'](./{brief.name})'), 1)
 
 
 if __name__ == '__main__':

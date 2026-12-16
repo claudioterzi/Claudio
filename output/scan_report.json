@@ -1,5 +1,5 @@
 {
-  "ts": "2026-11-04T13:46:00.731879",
+  "ts": "2026-12-16T01:53:54.776607",
   "score_sistema": 94,
   "sicurezza": {
     "agente": "CODE_SCANNER",
@@ -17,14 +17,14 @@
     ],
     "pattern_scansionati": 14,
     "ok": true,
-    "tempo_s": 0.114
+    "tempo_s": 0.089
   },
   "qualita": {
     "agente": "CODE_SCANNER",
     "modulo": "qualità",
     "score_salute": 84,
-    "score_debito": 123,
-    "debito_per_1k_righe": 8.2,
+    "score_debito": 124,
+    "debito_per_1k_righe": 8.1,
     "problemi_critici": [],
     "moduli_peggiori": [
       {
@@ -32,11 +32,11 @@
         "debito": 15
       },
       {
-        "file": "sdq1/guardian.py",
+        "file": "sdq1/nas.py",
         "debito": 13
       },
       {
-        "file": "sdq1/nas.py",
+        "file": "sdq1/guardian.py",
         "debito": 13
       },
       {
@@ -49,14 +49,122 @@
       }
     ],
     "pattern_analizzati": 11,
-    "file_py_analizzati": 97,
-    "tempo_s": 0.074
+    "file_py_analizzati": 99,
+    "tempo_s": 0.057
   },
   "dipendenze": {
     "agente": "CODE_SCANNER",
     "modulo": "dipendenze",
     "n_moduli": 35,
     "import_interni": {
+      "onda_garden_bridge": [
+        "from .onda_protocol import new_envelope, validate_envelope"
+      ],
+      "futures.simulatore": [
+        "from .scenari import Scenario"
+      ],
+      "futures.__init__": [
+        "from .scenari import SCENARI_DEFAULT",
+        "from .simulatore import SimulatoreScenari, RisultatoScenario"
+      ],
+      "config.__init__": [
+        "from .loader import SDQ1Config, AgenteConfig, carica_config"
+      ],
+      "memory.vss": [
+        "from .store import MemoriaVettoriale, RisultatoRicerca"
+      ],
+      "telegram.__init__": [
+        "from .botmanager import BotManager, BotRole, TelegramMessage"
+      ],
+      "sar.sar": [
+        "from ..memory.vss import VectorStateStore",
+        "from .ciclo import CicloAutoriflessione, EsitoCiclo",
+        "from .coerenza import IndiceCoerenza",
+        "from .memoria_evolutiva import MemoriaEvolutiva, PatternRico",
+        "from .persistence import PersistenzaSAR",
+        "from .tensioni import MappaTeensioni, Polo, Tensione"
+      ],
+      "memory.__init__": [
+        "from .store import MemoriaVettoriale, Ricordo, RisultatoRice",
+        "from .vss import VectorStateStore"
+      ],
+      "sar.persistence": [
+        "from .coerenza import IndiceCoerenza, CoppiaCoerenza",
+        "from .memoria_evolutiva import MemoriaEvolutiva, PatternRico",
+        "from .tensioni import MappaTeensioni, Polo, Tensione, Osserv"
+      ],
+      "sar.ciclo": [
+        "from .tensioni import Tensione"
+      ],
+      "agents.__init__": [
+        "from .base import AgenteBase, MessaggioAgente, RispostaAgent",
+        "from .registry import costruisci_agenti, registra"
+      ],
+      "agents.registry": [
+        "from ..config.loader import AgenteConfig, SDQ1Config",
+        "from .base import AgenteBase"
+      ],
+      "sar.memoria_evolutiva": [
+        "from ..memory.vss import VectorStateStore"
+      ],
+      "agents.implementazioni": [
+        "from ..config.loader import AgenteConfig",
+        "from ..llm.client import ClaudeClient",
+        "from ..memory.store import MemoriaVettoriale",
+        "from ..memory.vss import VectorStateStore",
+        "from .base import AgenteBase, MessaggioAgente, RispostaAgent",
+        "from .registry import registra"
+      ],
+      "voli.__main__": [
+        "from .caccia import main"
+      ],
+      "voli.__init__": [
+        "from .agenti import CronistaVoli, EsitoScout, ScoutVoli, Val",
+        "from .caccia import Cacciatore, RisultatoCaccia",
+        "from .rotte import ROTTE, Rotta, rotte_per_tag"
+      ],
+      "voli.agenti": [
+        "from .. import notifiche",
+        "from .ambiente import telegram_pronto",
+        "from .rotte import Rotta"
+      ],
+      "sar.agenti_autonomi": [
+        "from .scacchiera_quantica import AutoriflessoreV3, Scacchier"
+      ],
+      "voli.caccia": [
+        "from . import lowcost, radar",
+        "from .agenti import CronistaVoli, ScoutVoli, ValutatoreVoli,",
+        "from .ambiente import telegram_pronto",
+        "from .rotte import ROTTE, Rotta, rotte_per_tag"
+      ],
+      "llm.providers.gemini_provider": [
+        "from .base import ProviderBase"
+      ],
+      "llm.providers.stub_provider": [
+        "from .base import ProviderBase"
+      ],
+      "llm.providers.openai_provider": [
+        "from .base import ProviderBase"
+      ],
+      "llm.providers.anthropic_provider": [
+        "from .base import ProviderBase"
+      ],
+      "llm.providers.ollama_provider": [
+        "from .base import ProviderBase"
+      ],
+      "orchestrator.gerarchico": [
+        "from ..agents.base import AgenteBase, MessaggioAgente, Rispo",
+        "from ..config.loader import SDQ1Config",
+        "from ..persistence.store import StatoStore"
+      ],
+      "llm.providers.__init__": [
+        "from .anthropic_provider import AnthropicProvider",
+        "from .base import ProviderBase, RispostaProvider",
+        "from .gemini_provider import GeminiProvider",
+        "from .ollama_provider import OllamaProvider",
+        "from .openai_provider import OpenAIProvider, DeepSeekProvide",
+        "from .stub_provider import StubProvider"
+      ],
       "sar.__init__": [
         "from .archivio_vivente import ArchivioVivente",
         "from .ciclo import CicloAutoriflessione, EsitoCiclo",
@@ -72,50 +180,15 @@
         "from .sognatore import SognatoreSDQ, VisioneSognatrice",
         "from .tensioni import MappaTeensioni, Tensione, Polo, Osserv"
       ],
-      "sar.ciclo": [
-        "from .tensioni import Tensione"
+      "monitoring.metrics": [
+        "from ..persistence.store import StatoStore"
       ],
-      "sar.sar": [
-        "from ..memory.vss import VectorStateStore",
-        "from .ciclo import CicloAutoriflessione, EsitoCiclo",
-        "from .coerenza import IndiceCoerenza",
-        "from .memoria_evolutiva import MemoriaEvolutiva, PatternRico",
-        "from .persistence import PersistenzaSAR",
-        "from .tensioni import MappaTeensioni, Polo, Tensione"
+      "llm.router": [
+        "from .providers import (",
+        "from .specializzazioni import classifica, nodo_per_problema"
       ],
-      "sar.persistence": [
-        "from .coerenza import IndiceCoerenza, CoppiaCoerenza",
-        "from .memoria_evolutiva import MemoriaEvolutiva, PatternRico",
-        "from .tensioni import MappaTeensioni, Polo, Tensione, Osserv"
-      ],
-      "sar.agenti_autonomi": [
-        "from .scacchiera_quantica import AutoriflessoreV3, Scacchier"
-      ],
-      "sar.memoria_evolutiva": [
-        "from ..memory.vss import VectorStateStore"
-      ],
-      "memory.__init__": [
-        "from .store import MemoriaVettoriale, Ricordo, RisultatoRice",
-        "from .vss import VectorStateStore"
-      ],
-      "memory.vss": [
-        "from .store import MemoriaVettoriale, RisultatoRicerca"
-      ],
-      "persistence.__init__": [
-        "from .store import StatoStore, InMemoryStore, RedisStore, cr"
-      ],
-      "futures.__init__": [
-        "from .scenari import SCENARI_DEFAULT",
-        "from .simulatore import SimulatoreScenari, RisultatoScenario"
-      ],
-      "onda_garden_bridge": [
-        "from .onda_protocol import new_envelope, validate_envelope"
-      ],
-      "futures.simulatore": [
-        "from .scenari import Scenario"
-      ],
-      "config.__init__": [
-        "from .loader import SDQ1Config, AgenteConfig, carica_config"
+      "monitoring.health": [
+        "from ..llm.router import LLMRouter, PROVIDER_REGISTRY"
       ],
       "monitoring.__init__": [
         "from .health import HealthChecker, StatoSalute",
@@ -124,79 +197,12 @@
       "llm.client": [
         "from .router import LLMRouter"
       ],
-      "monitoring.health": [
-        "from ..llm.router import LLMRouter, PROVIDER_REGISTRY"
-      ],
-      "monitoring.metrics": [
-        "from ..persistence.store import StatoStore"
-      ],
-      "telegram.__init__": [
-        "from .botmanager import BotManager, BotRole, TelegramMessage"
+      "persistence.__init__": [
+        "from .store import StatoStore, InMemoryStore, RedisStore, cr"
       ],
       "llm.__init__": [
         "from .client import ClaudeClient",
         "from .router import LLMRouter, RegolaRouter, crea_router_da_"
-      ],
-      "llm.router": [
-        "from .providers import (",
-        "from .specializzazioni import classifica, nodo_per_problema"
-      ],
-      "agents.__init__": [
-        "from .base import AgenteBase, MessaggioAgente, RispostaAgent",
-        "from .registry import costruisci_agenti, registra"
-      ],
-      "voli.__init__": [
-        "from .agenti import CronistaVoli, EsitoScout, ScoutVoli, Val",
-        "from .caccia import Cacciatore, RisultatoCaccia",
-        "from .rotte import ROTTE, Rotta, rotte_per_tag"
-      ],
-      "agents.registry": [
-        "from ..config.loader import AgenteConfig, SDQ1Config",
-        "from .base import AgenteBase"
-      ],
-      "voli.caccia": [
-        "from . import lowcost, radar",
-        "from .agenti import CronistaVoli, ScoutVoli, ValutatoreVoli,",
-        "from .ambiente import telegram_pronto",
-        "from .rotte import ROTTE, Rotta, rotte_per_tag"
-      ],
-      "orchestrator.gerarchico": [
-        "from ..agents.base import AgenteBase, MessaggioAgente, Rispo",
-        "from ..config.loader import SDQ1Config",
-        "from ..persistence.store import StatoStore"
-      ],
-      "agents.implementazioni": [
-        "from ..config.loader import AgenteConfig",
-        "from ..llm.client import ClaudeClient",
-        "from ..memory.store import MemoriaVettoriale",
-        "from ..memory.vss import VectorStateStore",
-        "from .base import AgenteBase, MessaggioAgente, RispostaAgent",
-        "from .registry import registra"
-      ],
-      "llm.providers.openai_provider": [
-        "from .base import ProviderBase"
-      ],
-      "llm.providers.__init__": [
-        "from .anthropic_provider import AnthropicProvider",
-        "from .base import ProviderBase, RispostaProvider",
-        "from .gemini_provider import GeminiProvider",
-        "from .ollama_provider import OllamaProvider",
-        "from .openai_provider import OpenAIProvider, DeepSeekProvide",
-        "from .stub_provider import StubProvider"
-      ],
-      "voli.__main__": [
-        "from .caccia import main"
-      ],
-      "llm.providers.ollama_provider": [
-        "from .base import ProviderBase"
-      ],
-      "llm.providers.gemini_provider": [
-        "from .base import ProviderBase"
-      ],
-      "voli.agenti": [
-        "from .. import notifiche",
-        "from .ambiente import telegram_pronto",
-        "from .rotte import Rotta"
       ],
       "__main__": [
         "from .agents import costruisci_agenti, implementazioni",
@@ -208,27 +214,24 @@
         "from .monitoring import HealthChecker, MetricsCollector",
         "from .orchestrator.gerarchico import OrchestratoreGerarchico",
         "from .persistence.store import crea_store"
-      ],
-      "llm.providers.anthropic_provider": [
-        "from .base import ProviderBase"
-      ],
-      "llm.providers.stub_provider": [
-        "from .base import ProviderBase"
       ]
     },
     "dipendenze_esterne": {
-      "drive_rapid_analyzer": [
-        "typesafe_sister"
-      ],
-      "voli.radar": [
-        "email",
-        "xml"
+      "cloud_raffaello": [
+        "raffaello_identita"
       ],
       "github_rapid_analyzer": [
         "typesafe_sister"
       ],
       "notifiche": [
         "raffaello_identita"
+      ],
+      "voli.radar": [
+        "email",
+        "xml"
+      ],
+      "drive_rapid_analyzer": [
+        "typesafe_sister"
       ]
     },
     "pacchetti_esterni": [
@@ -238,15 +241,15 @@
       "xml"
     ],
     "circolari_sospette": [],
-    "tempo_s": 0.026
+    "tempo_s": 0.02
   },
   "metriche": {
     "agente": "CODE_SCANNER",
     "modulo": "metriche",
-    "file_analizzati": 97,
-    "totale_righe": 18111,
-    "totale_funzioni": 677,
-    "totale_classi": 148,
+    "file_analizzati": 99,
+    "totale_righe": 18520,
+    "totale_funzioni": 702,
+    "totale_classi": 151,
     "top5_per_dimensione": [
       {
         "file": "sdq1/__main__.py",
@@ -260,10 +263,10 @@
       },
       {
         "file": "sdq1/notifiche.py",
-        "righe_totali": 815,
-        "righe_codice": 688,
+        "righe_totali": 824,
+        "righe_codice": 695,
         "commenti": 26,
-        "vuote": 101,
+        "vuote": 103,
         "funzioni": 18,
         "classi": 0,
         "complessita": 8.8
@@ -409,13 +412,13 @@
         "complessita": 6.8
       },
       "sdq1/benchmark_controlled.py": {
-        "righe_totali": 218,
-        "righe_codice": 191,
-        "commenti": 1,
-        "vuote": 26,
-        "funzioni": 8,
+        "righe_totali": 259,
+        "righe_codice": 223,
+        "commenti": 4,
+        "vuote": 32,
+        "funzioni": 11,
         "classi": 1,
-        "complessita": 6.1
+        "complessita": 6.4
       },
       "sdq1/benchmark_integrity.py": {
         "righe_totali": 277,
@@ -425,6 +428,15 @@
         "funzioni": 9,
         "classi": 1,
         "complessita": 7.4
+      },
+      "sdq1/cloud_raffaello.py": {
+        "righe_totali": 36,
+        "righe_codice": 31,
+        "commenti": 0,
+        "vuote": 5,
+        "funzioni": 1,
+        "classi": 0,
+        "complessita": 6.0
       },
       "sdq1/config/__init__.py": {
         "righe_totali": 3,
@@ -742,10 +754,10 @@
         "complessita": 2.8
       },
       "sdq1/notifiche.py": {
-        "righe_totali": 815,
-        "righe_codice": 688,
+        "righe_totali": 824,
+        "righe_codice": 695,
         "commenti": 26,
-        "vuote": 101,
+        "vuote": 103,
         "funzioni": 18,
         "classi": 0,
         "complessita": 8.8
@@ -1074,6 +1086,15 @@
         "classi": 0,
         "complessita": 1.9
       },
+      "sdq1/tests/test_daily.py": {
+        "righe_totali": 323,
+        "righe_codice": 290,
+        "commenti": 0,
+        "vuote": 33,
+        "funzioni": 21,
+        "classi": 3,
+        "complessita": 1.7
+      },
       "sdq1/verification_harness.py": {
         "righe_totali": 203,
         "righe_codice": 179,
@@ -1174,7 +1195,7 @@
         "complessita": 3.2
       }
     },
-    "tempo_s": 0.048
+    "tempo_s": 0.037
   },
-  "tempo_totale_s": 0.262
+  "tempo_totale_s": 0.202
 }

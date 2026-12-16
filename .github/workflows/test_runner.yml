@@ -73,13 +73,17 @@ jobs:
       - name: Installa dipendenze
         run: |
           python -m pip install --upgrade pip
-          pip install anthropic "openai>=1.50.0" "google-genai>=1.0.0" pyyaml flask mistralai 'fakeredis[lua]'
+          python -m pip install -r requirements.txt -r requirements-test.txt
+          python -m pip check
 
       - name: Verifica import principali
         run: |
           python -c "from tarocchi import MAZZO, cerca_carta; print(f'Mazzo OK: {len(MAZZO)} carte')"
           python -c "from sdq1.notifiche import invia; print('notifiche OK')"
           python -c "from sdq1.llm.providers import AnthropicProvider; print('providers OK')"
+
+      - name: Test regressioni Daily offline
+        run: python -m unittest discover -s sdq1/tests -p 'test_daily.py' -v
 
       - name: Verifica Flask app
         run: |
@@ -110,6 +114,9 @@ jobs:
           python -m unittest discover -s tests -p 'test_typesafe*.py'
           npm ci --prefix tests --ignore-scripts
           npm run --prefix tests test:fabbrica
+
+      - name: Test TERZI/0.1
+        run: python -m unittest tests.test_terzi_flow
 
       - name: Test mazzo completo
         run: |
