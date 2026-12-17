@@ -83,6 +83,19 @@ nodo SkyID end-to-end sul bus.
   universale via satellite (registra/verifica/lista/revoca/stats). L'Architetto
   instrada qui i comandi `skyid`; l'azione è nel payload. Avvio: `python agente_skyid.py`.
 
+## Motore autonomo
+
+- **RaffaAutonomo** (`motore_autonomo.py`) — l'Architetto che **decide da solo**:
+  tiene una lista di obiettivi e, a ogni ciclo, sceglie il più promettente tra
+  quelli *azionabili* (capacità sicura + un agente vivo che la offre), lo dispaccia,
+  ne registra l'esito e itera (euristica onesta: priorità × novità).
+  **Il cancello** (limite non negoziabile): agisce in autonomia solo sulle
+  capacità in `capacita_autonome`; tutto ciò che è esterno/irreversibile
+  (`pubblica…`, `deploy…`, `paga…`, `invia…`, `cancella…`, …) **non** viene
+  eseguito — diventa una **proposta** per Claudio. È limitato (`max_cicli`),
+  fermabile (`attivo=False`) e ogni decisione va sul registro di audit.
+  Avvio: `python motore_autonomo.py` (o `avvia_autonomo()`).
+
 ## Da fare (moduli attesi)
 
 - Altri agenti per capacità, ciascuno sottoclasse di `AgenteONDA` con la propria
