@@ -69,14 +69,21 @@ python test_onda.py        # oppure: pytest test_onda.py
 ```
 
 Verifica costanti/nomi, serializzazione `Busta`, discovery §5, ACK+RISPOSTA e
-l'idempotenza — tutto in-process, senza rete.
+l'idempotenza — tutto in-process, senza rete. `test_agente_skyid.py` verifica il
+nodo SkyID end-to-end sul bus.
+
+## Agenti esecutori
+
+- **SkyID** (`agente_skyid.py`) — capacità `skyid`: identità universale via
+  satellite (registra/verifica/lista/revoca/stats). L'Architetto instrada qui i
+  comandi `skyid`; l'azione è nel payload. Avvio: `python agente_skyid.py`.
 
 ## Da fare (moduli attesi)
 
 - **SENTIN** — sorveglia gli heartbeat e pubblica `agente_offline` quando un
   nodo smette di battere; l'Architetto già lo ascolta e riassegna gli orfani.
-- Gli agenti esecutori veri (per capacità), ciascuno sottoclasse di
-  `AgenteONDA` con la propria `esegui_comando`.
+- Altri agenti per capacità, ciascuno sottoclasse di `AgenteONDA` con la propria
+  `esegui_comando` (sul modello di `agente_skyid.py`).
 
 ---
 *Primitive del bus costruite da Claude (Verde) a partire da `raffa_001.py` di
