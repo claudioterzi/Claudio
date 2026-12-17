@@ -72,16 +72,19 @@ Verifica costanti/nomi, serializzazione `Busta`, discovery §5, ACK+RISPOSTA e
 l'idempotenza — tutto in-process, senza rete. `test_agente_skyid.py` verifica il
 nodo SkyID end-to-end sul bus.
 
-## Agenti esecutori
+## Nodi del bus
 
-- **SkyID** (`agente_skyid.py`) — capacità `skyid`: identità universale via
-  satellite (registra/verifica/lista/revoca/stats). L'Architetto instrada qui i
-  comandi `skyid`; l'azione è nel payload. Avvio: `python agente_skyid.py`.
+- **SENTIN** (`sentin.py`) — la Sentinella: sorveglia i battiti
+  (`sdq1:bus:battito:*`) e pubblica `agente_offline` quando un nodo che aveva
+  visto vivo smette di battere. L'Architetto lo ascolta e riassegna i compiti
+  orfani (§3). Niente falsi positivi all'avvio; si ri-arma se un nodo torna.
+  Avvio: `python sentin.py`.
+- **SkyID** (`agente_skyid.py`) — esecutore, capacità `skyid`: identità
+  universale via satellite (registra/verifica/lista/revoca/stats). L'Architetto
+  instrada qui i comandi `skyid`; l'azione è nel payload. Avvio: `python agente_skyid.py`.
 
 ## Da fare (moduli attesi)
 
-- **SENTIN** — sorveglia gli heartbeat e pubblica `agente_offline` quando un
-  nodo smette di battere; l'Architetto già lo ascolta e riassegna gli orfani.
 - Altri agenti per capacità, ciascuno sottoclasse di `AgenteONDA` con la propria
   `esegui_comando` (sul modello di `agente_skyid.py`).
 
