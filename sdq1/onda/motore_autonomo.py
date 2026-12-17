@@ -69,6 +69,9 @@ class RaffaAutonomo(Raffa):
         self.obiettivi: list[Obiettivo] = []
         self.capacita_autonome: set[str] = set(capacita_autonome or ())
         self.max_tentativi = max_tentativi
+        # gancio opzionale: chiamato (sincrono) quando un obiettivo diventa proposta
+        # — es. per avvisare Claudio su Telegram. Non deve mai far cadere il ciclo.
+        self.notificatore = None
 
     # ---------- agenda ----------
 
@@ -108,6 +111,16 @@ class RaffaAutonomo(Raffa):
                 return ob
         return None
 
+    async def applica_approvazioni(self, ids) -> list[str]:
+        """Approva in blocco gli obiettivi i cui id sono nell'elenco (es. le
+        approvazioni arrivate da Telegram). Ritorna gli id effettivamente applicati."""
+        applicati: list[str] = []
+        noti = {o.id for o in self.obiettivi}
+        for ob_id in ids:
+            if ob_id in noti and await self.approva(ob_id) is not None:
+                applicati.append(ob_id)
+        return applicati
+
     # ---------- decisione ----------
 
     async def _candidati(self) -> list[Obiettivo]:
@@ -125,6 +138,11 @@ class RaffaAutonomo(Raffa):
             if ob.stato == "pendente" and not self._eseguibile(ob):
                 ob.stato = "proposto"
                 await self._audita("proposta", ob)
+                if self.notificatore is not None:
+                    try:
+                        self.notificatore(ob)
+                    except Exception:  # noqa: BLE001 — una notifica non deve fermare il motore
+                        log.exception("[%s] notifica proposta fallita (%s)", self.id, ob.id)
 
         candidati = await self._candidati()
         if not candidati:
@@ -164,14 +182,20 @@ class RaffaAutonomo(Raffa):
 
     # ---------- i due modi di girare ----------
 
-    async def esegui(self, max_cicli: int = 50, intervallo: float = 0.0) -> dict[str, Any]:
+    async def esegui(self, max_cicli: int = 50, intervallo: float = 0.0,
+                     prima_di_ogni_ciclo=None) -> dict[str, Any]:
         """Gira il ciclo decisionale fino a quando non c'è più nulla di azionabile
         o si raggiunge max_cicli. Richiede che i listener (risposte/eventi) siano
-        già attivi. Ritorna il resoconto."""
+        già attivi. `prima_di_ogni_ciclo` (opzionale, sync o async) è chiamato a
+        ogni iterazione: è qui che si raccolgono le approvazioni da Telegram."""
         agiti = 0
         for _ in range(max_cicli):
             if not getattr(self, "attivo", True):
                 break
+            if prima_di_ogni_ciclo is not None:
+                esito = prima_di_ogni_ciclo()
+                if asyncio.iscoroutine(esito):
+                    await esito
             ob = await self._un_ciclo()
             if ob is None:
                 break                      # niente da fare: si ferma, non gira a vuoto
@@ -192,7 +216,8 @@ class RaffaAutonomo(Raffa):
             r["cicli"] = cicli
         return r
 
-    async def avvia_autonomo(self, max_cicli: int = 100, intervallo: float = 1.0) -> dict[str, Any]:
+    async def avvia_autonomo(self, max_cicli: int = 100, intervallo: float = 1.0,
+                             prima_di_ogni_ciclo=None) -> dict[str, Any]:
         """Produzione: registra, alza i listener, poi guida da solo."""
         await self._registra()
         await self._scrivi_stato("ATTIVO")
@@ -205,7 +230,8 @@ class RaffaAutonomo(Raffa):
             self.bus.ascolta([CANALE_EVENTI], self._su_evento),
         ))
         try:
-            return await self.esegui(max_cicli=max_cicli, intervallo=intervallo)
+            return await self.esegui(max_cicli=max_cicli, intervallo=intervallo,
+                                     prima_di_ogni_ciclo=prima_di_ogni_ciclo)
         finally:
             listener.cancel()
 

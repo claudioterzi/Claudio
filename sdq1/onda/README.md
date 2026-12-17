@@ -103,6 +103,12 @@ nodo SkyID end-to-end sul bus.
   `approva(id_obiettivo)`; solo allora il motore la esegue, per quel singolo
   obiettivo (conferma manuale prima di ogni esecuzione reale). È così che
   l'autonomia arriva *nella realtà* senza mai scavalcare il mondo fuori da sola.
+- **Ponte Telegram** (`ponte_telegram.py`) — collega il consenso al bot: quando
+  nasce una proposta avvisa Claudio su Telegram (via `bot/pubblica_telegram.py`),
+  e legge `bot/inbox.jsonl` (popolato dal ponte, filtrato sulla sola chat di
+  Claudio) per applicare le approvazioni. Basta rispondere `approvo OB-XXXXXX`.
+  `collega(motore)` imposta la notifica e torna un `prima_di_ogni_ciclo` da dare
+  a `esegui`/`avvia_autonomo`. Senza credenziali l'invio degrada in silenzio.
 
 ## Da fare (moduli attesi)
 
