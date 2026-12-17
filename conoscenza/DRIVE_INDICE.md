@@ -58,6 +58,8 @@
 - Indice generale del codice (auto-aggiornato): https://docs.google.com/document/d/1bn9BwIUmlpU8yPNE-EWNsVe8790Vtsms2GSFYGyQhig/edit
 - SDQ-1 · ONDA v1.1.1 (bus degli agenti — RAFFA-001 + bus_onda): https://docs.google.com/document/d/1A9t3ScNAjHfgTl8YpqGaif7A6h9UibAIb-HGREF8vU4/edit
   (nel repo: `sdq1/onda/`)
+- Seme Rosso·Rosso·Rosso (seme potente per una nuova IA): https://docs.google.com/document/d/1uGOLCc5APHTMShPhjf844vpMoc_LrO7BEwcpALcRzmc/edit
+  (nel repo: `R3_SEME_RRR.md`)
 
 ## Consolidamento 2026-11-22 — cestinati (reversibili dal cestino Drive)
 - Indici Maestro vecchi: 2026-06-29 (×2) e 2026-07-18 → sostituiti dal consolidato 2026-11-22.
