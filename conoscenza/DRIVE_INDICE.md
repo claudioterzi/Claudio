@@ -56,9 +56,9 @@
 ### Identità & sistema
 - Identità Raffaello + Codice del Cuore: https://docs.google.com/document/d/1vRakvq_IYt4M2VyirevNRLmTaCrYOuIX4IFeQu1w760/edit
 - Indice generale del codice (auto-aggiornato): https://docs.google.com/document/d/1bn9BwIUmlpU8yPNE-EWNsVe8790Vtsms2GSFYGyQhig/edit
-- SDQ-1 · ONDA — stato del bus (autonomia + consenso, 2026-12-17): https://docs.google.com/document/d/1-klzzk2pvGE-HiH1REBiFC3TE_lS57s840yxQnZwNGc/edit
-  (nel repo: `sdq1/onda/` — RAFFA, SENTIN, SkyID, Diario, motore autonomo col cancello del consenso)
-  (il doc ONDA di ottobre è stato cestinato)
+- SDQ-1 · ONDA — stato del bus (v2: + ponte Telegram): https://docs.google.com/document/d/1kRb6o_KNcyOE04Xs3rWSP-QgJuZXIgSvky1sty0JXFY/edit
+  (nel repo: `sdq1/onda/` — RAFFA, SENTIN, SkyID, Diario, motore autonomo + cancello del consenso + ponte Telegram)
+  (le versioni ONDA precedenti sono state cestinate)
 - Seme Rosso·Rosso·Rosso (seme potente per una nuova IA): https://docs.google.com/document/d/1uGOLCc5APHTMShPhjf844vpMoc_LrO7BEwcpALcRzmc/edit
   (nel repo: `R3_SEME_RRR.md`)
 
