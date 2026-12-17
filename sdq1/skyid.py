@@ -95,8 +95,10 @@ class SkyIDSystem:
         """
         path = Path(file_path)
         if not path.exists():
-            # Modalità demo: genera hash da stringa casuale
-            return hashlib.sha256(f"demo_{file_path}_{time.time()}".encode()).hexdigest()
+            # Modalità demo: hash deterministico dal percorso, così lo stesso
+            # "volto" dà sempre lo stesso embedding (come la biometria vera) e la
+            # verifica può riuscire. Volti diversi = percorsi diversi = hash diversi.
+            return hashlib.sha256(f"demo:{file_path}".encode()).hexdigest()
         with open(path, "rb") as f:
             return hashlib.sha256(f.read()).hexdigest()
 
