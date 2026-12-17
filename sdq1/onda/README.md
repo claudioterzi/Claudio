@@ -82,6 +82,10 @@ nodo SkyID end-to-end sul bus.
 - **SkyID** (`agente_skyid.py`) — esecutore, capacità `skyid`: identità
   universale via satellite (registra/verifica/lista/revoca/stats). L'Architetto
   instrada qui i comandi `skyid`; l'azione è nel payload. Avvio: `python agente_skyid.py`.
+- **Diario** (`agente_diario.py`) — esecutore, capacità `diario`: il racconto di
+  sé del sistema (`scrivi`/`leggi`). Prima autonomia *nella realtà* a rischio zero:
+  scrive davvero su disco, ma solo nel proprio giornale append-only
+  (`output/onda/diario.jsonl`). Avvio: `python agente_diario.py`.
 
 ## Motore autonomo
 
@@ -95,6 +99,10 @@ nodo SkyID end-to-end sul bus.
   eseguito — diventa una **proposta** per Claudio. È limitato (`max_cicli`),
   fermabile (`attivo=False`) e ogni decisione va sul registro di audit.
   Avvio: `python motore_autonomo.py` (o `avvia_autonomo()`).
+  **Consenso umano:** una proposta resta tale finché un umano non chiama
+  `approva(id_obiettivo)`; solo allora il motore la esegue, per quel singolo
+  obiettivo (conferma manuale prima di ogni esecuzione reale). È così che
+  l'autonomia arriva *nella realtà* senza mai scavalcare il mondo fuori da sola.
 
 ## Da fare (moduli attesi)
 

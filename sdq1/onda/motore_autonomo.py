@@ -53,6 +53,7 @@ class Obiettivo:
     id: str = field(default_factory=lambda: "OB-" + uuid.uuid4().hex[:6].upper())
     stato: str = "pendente"       # pendente|in_corso|fatto|fallito|proposto
     tentativi: int = 0
+    approvato: bool = False       # un umano ha dato il via a questa azione esterna
     risultato: dict | None = None
 
     def valore(self) -> float:
@@ -89,12 +90,30 @@ class RaffaAutonomo(Raffa):
             return False
         return capacita in self.capacita_autonome
 
+    def _eseguibile(self, ob: "Obiettivo") -> bool:
+        """Azionabile se è autonomo, oppure se un umano l'ha approvato (una volta)."""
+        return self._autonomo(ob.capacita) or ob.approvato
+
+    async def approva(self, ob_id: str) -> "Obiettivo | None":
+        """Il consenso umano a un'azione esterna/irreversibile. Dopo l'approvazione
+        il motore potrà eseguirla; vale per quel singolo obiettivo (CLAUDE.md:
+        conferma manuale prima di ogni esecuzione reale)."""
+        for ob in self.obiettivi:
+            if ob.id == ob_id:
+                ob.approvato = True
+                if ob.stato == "proposto":
+                    ob.stato = "pendente"
+                await self._audita("approvata_umano", ob)
+                log.info("[%s] obiettivo %s approvato dall'umano.", self.id, ob.id)
+                return ob
+        return None
+
     # ---------- decisione ----------
 
     async def _candidati(self) -> list[Obiettivo]:
         out: list[Obiettivo] = []
         for ob in self.obiettivi:
-            if ob.stato != "pendente" or not self._autonomo(ob.capacita):
+            if ob.stato != "pendente" or not self._eseguibile(ob):
                 continue
             if await self.agenti_con_capacita(ob.capacita):   # c'è chi sa farlo? (§5)
                 out.append(ob)
@@ -103,7 +122,7 @@ class RaffaAutonomo(Raffa):
     async def _un_ciclo(self) -> Obiettivo | None:
         # i pendenti non-autonomi diventano proposte per Claudio (una volta)
         for ob in self.obiettivi:
-            if ob.stato == "pendente" and not self._autonomo(ob.capacita):
+            if ob.stato == "pendente" and not self._eseguibile(ob):
                 ob.stato = "proposto"
                 await self._audita("proposta", ob)
 
