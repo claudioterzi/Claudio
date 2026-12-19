@@ -1,0 +1,116 @@
+diff --git a/src/freefall/providers/chatgpt.py b/src/freefall/providers/chatgpt.py
+index a3544af..e1ad4e3 100644
+--- a/src/freefall/providers/chatgpt.py
++++ b/src/freefall/providers/chatgpt.py
+@@ -41,12 +41,13 @@ import json
+ import os
+ import re
+ import subprocess
++import sys
+ from collections import deque
+ from glob import glob
+ from pathlib import Path
+ from typing import Any, AsyncIterator, Callable, Sequence
+ 
+-from .. import __version__
++from .. import __version__, _win_acl
+ from .base import Delta, Frame, Message, ProviderError, StreamTiming, ToolSpec
+ 
+ TOOL_NAME = "freefall_commands"
+@@ -185,19 +186,26 @@ def _candidate_dirs(home: Path) -> list[str]:
+ 
+ 
+ def ownership_issue() -> str | None:
+-    """Windows needs a native ownership check before we can trust a CLI."""
+-    if not hasattr(os, "getuid"):
+-        return (
+-            "Freefall could not find a trusted Codex CLI because file ownership checks "
+-            "are unavailable on this platform. Choose another provider."
+-        )
+-    return None
++    """None when this platform can check who owns a file: POSIX, or Windows
++    through its security descriptors (_win_acl)."""
++    if hasattr(os, "getuid"):
++        return None
++    if sys.platform == "win32" and _win_acl.available():
++        return None
++    return (
++        "Freefall could not find a trusted Codex CLI because file ownership checks "
++        "are unavailable on this platform. Choose another provider."
++    )
+ 
+ 
+ def _safe_owner(path: Path) -> bool:
+-    """Owned by root or this user, not writable by others (or by a group that is not wheel/admin)."""
++    """Owned by root or this user, not writable by others (or by a group that is not wheel/admin).
++    On Windows: owned by this user, SYSTEM, Administrators or TrustedInstaller, and no
++    other account may write to it."""
+     if ownership_issue():
+         return False
++    if not hasattr(os, "getuid"):
++        return _win_acl.path_is_trusted(str(path))
+     try:
+         st = path.stat()
+     except OSError:
+@@ -289,6 +297,41 @@ _ENV_KEEP = {
+     "all_proxy",
+     "__CF_USER_TEXT_ENCODING",
+ }
++# Windows: what a program needs to start, find the user's profile (Codex keeps
++# its sign-in under %USERPROFILE%\.codex) and open sockets (Winsock needs
++# SYSTEMROOT). Compared upper-case: Windows variable names ignore case.
++_WIN_ENV_KEEP = {
++    "SYSTEMROOT",
++    "WINDIR",
++    "SYSTEMDRIVE",
++    "USERPROFILE",
++    "HOMEDRIVE",
++    "HOMEPATH",
++    "APPDATA",
++    "LOCALAPPDATA",
++    "PROGRAMDATA",
++    "PROGRAMFILES",
++    "PROGRAMFILES(X86)",
++    "PROGRAMW6432",
++    "COMMONPROGRAMFILES",
++    "TEMP",
++    "TMP",
++    "COMSPEC",
++    "PATHEXT",
++    "USERNAME",
++    "USERDOMAIN",
++    "COMPUTERNAME",
++    "NUMBER_OF_PROCESSORS",
++    "PROCESSOR_ARCHITECTURE",
++    "OS",
++}
++
++
++def _system_path() -> list[str]:
++    if sys.platform == "win32":
++        root = os.environ.get("SYSTEMROOT") or r"C:\Windows"
++        return [os.path.join(root, "System32"), root]
++    return list(_SYSTEM_PATH)
+ 
+ 
+ def child_env(codex: str, env: dict[str, str] | None = None, home: Path | None = None) -> dict[str, str]:
+@@ -296,12 +339,17 @@ def child_env(codex: str, env: dict[str, str] | None = None, home: Path | None =
+     `codex` was found, where it really lives (an npm install runs
+     `#!/usr/bin/env node`), the usual install folders and the system ones."""
+     env = os.environ if env is None else env
+-    out = {k: v for k, v in env.items() if k in _ENV_KEEP or k.startswith("LC_")}
++    win = sys.platform == "win32"
++    out = {
++        k: v
++        for k, v in env.items()
++        if k in _ENV_KEEP or k.startswith("LC_") or (win and k.upper() in _WIN_ENV_KEEP)
++    }
+     folders = [
+         os.path.dirname(codex),
+         os.path.dirname(os.path.realpath(codex)),
+         *_candidate_dirs(home or Path.home()),
+-        *_SYSTEM_PATH,
++        *_system_path(),
+     ]
+     path: list[str] = []
+     for f in folders:

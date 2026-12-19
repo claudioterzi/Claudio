@@ -1,5 +1,27 @@
 # MEMORIA DI PROGETTO — SDQ-1 / Claudio Terzi
 
+## 19/12/2026 — Freefall (agente schermo) installato sul PC
+
+Richiesta di Claudio: scaricare e usare Freefall, l'alternativa open source a OpenAI Skydive
+vista in un reel. Dettagli completi in `integrations/freefall-windows/README.md`.
+
+- Freefall 0.3.0 si trova in `C:\Users\DELL\Freefall\`, estratto senza installazione di
+  sistema. L'hash dell'MSI è verificato.
+- Sul desktop ci sono due icone: «Freefall» e «Freefall - salva chiave API».
+- Correzione locale per usare l'abbonamento ChatGPT su Windows:
+  - nuovo controllo nativo dei permessi (`_win_acl.py`);
+  - ambiente di Codex completato con le variabili di Windows.
+
+  Gli originali sono in `C:\Users\DELL\Freefall-setup\`.
+- Verificato: prova a secco sullo schermo reale; avvio con verifica del cervello
+  («brain verified»); chiamata a Codex arrivata a ChatGPT.
+- Bloccato: il piano ChatGPT ha finito i crediti fino al 23/12/2026 alle 12:28;
+  OmniRoute risponde 402 o 400; il modello locale qwen3.5:4b gira solo su CPU, troppo lento.
+- Decisione aperta per Claudio: creare una chiave OpenAI o Anthropic (consigliate per i
+  controlli di sicurezza), oppure aspettare il 23/12 per ChatGPT.
+- Prossimo passo proposto: collegare Raffaello-SIA a Freefall tramite `freefall mcp`.
+- Il Blocco note del PC ha 40 schede aperte di sessioni precedenti: non toccate.
+
 ## 01/12/2026 — Stato consolidato e prossimi passi (checkpoint 3)
 
 Regola di autorizzazione (Claudio, 01/12/2026, confermata):
