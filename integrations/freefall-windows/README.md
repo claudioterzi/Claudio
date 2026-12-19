@@ -84,6 +84,44 @@ Con la modalità Private si condivide solo l'app scelta. Gemini non ha un buon p
 di sicurezza nel benchmark di Freefall: per le azioni delicate, meglio una chiave
 OpenAI o Anthropic. Le conferme per inviare, cancellare o pagare restano attive.
 
+## Comando per agenti: Codex, Claude Code, Raffaello (19/12/2026)
+
+Su Windows il server MCP non può agire. Il cervello esegue i comandi MCP solo se un'app
+resta collegata, come l'app Mac. Il client Windows invece si collega solo per un compito.
+
+`Freefall-Agisci.ps1` risolve questo limite per qualunque agente con una shell:
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\DELL\Freefall\Freefall-Agisci.ps1 -App CalculatorApp -Compito "calcola 9 per 8"
+```
+
+- Parametri:
+  - `-Modo background` (predefinito, agisce) | `dry-run` (solo piano) | `guide`;
+  - `-Secondi 300`;
+  - `-Modello` come nel lanciatore; vuoto = scelta automatica.
+- Avvia un cervello proprio su una porta libera, con token di verifica
+  («brain verified»), e alla fine lo chiude.
+- Agisce solo dentro l'app indicata (modalità Private).
+- Codice di uscita: quello del client (0 = compito finito); 2 = errore di avvio.
+
+Per Raffaello-SIA, o qualunque programma Python, c'è `freefall_agisci.py`:
+
+```python
+import sys; sys.path.insert(0, r"C:\Users\DELL\Freefall")
+from freefall_agisci import agisci
+esito = agisci("CalculatorApp", "calcola 9 per 8")   # {"ok", "codice", "righe", "comandi"}
+```
+
+Prove sul PC, risultato letto con UI Automation:
+
+- da PowerShell, come farebbe un agente: «calcola 9 per 8» → **72**, uscita 0;
+- dal Python 3.12 di sistema, con `freefall_agisci.py`: «azzera e calcola 100 diviso 4»
+  → **25** (ha azzerato il 72 precedente), `ok: true`, 8 comandi.
+
+Dopo ogni prova non resta nessun cervello acceso e il registro temporaneo è rimosso.
+Non provato: le conferme di Freefall per azioni irreversibili quando gira senza nessuno
+davanti. Il server MCP resta utile per guardare lo schermo (`freefall_observe`).
+
 ## Collegamenti MCP (19/12/2026)
 
 Freefall è registrato come server MCP `freefall` in due agenti:
@@ -112,5 +150,5 @@ use di OpenAI, forse lo stesso di Skydive; non verificato.
    Per una sicurezza migliore, Claudio può creare una chiave OpenAI o Anthropic e
    salvarla con l'icona «Freefall - salva chiave API». L'avvio la sceglie da sola.
 2. Dal 23/12 l'avvio può usare di nuovo l'abbonamento ChatGPT: `Freefall.ps1 -Modello chatgpt`.
-3. Collegare Raffaello-SIA a Freefall tramite `freefall mcp`. Il server MCP passa dallo
-   stesso controllo di sicurezza; HTTP solo su 127.0.0.1, con token.
+3. Raffaello-SIA può già agire con `freefall_agisci.py`. Resta da collegarlo nel suo
+   codice, quando Claudio decide in quali casi deve usarlo.

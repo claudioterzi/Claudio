@@ -31,7 +31,12 @@ vista in un reel. Dettagli completi in `integrations/freefall-windows/README.md`
 - Server MCP `freefall` registrato in Claude Code (scope utente) e in Codex (`config.toml`,
   con backup). Su Windows lavora solo in prova a secco. Claude Code ha la sessione
   scaduta: Claudio deve fare `/login`.
-- Prossimo passo proposto: collegare Raffaello-SIA a Freefall tramite `freefall mcp`.
+- **Agenti che agiscono (19/12/2026):** su Windows MCP può solo guardare (serve un'app
+  sempre collegata). Nuovo `C:\Users\DELL\Freefall\Freefall-Agisci.ps1`: un compito in
+  una sola app, con un cervello verificato che si chiude alla fine.
+  - Per Python e Raffaello: `freefall_agisci.py`, con `agisci(app, compito)`.
+  - Provato: 9×8 = 72 da PowerShell; 100÷4 = 25 dal Python 3.12 di sistema.
+  - Prossimo passo: decidere con Claudio quando Raffaello deve usarlo.
 - Il Blocco note del PC ha 40 schede aperte di sessioni precedenti: non toccate.
 
 ## 01/12/2026 — Stato consolidato e prossimi passi (checkpoint 3)
