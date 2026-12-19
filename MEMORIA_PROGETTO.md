@@ -15,10 +15,19 @@ vista in un reel. Dettagli completi in `integrations/freefall-windows/README.md`
   Gli originali sono in `C:\Users\DELL\Freefall-setup\`.
 - Verificato: prova a secco sullo schermo reale; avvio con verifica del cervello
   («brain verified»); chiamata a Codex arrivata a ChatGPT.
-- Bloccato: il piano ChatGPT ha finito i crediti fino al 23/12/2026 alle 12:28;
-  OmniRoute risponde 402 o 400; il modello locale qwen3.5:4b gira solo su CPU, troppo lento.
-- Decisione aperta per Claudio: creare una chiave OpenAI o Anthropic (consigliate per i
-  controlli di sicurezza), oppure aspettare il 23/12 per ChatGPT.
+- **Funziona (19/12/2026):** Gemini 3.7 Flash tramite OmniRoute
+  (`openai-compatible:cinf/gemini-3.7-flash`). È la scelta automatica dell'icona «Freefall»
+  quando mancano chiavi OpenAI, OpenRouter e Anthropic.
+  - Prova reale nella Calcolatrice: 12×7 = 84 e «calcola 25 piu 17» = 42, letti con
+    UI Automation.
+  - Attenzione: Freefall dichiara «nessun servizio esterno» perché l'indirizzo è locale,
+    ma OmniRoute manda la finestra a Google.
+- Bloccati:
+  - ChatGPT: crediti finiti fino al 23/12/2026 alle 12:28;
+  - Kimi in OmniRoute: accesso scaduto, va ricollegato dalla dashboard;
+  - qwen3.5:4b: gira solo su CPU, troppo lento.
+- Decisione aperta per Claudio: una chiave OpenAI o Anthropic resta consigliata per i
+  controlli di sicurezza.
 - Server MCP `freefall` registrato in Claude Code (scope utente) e in Codex (`config.toml`,
   con backup). Su Windows lavora solo in prova a secco. Claude Code ha la sessione
   scaduta: Claudio deve fare `/login`.

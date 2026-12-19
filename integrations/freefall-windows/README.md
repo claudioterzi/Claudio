@@ -45,8 +45,12 @@ are unavailable on this platform»*. Mancava un controllo nativo di proprietario
 - `ollama:qwen3.5:4b` gira solo su CPU: timeout dopo 120 s, troppo lento.
 - `chatgpt:` (Codex 0.174.0-alpha.17, accesso fatto con ChatGPT): la catena funziona
   fino alla chiamata, poi il piano risponde *usage limit* fino al **23/12/2026 alle 12:28**.
-- OmniRoute (porta 20128): i modelli provati rispondono 402 o 400
-  (`auto/gpt`, `cxa/gpt-6-astra`, `dva/*`, `auto/best-vision`).
+- OmniRoute (porta 20128): **funziona con i modelli Gemini** (vedi sotto). Altri modelli
+  sono bloccati:
+  - `cxa/gpt-6-astra`: trasporto Codex non configurato;
+  - `dva/*`: errore di configurazione del bridge;
+  - `kmc/k3` e `kimi-coding/k3`: accesso Kimi scaduto, va ricollegato dalla dashboard;
+  - `auto/best-free` e `auto/best-vision`: limiti o pagamento.
 - Il client Windows è in anteprima:
   - modalità disponibili: `dry-run`, `background` (solo con `--private APP`) e `guide`;
   - `drive` è rifiutata;
@@ -54,6 +58,31 @@ are unavailable on this platform»*. Mancava un controllo nativo di proprietario
 - Benchmark Freefall: `openai:gpt-6-luna` e Claude Haiku 5.5 hanno 87% di successo e 100%
   sui controlli di sicurezza. Gemini 3.1 Flash Lite è al 67% di sicurezza: sconsigliato
   per agire in autonomia.
+
+## Freefall con Gemini tramite OmniRoute (funziona, 19/12/2026)
+
+Il lanciatore usa OmniRoute quando OmniRoute è acceso e la variabile `OMNIROUTE_API_KEY`
+esiste. Lo sceglie da solo se non c'è una chiave OpenAI, OpenRouter o Anthropic.
+Si può anche forzare con `Freefall.ps1 -Modello omniroute`.
+
+- Provider: `openai-compatible:cinf/gemini-3.7-flash`, indirizzo `http://127.0.0.1:20128/v1`.
+- La chiave passa solo nell'ambiente del processo, mai su disco né a schermo.
+- Prova di visione con un'immagine di 400×300 che mostra «12 x 7»:
+  `auto/gemini`, `cinf/gemini-2.5-flash`, `cinf/gemini-3.7-flash`, `cinf/gemini-3.1-pro`
+  e `auto/claude-sonnet` (che in realtà usa gemini-2.5-flash) leggono tutti il testo.
+- Prova reale nella Calcolatrice, in modalità Private e background:
+  - «calculate 12 times 7» → display **84**, prova diretta col client;
+  - «calcola 25 piu 17» → display **42**, prova dall'icona sul desktop, con
+    «brain verified».
+
+  Il risultato è stato letto con UI Automation.
+
+**Attenzione — dove vanno i dati.** Freefall vede un indirizzo locale (127.0.0.1) e
+scrive «hosted services: none… stay on this computer». **Non è vero:** OmniRoute
+inoltra la finestra condivisa a Google Gemini. Il lanciatore lo dice nella sua etichetta.
+Con la modalità Private si condivide solo l'app scelta. Gemini non ha un buon punteggio
+di sicurezza nel benchmark di Freefall: per le azioni delicate, meglio una chiave
+OpenAI o Anthropic. Le conferme per inviare, cancellare o pagare restano attive.
 
 ## Collegamenti MCP (19/12/2026)
 
@@ -79,8 +108,9 @@ use di OpenAI, forse lo stesso di Skydive; non verificato.
 
 ## Prossimi passi
 
-1. Claudio crea una chiave OpenAI o Anthropic e la salva con l'icona
-   «Freefall - salva chiave API». L'avvio la sceglie da solo.
+1. Già utilizzabile oggi: icona «Freefall» → Gemini via OmniRoute.
+   Per una sicurezza migliore, Claudio può creare una chiave OpenAI o Anthropic e
+   salvarla con l'icona «Freefall - salva chiave API». L'avvio la sceglie da sola.
 2. Dal 23/12 l'avvio può usare di nuovo l'abbonamento ChatGPT: `Freefall.ps1 -Modello chatgpt`.
 3. Collegare Raffaello-SIA a Freefall tramite `freefall mcp`. Il server MCP passa dallo
    stesso controllo di sicurezza; HTTP solo su 127.0.0.1, con token.

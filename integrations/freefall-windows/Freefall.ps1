@@ -1,6 +1,6 @@
 # Freefall - avvio semplice (preparato da Claude, 19/12/2026)
-# Sceglie il modello: chiave OpenAI > OpenRouter > Anthropic > abbonamento ChatGPT (Codex) > Ollama locale.
-# Uso: Freefall.ps1 [-Modello openai|openrouter|anthropic|chatgpt|locale]
+# Sceglie il modello: chiave OpenAI > OpenRouter > Anthropic > OmniRoute (Gemini) > abbonamento ChatGPT (Codex) > Ollama locale.
+# Uso: Freefall.ps1 [-Modello openai|openrouter|anthropic|omniroute|chatgpt|locale]
 param([string]$Modello = '')
 $FF = 'C:\Users\DELL\Freefall\PFiles64\Freefall'
 $Client = Join-Path $FF 'bin\freefall-windows.exe'
@@ -10,11 +10,14 @@ $Brain = "ws://127.0.0.1:$Port/v1/session"
 foreach ($n in 'OPENAI_API_KEY','OPENROUTER_API_KEY','ANTHROPIC_API_KEY') {
   $v = [Environment]::GetEnvironmentVariable($n, 'User'); if ($v) { Set-Item "Env:$n" $v }
 }
+$omniKey = [Environment]::GetEnvironmentVariable('OMNIROUTE_API_KEY', 'User')
+$omniOn = $omniKey -and (Get-NetTCPConnection -State Listen -LocalPort 20128 -ErrorAction SilentlyContinue)
 $codex = Get-ChildItem "$env:LOCALAPPDATA\OpenAI\Codex\bin\*\codex.exe" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 if (-not $Modello) {
   if ($env:OPENAI_API_KEY) { $Modello = 'openai' }
   elseif ($env:OPENROUTER_API_KEY) { $Modello = 'openrouter' }
   elseif ($env:ANTHROPIC_API_KEY) { $Modello = 'anthropic' }
+  elseif ($omniOn) { $Modello = 'omniroute' }
   elseif ($codex) { $Modello = 'chatgpt' }
   else { $Modello = 'locale' }
 }
@@ -23,6 +26,12 @@ switch ($Modello) {
   'openai'     { $provider = 'openai:gpt-6-luna'; $decider = 'openai:gpt-6-luna'; $label = 'OpenAI gpt-6-luna (chiave API)' }
   'openrouter' { $provider = 'openrouter:anthropic/claude-haiku-5.5'; $label = 'Claude Haiku 5.5 via OpenRouter (chiave API)' }
   'anthropic'  { $provider = 'anthropic:claude-haiku-5-5'; $label = 'Claude Haiku 5.5 (chiave Anthropic)' }
+  'omniroute'  {
+    if (-not $omniOn) { Write-Host 'OmniRoute non e'' attivo sulla porta 20128 (o manca OMNIROUTE_API_KEY).' -ForegroundColor Red; Read-Host 'Invio per uscire'; exit 1 }
+    $env:FREEFALL_OPENAI_COMPATIBLE_BASE_URL = 'http://127.0.0.1:20128/v1'; $env:OPENAI_COMPATIBLE_API_KEY = $omniKey
+    $provider = 'openai-compatible:cinf/gemini-3.7-flash'; $env:FREEFALL_MAX_SECONDS = '180'
+    $label = 'Gemini 3.7 Flash via OmniRoute (lo schermo condiviso va a Google)'
+  }
   'chatgpt'    { $provider = 'chatgpt:default'; $env:FREEFALL_CODEX_BIN = $codex.FullName; $label = 'il tuo abbonamento ChatGPT (Codex)' }
   default      { $provider = 'ollama:qwen3.5:4b'; $env:FREEFALL_MAX_SECONDS = '600'; $label = 'qwen3.5:4b sul PC (lento, nulla esce dal PC)' }
 }
