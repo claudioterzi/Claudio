@@ -19,6 +19,9 @@ vista in un reel. Dettagli completi in `integrations/freefall-windows/README.md`
   OmniRoute risponde 402 o 400; il modello locale qwen3.5:4b gira solo su CPU, troppo lento.
 - Decisione aperta per Claudio: creare una chiave OpenAI o Anthropic (consigliate per i
   controlli di sicurezza), oppure aspettare il 23/12 per ChatGPT.
+- Server MCP `freefall` registrato in Claude Code (scope utente) e in Codex (`config.toml`,
+  con backup). Su Windows lavora solo in prova a secco. Claude Code ha la sessione
+  scaduta: Claudio deve fare `/login`.
 - Prossimo passo proposto: collegare Raffaello-SIA a Freefall tramite `freefall mcp`.
 - Il Blocco note del PC ha 40 schede aperte di sessioni precedenti: non toccate.
 

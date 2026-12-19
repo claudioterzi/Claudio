@@ -55,6 +55,28 @@ are unavailable on this platform»*. Mancava un controllo nativo di proprietario
   sui controlli di sicurezza. Gemini 3.1 Flash Lite è al 67% di sicurezza: sconsigliato
   per agire in autonomia.
 
+## Collegamenti MCP (19/12/2026)
+
+Freefall è registrato come server MCP `freefall` in due agenti:
+
+- Claude Code 2.1.314: `claude mcp add freefall -s user -- <python.exe> -I -B -m freefall.cli mcp`
+  (configurazione utente, `C:\Users\DELL\.claude.json`);
+- Codex: sezione `[mcp_servers.freefall]` in `C:\Users\DELL\.codex\config.toml`.
+  Il backup è in `C:\Users\DELL\Freefall-setup\codex-config.toml.bak-20261219`.
+  `codex mcp list` mostra `freefall` come `enabled`.
+
+Prova diretta sul PC: il server espone 9 strumenti e `freefall_observe` restituisce
+l'immagine dello schermo. Su Windows, senza l'app Mac collegata, il server MCP cattura lo
+schermo da solo e resta in **prova a secco**: l'agente vede e pianifica, ma non clicca.
+
+Stato:
+
+- Claude Code: la sessione OAuth è scaduta. Claudio deve fare il login: `claude`, poi `/login`.
+- Codex: crediti finiti fino al 23/12/2026 alle 12:28.
+
+Codex ha già un modulo `cua_repl` con variabili `SKY_CUA_*`. Sembra il motore di computer
+use di OpenAI, forse lo stesso di Skydive; non verificato.
+
 ## Prossimi passi
 
 1. Claudio crea una chiave OpenAI o Anthropic e la salva con l'icona
