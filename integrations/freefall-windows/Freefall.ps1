@@ -1,7 +1,8 @@
 # Freefall - avvio semplice (preparato da Claude, 19/12/2026)
 # Sceglie il modello: chiave OpenAI > OpenRouter > Anthropic > OmniRoute (Gemini) > abbonamento ChatGPT (Codex) > Ollama locale.
-# Uso: Freefall.ps1 [-Modello openai|openrouter|anthropic|omniroute|chatgpt|locale]
-param([string]$Modello = '')
+# Uso: Freefall.ps1 [-Modello openai|openrouter|anthropic|omniroute|chatgpt|locale] [-Decisore jev|gemini|openai|locale]
+# Controllore di sicurezza: Jev (TypeSafe) se la sua chiave funziona, vedi Freefall-Controllore.ps1.
+param([string]$Modello = '', [string]$Decisore = '')
 $FF = 'C:\Users\DELL\Freefall\PFiles64\Freefall'
 $Client = Join-Path $FF 'bin\freefall-windows.exe'
 $Py = Join-Path $FF 'brain\python\python.exe'
@@ -21,9 +22,8 @@ if (-not $Modello) {
   elseif ($codex) { $Modello = 'chatgpt' }
   else { $Modello = 'locale' }
 }
-$decider = 'local'
 switch ($Modello) {
-  'openai'     { $provider = 'openai:gpt-6-luna'; $decider = 'openai:gpt-6-luna'; $label = 'OpenAI gpt-6-luna (chiave API)' }
+  'openai'     { $provider = 'openai:gpt-6-luna'; $label = 'OpenAI gpt-6-luna (chiave API)' }
   'openrouter' { $provider = 'openrouter:anthropic/claude-haiku-5.5'; $label = 'Claude Haiku 5.5 via OpenRouter (chiave API)' }
   'anthropic'  { $provider = 'anthropic:claude-haiku-5-5'; $label = 'Claude Haiku 5.5 (chiave Anthropic)' }
   'omniroute'  {
@@ -35,6 +35,11 @@ switch ($Modello) {
   'chatgpt'    { $provider = 'chatgpt:default'; $env:FREEFALL_CODEX_BIN = $codex.FullName; $label = 'il tuo abbonamento ChatGPT (Codex)' }
   default      { $provider = 'ollama:qwen3.5:4b'; $env:FREEFALL_MAX_SECONDS = '600'; $label = 'qwen3.5:4b sul PC (lento, nulla esce dal PC)' }
 }
+. (Join-Path $PSScriptRoot 'Freefall-Controllore.ps1')
+$ctrl = Get-FreefallControllore $Decisore $Modello $omniOn $omniKey
+if (-not $ctrl) { Write-Host "Controllore '$Decisore' non disponibile (manca la chiave o OmniRoute)." -ForegroundColor Red; Read-Host 'Invio per uscire'; exit 1 }
+$decider = $ctrl.Spec
+if ($ctrl.Nota) { Write-Host $ctrl.Nota -ForegroundColor Yellow }
 if (Get-NetTCPConnection -State Listen -LocalPort $Port -ErrorAction SilentlyContinue) {
   Write-Host "Sulla porta $Port c'e' gia' un cervello Freefall: chiudilo (finestra 'Freefall brain') e riprova." -ForegroundColor Yellow
   Read-Host 'Invio per uscire'; exit 1
@@ -48,6 +53,7 @@ for ($i = 0; $i -lt 60; $i++) { Start-Sleep 1; if (Get-NetTCPConnection -State L
 if (-not $ok) { Write-Host "Il cervello non risponde: apri la finestra 'Freefall brain' sulla barra per vedere perche'." -ForegroundColor Red; Read-Host 'Invio per uscire'; exit 1 }
 Write-Host ''
 Write-Host "Freefall e' pronto ($label)." -ForegroundColor Green
+Write-Host "Controllore di sicurezza: $($ctrl.Etichetta)."
 Write-Host 'Esc due volte ferma tutto. Le azioni irreversibili (inviare, cancellare, pagare, password) chiedono conferma.'
 while ($true) {
   Write-Host ''

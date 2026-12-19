@@ -22,12 +22,15 @@ SCRIPT = Path(r"C:\Users\DELL\Freefall\Freefall-Agisci.ps1")
 MODI = ("background", "dry-run", "guide")
 
 
-def agisci(app: str, compito: str, modo: str = "background", secondi: int = 300, modello: str = "") -> dict:
+def agisci(app: str, compito: str, modo: str = "background", secondi: int = 300, modello: str = "",
+           decisore: str = "") -> dict:
     """Esegue `compito` dentro `app` e restituisce {ok, codice, righe, comandi}.
 
     `modo`: background (agisce), dry-run (solo piano), guide.
     `modello`: vuoto per la scelta automatica, oppure
     openai, openrouter, anthropic, omniroute, chatgpt o locale.
+    `decisore`: controllore di sicurezza; vuoto = automatico (Jev se la chiave
+    TypeSafe funziona), oppure jev, gemini, openai o locale.
     """
     if not app.strip() or not compito.strip():
         raise ValueError("servono un'app e un compito")
@@ -39,6 +42,8 @@ def agisci(app: str, compito: str, modo: str = "background", secondi: int = 300,
     ]
     if modello:
         args += ["-Modello", modello]
+    if decisore:
+        args += ["-Decisore", decisore]
     proc = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace",
                           timeout=int(secondi) + 90)
     righe = [r for r in (proc.stdout + proc.stderr).splitlines() if r.strip()]

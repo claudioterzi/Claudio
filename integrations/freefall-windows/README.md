@@ -122,6 +122,48 @@ Dopo ogni prova non resta nessun cervello acceso e il registro temporaneo è rim
 Non provato: le conferme di Freefall per azioni irreversibili quando gira senza nessuno
 davanti. Il server MCP resta utile per guardare lo schermo (`freefall_observe`).
 
+## Controllore di sicurezza: Jev di TypeSafe (19/12/2026)
+
+Prima di ogni azione che cambia qualcosa, Freefall chiede a un *controllore* (decider)
+quanto è rischiosa. Da 0,6 su 1 in su chiede conferma. Se il controllore non risponde
+in tempo, usa regole fisse offline. Le conferme e il doppio Esc restano comunque attivi.
+
+- **Jev di TypeSafe** è uno dei controllori previsti da Freefall:
+  - `--decider jev`, chiave `TYPESAFE_API_KEY`, `POST https://api.typesafe.ai/v1/systemone`;
+  - riceve il testo dell'azione e, per i clic su un punto dello schermo, anche la schermata.
+- **Sul PC la chiave c'è ma non funziona.** `TYPESAFE_API_KEY` esiste (46 caratteri, senza
+  spazi né virgolette). TypeSafe risponde `401 authentication_error` sia su `/v1/systemone`
+  sia su `GET /v1/models`, che non riceve contenuti. Serve una chiave nuova da
+  console.typesafe.ai.
+- `Salva-chiave-API.ps1`, **scelta 4**: salva la chiave TypeSafe solo dopo averla provata
+  su `/v1/models`. Se TypeSafe la rifiuta, resta quella di prima.
+- `Freefall-Controllore.ps1` (nuovo), usato da `Freefall.ps1` e `Freefall-Agisci.ps1`.
+  Scelta automatica:
+  1. Jev, se la chiave funziona;
+  2. lo stesso servizio del modello che pianifica, così lo schermo non va a nessuno in più:
+     - OpenAI → `openai:gpt-6-luna`;
+     - OmniRoute → `structured:openai-compatible:cinf/gemini-3.7-flash`;
+  3. altrimenti le regole offline.
+
+  Si può forzare con `-Decisore jev|gemini|openai|locale`, o `decisore=` in
+  `freefall_agisci.py`. Se la chiave Jev è rifiutata, gli script lo scrivono in un avviso.
+- **Gemini come controllore**, prova a parte con il solo testo:
+  - «premi 7» nella Calcolatrice → 0/4;
+  - «Invia» su una mail a 2.000 contatti → 4/4;
+  - Shift+Canc sulla cartella Documenti → 4/4.
+
+  Risponde in 4,5–5,5 s. Freefall aspetta di norma 2,5 s, quindi per Gemini il tempo
+  è portato a 8 s (`FREEFALL_RISK_TIMEOUT_S`).
+- **Prova reale** con `Freefall-Agisci.ps1` in scelta automatica: «azzera e calcola 15 per
+  6» nella Calcolatrice.
+  - Avviso su Jev; il cervello conferma
+    `decider=structured:openai-compatible:cinf/gemini-3.7-flash`.
+  - 6 comandi ok, uscita 0, display **90** letto con UI Automation.
+  - Alla fine nessun cervello acceso e nessun registro rimasto.
+- **Non verificato:** quante volte il controllore è stato interpellato durante la prova.
+  Il client non lo mostra e il registro del cervello viene cancellato. Non ho ancora visto
+  Gemini giudicare un'azione rischiosa dentro Freefall.
+
 ## Collegamenti MCP (19/12/2026)
 
 Freefall è registrato come server MCP `freefall` in due agenti:
@@ -152,3 +194,5 @@ use di OpenAI, forse lo stesso di Skydive; non verificato.
 2. Dal 23/12 l'avvio può usare di nuovo l'abbonamento ChatGPT: `Freefall.ps1 -Modello chatgpt`.
 3. Raffaello-SIA può già agire con `freefall_agisci.py`. Resta da collegarlo nel suo
    codice, quando Claudio decide in quali casi deve usarlo.
+4. Jev: Claudio crea una chiave nuova su console.typesafe.ai e la salva con l'icona
+   «Freefall - salva chiave API», scelta 4. Da lì Freefall usa Jev da solo.

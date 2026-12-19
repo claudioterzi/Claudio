@@ -37,7 +37,19 @@ vista in un reel. Dettagli completi in `integrations/freefall-windows/README.md`
   - Per Python e Raffaello: `freefall_agisci.py`, con `agisci(app, compito)`.
   - Provato: 9×8 = 72 da PowerShell; 100÷4 = 25 dal Python 3.12 di sistema.
   - Prossimo passo: decidere con Claudio quando Raffaello deve usarlo.
-- Il Blocco note del PC ha 40 schede aperte di sessioni precedenti: non toccate.
+- **Controllore di sicurezza (19/12/2026):** Claudio ha chiesto di usare Jev di TypeSafe.
+  Freefall lo prevede (`--decider jev`). Sul PC la chiave `TYPESAFE_API_KEY` esiste, ma
+  TypeSafe risponde 401 (chiave rifiutata): serve una chiave nuova, da salvare con l'icona
+  «Freefall - salva chiave API», scelta 4, che la prova prima di salvarla.
+  - Nuovo `Freefall-Controllore.ps1`: usa Jev quando la chiave funziona, altrimenti lo
+    stesso servizio del modello che pianifica (con OmniRoute: Gemini), altrimenti le
+    regole offline.
+  - Provato: Calcolatrice 15×6 = 90 con controllore Gemini; Gemini giudica 0/4 un tasto
+    della Calcolatrice e 4/4 una mail a 2.000 contatti o una cancellazione definitiva.
+- Blocco note (19/12/2026): 41 schede analizzate, testi utili salvati in privato (PC,
+  OneDrive, cartella Drive privata), schede chiuse e archiviate in
+  `C:\Users\DELL\Archivio-Blocco-note\2026-12-19`, ripristinabili. Contenuti personali:
+  restano fuori dal repo.
 
 ## 01/12/2026 — Stato consolidato e prossimi passi (checkpoint 3)
 

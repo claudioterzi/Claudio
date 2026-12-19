@@ -4,13 +4,15 @@
 #   powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\DELL\Freefall\Freefall-Agisci.ps1 -App CalculatorApp -Compito "calcola 12 per 7"
 # -Modo background (agisce, predefinito) | dry-run (solo piano) | guide
 # -Modello come Freefall.ps1: openai|openrouter|anthropic|omniroute|chatgpt|locale (vuoto = scelta automatica)
+# -Decisore controllore di sicurezza: jev|gemini|openai|locale (vuoto = automatico, Jev se la chiave TypeSafe funziona)
 # Codice di uscita: quello del client Freefall (0 = compito finito), 2 = errore di avvio.
 param(
   [Parameter(Mandatory = $true)][string]$App,
   [Parameter(Mandatory = $true)][string]$Compito,
   [ValidateSet('background', 'dry-run', 'guide')][string]$Modo = 'background',
   [int]$Secondi = 300,
-  [string]$Modello = ''
+  [string]$Modello = '',
+  [string]$Decisore = ''
 )
 $ErrorActionPreference = 'Continue'
 $FF = 'C:\Users\DELL\Freefall\PFiles64\Freefall'
@@ -30,9 +32,8 @@ if (-not $Modello) {
   elseif ($codex) { $Modello = 'chatgpt' }
   else { $Modello = 'locale' }
 }
-$decider = 'local'
 switch ($Modello) {
-  'openai'     { $provider = 'openai:gpt-6-luna'; $decider = 'openai:gpt-6-luna' }
+  'openai'     { $provider = 'openai:gpt-6-luna' }
   'openrouter' { $provider = 'openrouter:anthropic/claude-haiku-5.5' }
   'anthropic'  { $provider = 'anthropic:claude-haiku-5-5' }
   'omniroute'  {
@@ -47,6 +48,11 @@ switch ($Modello) {
   'locale'     { $provider = 'ollama:qwen3.5:4b' }
   default      { Write-Output "errore: modello sconosciuto '$Modello'"; exit 2 }
 }
+. (Join-Path $PSScriptRoot 'Freefall-Controllore.ps1')
+$ctrl = Get-FreefallControllore $Decisore $Modello $omniOn $omniKey
+if (-not $ctrl) { Write-Output "errore: controllore '$Decisore' non disponibile (manca la chiave o OmniRoute)"; exit 2 }
+$decider = $ctrl.Spec
+if ($ctrl.Nota) { Write-Output "nota: $($ctrl.Nota)" }
 $env:FREEFALL_MAX_SECONDS = [string][Math]::Max(60, $Secondi - 10)
 # Porta libera scelta dal sistema, cosi' piu' agenti possono lavorare insieme.
 $Port = [int](& $Py -I -B -c "import socket; s=socket.socket(); s.bind(('127.0.0.1', 0)); print(s.getsockname()[1])").Trim()
@@ -64,7 +70,8 @@ try {
     if ($brainProc.HasExited) { break }
   }
   if (-not $ok) { Write-Output "errore: il cervello Freefall non si e' avviato. Ultime righe del suo registro:"; Get-Content $log -ErrorAction SilentlyContinue | Select-Object -Last 5; exit 2 }
-  Write-Output "freefall-agisci: modello $Modello ($provider), app $App, modo $Modo"
+  Write-Output "freefall-agisci: modello $Modello ($provider), controllore $($ctrl.Etichetta), app $App, modo $Modo"
+  Get-Content $log -ErrorAction SilentlyContinue | Where-Object { $_ -match '^(brain listening|note:)' } | ForEach-Object { "cervello: $_" }
   & $Client --brain $Brain --private $App --mode $Modo --text $Compito --seconds $Secondi --yes 2>&1 | ForEach-Object { "$_" }
   $code = $LASTEXITCODE
 } finally {
