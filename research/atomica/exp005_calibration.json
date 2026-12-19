@@ -1,0 +1,97 @@
+{
+  "experiment": "EXP005-CAL",
+  "status": "parameterized theoretical reference, not empirical calibration",
+  "parameters": {
+    "rho": 1000,
+    "c": 1500,
+    "eta": 0.001,
+    "f": 2000000,
+    "T": 298,
+    "contrast": 0.1
+  },
+  "formula": "E=p_peak^2/(4 rho c^2); Fmax=4 pi a^3 k E Phi; drag=6 pi eta a; stiffness=2 k Fmax; sigma=sqrt(kBT/stiffness)",
+  "rows": [
+    {
+      "radius_um": 1,
+      "pressure_kPa": 10,
+      "force_pN": 0.00011697308919809609,
+      "peak_speed_um_s": 0.00620561511820206,
+      "thermal_sigma_um": 45.817616551278704,
+      "ka": 0.008377580409572781,
+      "relaxation_s": 9617.59672855003
+    },
+    {
+      "radius_um": 1,
+      "pressure_kPa": 50,
+      "force_pN": 0.002924327229952402,
+      "peak_speed_um_s": 0.15514037795505153,
+      "thermal_sigma_um": 9.16352331025574,
+      "ka": 0.008377580409572781,
+      "relaxation_s": 384.7038691420012
+    },
+    {
+      "radius_um": 1,
+      "pressure_kPa": 100,
+      "force_pN": 0.011697308919809609,
+      "peak_speed_um_s": 0.6205615118202061,
+      "thermal_sigma_um": 4.58176165512787,
+      "ka": 0.008377580409572781,
+      "relaxation_s": 96.1759672855003
+    },
+    {
+      "radius_um": 5,
+      "pressure_kPa": 10,
+      "force_pN": 0.014621636149762019,
+      "peak_speed_um_s": 0.1551403779550516,
+      "thermal_sigma_um": 4.098052207027146,
+      "ka": 0.04188790204786391,
+      "relaxation_s": 384.70386914200105
+    },
+    {
+      "radius_um": 5,
+      "pressure_kPa": 50,
+      "force_pN": 0.36554090374405046,
+      "peak_speed_um_s": 3.8785094488762892,
+      "thermal_sigma_um": 0.8196104414054289,
+      "ka": 0.04188790204786391,
+      "relaxation_s": 15.388154765680042
+    },
+    {
+      "radius_um": 5,
+      "pressure_kPa": 100,
+      "force_pN": 1.4621636149762018,
+      "peak_speed_um_s": 15.514037795505157,
+      "thermal_sigma_um": 0.40980522070271447,
+      "ka": 0.04188790204786391,
+      "relaxation_s": 3.8470386914200105
+    },
+    {
+      "radius_um": 10,
+      "pressure_kPa": 10,
+      "force_pN": 0.11697308919809615,
+      "peak_speed_um_s": 0.6205615118202064,
+      "thermal_sigma_um": 1.4488802526226958,
+      "ka": 0.08377580409572782,
+      "relaxation_s": 96.17596728550026
+    },
+    {
+      "radius_um": 10,
+      "pressure_kPa": 50,
+      "force_pN": 2.9243272299524037,
+      "peak_speed_um_s": 15.514037795505157,
+      "thermal_sigma_um": 0.28977605052453914,
+      "ka": 0.08377580409572782,
+      "relaxation_s": 3.8470386914200105
+    },
+    {
+      "radius_um": 10,
+      "pressure_kPa": 100,
+      "force_pN": 11.697308919809615,
+      "peak_speed_um_s": 62.05615118202063,
+      "thermal_sigma_um": 0.14488802526226957,
+      "ka": 0.08377580409572782,
+      "relaxation_s": 0.9617596728550026
+    }
+  ],
+  "limitations": "Assumed contrast, ideal 1D standing wave, isolated spheres, no streaming, heating, boundaries or measured pressure. Harmonic thermal sigma only near stable node."
+}

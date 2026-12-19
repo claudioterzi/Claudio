@@ -1,0 +1,30 @@
+{
+  "experiment": "EXP006",
+  "rows": [
+    {
+      "contrast": -0.1,
+      "node_fraction": 0.002,
+      "antinode_fraction": 0.85
+    },
+    {
+      "contrast": 0,
+      "node_fraction": 0.054,
+      "antinode_fraction": 0.054
+    },
+    {
+      "contrast": 0.1,
+      "node_fraction": 0.85,
+      "antinode_fraction": 0.002
+    }
+  ],
+  "parameters": {
+    "radius_um": 5,
+    "pressure_kPa": 50,
+    "frequency_MHz": 2,
+    "particles_per_group": 1000,
+    "dt_s": 0.01,
+    "duration_s": 60
+  },
+  "model": "dx/dt=-v sin(2kx); v signed Gor'kov peak force / Stokes drag; x=0 is pressure node",
+  "limitations": "Ideal deterministic model; contrast values assumed, no diffusion, streaming, heating, interactions or empirical validation."
+}
