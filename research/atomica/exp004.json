@@ -1,0 +1,36 @@
+{
+  "experiment": "EXP004",
+  "model": "dimensionless overdamped drift dx=-sin(pi*x)dt+sqrt(2D) dW, periodic domain [-1,1)",
+  "seed": 12345,
+  "particles": 2000,
+  "steps": 500,
+  "dt": 0.01,
+  "metric": "fraction abs(x)<0.1",
+  "rows": [
+    {
+      "D": 0,
+      "initial": 0.0975,
+      "final": 1,
+      "mean_abs": 8.306210875939079e-7
+    },
+    {
+      "D": 0.01,
+      "initial": 0.0975,
+      "final": 0.924,
+      "mean_abs": 0.04495508578636182
+    },
+    {
+      "D": 0.05,
+      "initial": 0.0975,
+      "final": 0.5535,
+      "mean_abs": 0.10363724723258065
+    },
+    {
+      "D": 0.2,
+      "initial": 0.0975,
+      "final": 0.2785,
+      "mean_abs": 0.2503015620609148
+    }
+  ],
+  "limitations": "Toy model, not calibrated acoustic force; no physical units, particle interactions or material selectivity. No field-off stabilization test."
+}
