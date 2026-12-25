@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-24T13:13:58.482510",
+  "ts": "2026-12-25T13:02:44.963143",
   "score_sistema": 94,
   "sicurezza": {
     "agente": "CODE_SCANNER",
@@ -17,7 +17,7 @@
     ],
     "pattern_scansionati": 14,
     "ok": true,
-    "tempo_s": 0.099
+    "tempo_s": 0.09
   },
   "qualita": {
     "agente": "CODE_SCANNER",
@@ -66,36 +66,19 @@
       "futures.simulatore": [
         "from .scenari import Scenario"
       ],
-      "__main__": [
-        "from .agents import costruisci_agenti, implementazioni",
-        "from .config import carica_config",
-        "from .llm.client import ClaudeClient",
-        "from .llm.router import crea_router_da_config",
-        "from .memory.store import MemoriaVettoriale",
-        "from .memory.vss import VectorStateStore",
-        "from .monitoring import HealthChecker, MetricsCollector",
-        "from .orchestrator.gerarchico import OrchestratoreGerarchico",
-        "from .persistence.store import crea_store"
-      ],
       "orchestrator.gerarchico": [
         "from ..agents.base import AgenteBase, MessaggioAgente, Rispo",
         "from ..config.loader import SDQ1Config",
         "from ..persistence.store import StatoStore"
-      ],
-      "futures.__init__": [
-        "from .scenari import SCENARI_DEFAULT",
-        "from .simulatore import SimulatoreScenari, RisultatoScenario"
-      ],
-      "llm.client": [
-        "from .router import LLMRouter"
       ],
       "voli.agenti": [
         "from .. import notifiche",
         "from .ambiente import telegram_pronto",
         "from .rotte import Rotta"
       ],
-      "llm.providers.anthropic_provider": [
-        "from .base import ProviderBase"
+      "futures.__init__": [
+        "from .scenari import SCENARI_DEFAULT",
+        "from .simulatore import SimulatoreScenari, RisultatoScenario"
       ],
       "voli.caccia": [
         "from . import lowcost, radar",
@@ -103,16 +86,16 @@
         "from .ambiente import telegram_pronto",
         "from .rotte import ROTTE, Rotta, rotte_per_tag"
       ],
-      "llm.providers.ollama_provider": [
-        "from .base import ProviderBase"
-      ],
       "voli.__init__": [
         "from .agenti import CronistaVoli, EsitoScout, ScoutVoli, Val",
         "from .caccia import Cacciatore, RisultatoCaccia",
         "from .rotte import ROTTE, Rotta, rotte_per_tag"
       ],
-      "llm.providers.stub_provider": [
-        "from .base import ProviderBase"
+      "voli.__main__": [
+        "from .caccia import main"
+      ],
+      "llm.client": [
+        "from .router import LLMRouter"
       ],
       "sar.sar": [
         "from ..memory.vss import VectorStateStore",
@@ -122,10 +105,13 @@
         "from .persistence import PersistenzaSAR",
         "from .tensioni import MappaTeensioni, Polo, Tensione"
       ],
-      "voli.__main__": [
-        "from .caccia import main"
+      "llm.providers.anthropic_provider": [
+        "from .base import ProviderBase"
       ],
-      "llm.providers.openai_provider": [
+      "memory.vss": [
+        "from .store import MemoriaVettoriale, RisultatoRicerca"
+      ],
+      "llm.providers.ollama_provider": [
         "from .base import ProviderBase"
       ],
       "sar.persistence": [
@@ -133,18 +119,17 @@
         "from .memoria_evolutiva import MemoriaEvolutiva, PatternRico",
         "from .tensioni import MappaTeensioni, Polo, Tensione, Osserv"
       ],
+      "llm.providers.stub_provider": [
+        "from .base import ProviderBase"
+      ],
       "sar.memoria_evolutiva": [
         "from ..memory.vss import VectorStateStore"
       ],
-      "llm.providers.__init__": [
-        "from .anthropic_provider import AnthropicProvider",
-        "from .base import ProviderBase, RispostaProvider",
-        "from .gemini_provider import GeminiProvider",
-        "from .ollama_provider import OllamaProvider",
-        "from .openai_provider import OpenAIProvider, DeepSeekProvide",
-        "from .stub_provider import StubProvider"
+      "memory.__init__": [
+        "from .store import MemoriaVettoriale, Ricordo, RisultatoRice",
+        "from .vss import VectorStateStore"
       ],
-      "llm.providers.gemini_provider": [
+      "llm.providers.openai_provider": [
         "from .base import ProviderBase"
       ],
       "onda_garden_bridge": [
@@ -165,15 +150,19 @@
         "from .sognatore import SognatoreSDQ, VisioneSognatrice",
         "from .tensioni import MappaTeensioni, Tensione, Polo, Osserv"
       ],
-      "memory.vss": [
-        "from .store import MemoriaVettoriale, RisultatoRicerca"
+      "llm.providers.__init__": [
+        "from .anthropic_provider import AnthropicProvider",
+        "from .base import ProviderBase, RispostaProvider",
+        "from .gemini_provider import GeminiProvider",
+        "from .ollama_provider import OllamaProvider",
+        "from .openai_provider import OpenAIProvider, DeepSeekProvide",
+        "from .stub_provider import StubProvider"
       ],
       "sar.ciclo": [
         "from .tensioni import Tensione"
       ],
-      "memory.__init__": [
-        "from .store import MemoriaVettoriale, Ricordo, RisultatoRice",
-        "from .vss import VectorStateStore"
+      "llm.providers.gemini_provider": [
+        "from .base import ProviderBase"
       ],
       "llm.router": [
         "from .providers import (",
@@ -186,8 +175,12 @@
       "sar.agenti_autonomi": [
         "from .scacchiera_quantica import AutoriflessoreV3, Scacchier"
       ],
-      "persistence.__init__": [
-        "from .store import StatoStore, InMemoryStore, RedisStore, cr"
+      "monitoring.metrics": [
+        "from ..persistence.store import StatoStore"
+      ],
+      "monitoring.__init__": [
+        "from .health import HealthChecker, StatoSalute",
+        "from .metrics import MetricsCollector, MetricaChiamata"
       ],
       "monitoring.health": [
         "from ..llm.router import LLMRouter, PROVIDER_REGISTRY"
@@ -196,16 +189,23 @@
         "from ..config.loader import AgenteConfig, SDQ1Config",
         "from .base import AgenteBase"
       ],
-      "monitoring.metrics": [
-        "from ..persistence.store import StatoStore"
-      ],
-      "monitoring.__init__": [
-        "from .health import HealthChecker, StatoSalute",
-        "from .metrics import MetricsCollector, MetricaChiamata"
-      ],
       "agents.__init__": [
         "from .base import AgenteBase, MessaggioAgente, RispostaAgent",
         "from .registry import costruisci_agenti, registra"
+      ],
+      "__main__": [
+        "from .agents import costruisci_agenti, implementazioni",
+        "from .config import carica_config",
+        "from .llm.client import ClaudeClient",
+        "from .llm.router import crea_router_da_config",
+        "from .memory.store import MemoriaVettoriale",
+        "from .memory.vss import VectorStateStore",
+        "from .monitoring import HealthChecker, MetricsCollector",
+        "from .orchestrator.gerarchico import OrchestratoreGerarchico",
+        "from .persistence.store import crea_store"
+      ],
+      "persistence.__init__": [
+        "from .store import StatoStore, InMemoryStore, RedisStore, cr"
       ],
       "agents.implementazioni": [
         "from ..config.loader import AgenteConfig",
@@ -220,12 +220,12 @@
       "cloud_raffaello": [
         "raffaello_identita"
       ],
+      "drive_rapid_analyzer": [
+        "typesafe_sister"
+      ],
       "voli.radar": [
         "email",
         "xml"
-      ],
-      "drive_rapid_analyzer": [
-        "typesafe_sister"
       ],
       "notifiche": [
         "raffaello_identita"
@@ -241,7 +241,7 @@
       "xml"
     ],
     "circolari_sospette": [],
-    "tempo_s": 0.022
+    "tempo_s": 0.02
   },
   "metriche": {
     "agente": "CODE_SCANNER",
@@ -1195,7 +1195,7 @@
         "complessita": 3.2
       }
     },
-    "tempo_s": 0.044
+    "tempo_s": 0.031
   },
-  "tempo_totale_s": 0.227
+  "tempo_totale_s": 0.203
 }
