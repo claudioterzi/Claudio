@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 from api import tarot_alpha
 from tests.test_agora import init_data, TOKEN, CHAT
+from tests.soglia_ospite import ospite
 
 
 ROOT = Path(__file__).parents[1]
@@ -14,7 +15,7 @@ ROOT = Path(__file__).parents[1]
 
 class AlphaFollowUpApiTests(unittest.TestCase):
     def setUp(self):
-        self.client = tarot_alpha.app.test_client()
+        self.client = ospite(tarot_alpha.app.test_client())
         self.card = json.loads(
             (ROOT / "tarocchi_quantici_alpha.json").read_text(encoding="utf-8")
         )["carte"][0]

@@ -4,11 +4,12 @@ from unittest.mock import patch
 
 from api import tarot_alpha
 from tarocchi.spazio_interpretativo import configuration_space
+from tests.soglia_ospite import ospite
 
 
 class AlphaInterpretiveSpaceTests(unittest.TestCase):
     def setUp(self):
-        self.client = tarot_alpha.app.test_client()
+        self.client = ospite(tarot_alpha.app.test_client())
 
     def test_seven_cards_matches_the_canonical_exact_number(self):
         space = configuration_space(7)

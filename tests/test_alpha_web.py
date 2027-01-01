@@ -3,11 +3,12 @@ import json
 from pathlib import Path
 import unittest
 from tarocchi_web import app
+from tests.soglia_ospite import ospite
 
 
 class AlphaWebTests(unittest.TestCase):
     def setUp(self):
-        self.client = app.test_client()
+        self.client = ospite(app.test_client())
         self.carte = json.loads((Path(__file__).parents[1] / 'tarocchi_quantici_alpha.json').read_text())['carte']
 
     def test_catalogo_completo(self):

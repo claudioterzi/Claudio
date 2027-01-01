@@ -936,6 +936,9 @@ def _response():
     guest, guest_error = _guest_mode(body)
     if guest_error:
         return jsonify({"errore": guest_error[0]}), guest_error[1]
+    if not (provider_authorized or guest):
+        # Soglia: il canone non si legge senza proprietario o invito ospite valido.
+        return jsonify({"errore": "Accesso riservato."}), 401
     if _clean(body.get("modalita"), 40).lower() == "approfondimento":
         result, error = _follow_up(body, guest=guest, provider_authorized=provider_authorized)
         if error:

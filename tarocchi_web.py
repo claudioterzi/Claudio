@@ -145,13 +145,64 @@ def _carte_alpha():
         return json.load(fonte)["carte"]
 
 
+def _serve_alpha(pagina):
+    """Pagine del Canone Alpha: solo proprietario o ospite con invito valido."""
+    from soglia_gate import PAGINE_ALPHA, autorizzato_lettura, nega_pagina
+    if pagina not in PAGINE_ALPHA:
+        return jsonify(errore="Pagina non trovata."), 404
+    if not autorizzato_lettura():
+        return nega_pagina()
+    resp = send_from_directory(_PUBLIC, pagina)
+    resp.headers["Cache-Control"] = "no-store, private"
+    resp.headers["X-Robots-Tag"] = "noindex, nofollow"
+    return resp
+
+
+@app.route("/alpha")
+@app.route("/alpha.html")
+def pagina_alpha():
+    return _serve_alpha("alpha.html")
+
+
+@app.route("/tarocchi")
+@app.route("/tarocchi/")
+@app.route("/lettura-tarocchi")
+@app.route("/lettura-tarocchi/")
+@app.route("/tarocchi-alpha")
+@app.route("/tarocchi-alpha/")
+@app.route("/tarocchi-alpha.html")
+@app.route("/tarocchi-raffaello")
+@app.route("/tarocchi-raffaello/")
+@app.route("/tarocchi-raffaello.html")
+def pagina_tarocchi_alpha():
+    return _serve_alpha("tarocchi-alpha.html")
+
+
+@app.route("/tarocchi-manuale")
+@app.route("/tarocchi-manuale/")
+@app.route("/tarocchi-manuale-alpha.html")
+def pagina_tarocchi_manuale():
+    return _serve_alpha("tarocchi-manuale-alpha.html")
+
+
+@app.route("/riservato/<pagina>")
+def pagina_alpha_riservata(pagina):
+    return _serve_alpha(pagina)
+
+
 @app.route("/api/alpha")
 def alpha_mazzo():
+    from soglia_gate import autorizzato_lettura, nega_api
+    if not autorizzato_lettura():
+        return nega_api()
     return jsonify(_carte_alpha())
 
 
 @app.route("/api/alpha/collasso")
 def alpha_collasso():
+    from soglia_gate import autorizzato_lettura, nega_api
+    if not autorizzato_lettura():
+        return nega_api()
     nome = request.args.get("carta", "").strip()
     asse = request.args.get("asse", "").strip().lower()
     polarita = request.args.get("polarita", "").strip().lower()
