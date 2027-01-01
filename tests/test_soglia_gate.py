@@ -84,5 +84,30 @@ class SogliaGate(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
 
 
+    # File riservati fuori da public/
+    def test_file_con_il_canone_non_sono_piu_in_public(self):
+        import os
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        for nome in ("creazioni.html", "opuscolo.html", "a74-gallery.js"):
+            self.assertFalse(os.path.exists(os.path.join(root, "public", nome)), nome)
+            self.assertTrue(os.path.exists(os.path.join(root, "riservato_static", nome)), nome)
+
+    def test_progetti_e_opuscolo_senza_proprietario_vanno_alla_soglia(self):
+        for percorso in ("/progetti", "/creazioni.html", "/opuscolo.html"):
+            with self.subTest(percorso=percorso):
+                self.assertEqual(self.web.get(percorso).status_code, 302)
+        # l'invito ospite non apre i progetti: è solo per la lettura
+        self.assertEqual(self.web.get("/progetti", query_string={"invito": INVITO}).status_code, 302)
+
+    def test_progetti_e_opuscolo_con_proprietario_si_aprono(self):
+        with patch("soglia_gate.site_owner", return_value=True):
+            self.assertEqual(self.web.get("/progetti").status_code, 200)
+            self.assertEqual(self.web.get("/opuscolo.html").status_code, 200)
+
+    def test_script_gallery_segue_la_lettura(self):
+        self.assertEqual(self.web.get("/a74-gallery.js").status_code, 302)
+        self.assertEqual(self.web.get("/a74-gallery.js", query_string={"invito": INVITO}).status_code, 200)
+
+
 if __name__ == "__main__":
     unittest.main()

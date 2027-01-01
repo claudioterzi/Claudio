@@ -1,6 +1,6 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
 const root=path.resolve(__dirname,'..'),out=[];
-const source=name=>fs.readFileSync(path.join(root,'public',name),'utf8');
+const source=name=>{const file=[path.join(root,'public',name),path.join(root,'riservato_static',name)].find(f=>fs.existsSync(f));return fs.readFileSync(file,'utf8')};
 async function test(name,fn){try{await fn();out.push({name,pass:true})}catch(error){out.push({name,pass:false,error:error.stack});process.exitCode=1}}
 function node(){return {value:'',textContent:'',innerHTML:'',hidden:false,disabled:false,dataset:{},children:[],listeners:{},classList:{add(){},remove(){},toggle(){},contains(){return true}},addEventListener(type,fn){this.listeners[type]=fn},append(...items){this.children.push(...items)},appendChild(item){this.children.push(item)},replaceChildren(...items){this.children=items},setAttribute(){},focus(){},scrollIntoView(){}}}
 function sandbox(extra={}){const ctx={console,URL,URLSearchParams,AbortController,DOMException,TextEncoder,setTimeout,clearTimeout,matchMedia:()=>({matches:false}),...extra};ctx.window=ctx;vm.createContext(ctx);return ctx}

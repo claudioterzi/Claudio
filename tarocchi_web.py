@@ -158,6 +158,39 @@ def _serve_alpha(pagina):
     return resp
 
 
+_RISERVATO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "riservato_static")
+
+
+def _serve_riservato(nome, autorizza):
+    """File riservati fuori da public/: servono solo se autorizza() è vero."""
+    from soglia_gate import nega_pagina
+    if not autorizza():
+        return nega_pagina()
+    resp = send_from_directory(_RISERVATO_DIR, nome)
+    resp.headers["Cache-Control"] = "no-store, private"
+    resp.headers["X-Robots-Tag"] = "noindex, nofollow"
+    return resp
+
+
+@app.route("/progetti")
+@app.route("/creazioni.html")
+def pagina_creazioni():
+    from soglia_gate import autorizzato_proprietario
+    return _serve_riservato("creazioni.html", autorizzato_proprietario)
+
+
+@app.route("/opuscolo.html")
+def pagina_opuscolo():
+    from soglia_gate import autorizzato_proprietario
+    return _serve_riservato("opuscolo.html", autorizzato_proprietario)
+
+
+@app.route("/a74-gallery.js")
+def script_alpha_gallery():
+    from soglia_gate import autorizzato_lettura
+    return _serve_riservato("a74-gallery.js", autorizzato_lettura)
+
+
 @app.route("/alpha")
 @app.route("/alpha.html")
 def pagina_alpha():

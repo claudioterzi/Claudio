@@ -76,7 +76,7 @@
       "use": "@vercel/python",
       "config": {
         "maxDuration": 180,
-        "includeFiles": "{studio/parfums/**,public/formule/organo-*.json,tarocchi_quantici_alpha.json,fabbrica.py,fabbrica_typesafe.py,fabbrica_dialogue.py,typesafe_sister/**,telegram_owner_auth.py,site_owner_auth.py,agora*.py,sdq1/**,output/agenda.json,output/skyrights_2026-10-14.json,public/r3-status.json,raffaello_identita.py}"
+        "includeFiles": "{studio/parfums/**,public/formule/organo-*.json,tarocchi_quantici_alpha.json,fabbrica.py,fabbrica_typesafe.py,fabbrica_dialogue.py,typesafe_sister/**,telegram_owner_auth.py,site_owner_auth.py,agora*.py,sdq1/**,output/agenda.json,output/skyrights_2026-10-14.json,public/r3-status.json,raffaello_identita.py,riservato_static/**}"
       }
     },
     {
@@ -181,7 +181,7 @@
     },
     {
       "src": "/progetti",
-      "dest": "/public/creazioni.html"
+      "dest": "tarocchi_web.py"
     },
     {
       "src": "/r3-evoluzione/?",
@@ -337,6 +337,14 @@
     },
     {
       "src": "/public/(alpha|tarocchi-alpha|tarocchi-manuale-alpha|tarocchi-raffaello)\\.html",
+      "dest": "tarocchi_web.py"
+    },
+    {
+      "src": "/(creazioni\\.html|opuscolo\\.html|a74-gallery\\.js)",
+      "dest": "tarocchi_web.py"
+    },
+    {
+      "src": "/public/(creazioni\\.html|opuscolo\\.html|a74-gallery\\.js)",
       "dest": "tarocchi_web.py"
     },
     {
