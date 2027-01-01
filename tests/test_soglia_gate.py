@@ -6,6 +6,7 @@ from unittest.mock import Mock, patch
 
 import api.tarot_alpha as alpha
 import tarocchi_web
+from site_owner_auth import COOKIE
 
 INVITO = "synthetic-soglia-gate-invitation"
 HASH = hashlib.sha256(INVITO.encode()).hexdigest()
@@ -73,7 +74,9 @@ class SogliaGate(unittest.TestCase):
 
     # Proprietario: la sessione riconosciuta dal server apre il canone
     def test_proprietario_riconosciuto_dal_server_passa(self):
-        with patch("soglia_gate.site_owner", return_value=True):
+        self.web.set_cookie(COOKIE, "sessione-firmata")
+        with patch("soglia_gate.site_owner", return_value=True), \
+             patch("soglia_gate.browser_owner", return_value=True):
             self.assertEqual(self.web.get("/api/alpha").status_code, 200)
             self.assertEqual(self.web.get("/alpha").status_code, 200)
 
@@ -100,13 +103,40 @@ class SogliaGate(unittest.TestCase):
         self.assertEqual(self.web.get("/progetti", query_string={"invito": INVITO}).status_code, 302)
 
     def test_progetti_e_opuscolo_con_proprietario_si_aprono(self):
-        with patch("soglia_gate.site_owner", return_value=True):
+        self.web.set_cookie(COOKIE, "sessione-firmata")
+        with patch("soglia_gate.browser_owner", return_value=True):
             self.assertEqual(self.web.get("/progetti").status_code, 200)
             self.assertEqual(self.web.get("/opuscolo.html").status_code, 200)
 
     def test_script_gallery_segue_la_lettura(self):
         self.assertEqual(self.web.get("/a74-gallery.js").status_code, 302)
         self.assertEqual(self.web.get("/a74-gallery.js", query_string={"invito": INVITO}).status_code, 200)
+
+
+    # Correzione 1: la navigazione GET del proprietario usa il cookie, senza X-Agora
+    def test_pagina_con_cookie_proprietario_senza_intestazione_si_apre(self):
+        self.web.set_cookie(COOKIE, "sessione-firmata")
+        with patch("soglia_gate.browser_owner", return_value=True):
+            self.assertEqual(self.web.get("/alpha").status_code, 200)
+            self.assertEqual(self.web.get("/progetti").status_code, 200)
+
+    def test_cookie_assente_o_non_valido_va_alla_soglia(self):
+        with patch("soglia_gate.browser_owner", return_value=True):
+            self.assertEqual(self.web.get("/alpha").status_code, 302)  # senza cookie
+        self.web.set_cookie(COOKIE, "sessione-scaduta")
+        with patch("soglia_gate.browser_owner", return_value=False):
+            self.assertEqual(self.web.get("/alpha").status_code, 302)
+            self.assertEqual(self.web.get("/progetti").status_code, 302)
+
+    # Correzione 2: il frontend invia X-Agora anche alle chiamate /api/alpha
+    def test_frontend_invia_x_agora_alle_chiamate_alpha(self):
+        import os
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        req = open(os.path.join(root, "public", "alpha-request.js"), encoding="utf-8").read()
+        alpha = open(os.path.join(root, "public", "alpha.html"), encoding="utf-8").read()
+        self.assertIn("url==='/api/alpha'", req)
+        self.assertIn("url.startsWith('/api/alpha/')", req)
+        self.assertIn("'X-Agora': '1'", alpha)
 
 
 if __name__ == "__main__":

@@ -147,10 +147,10 @@ def _carte_alpha():
 
 def _serve_alpha(pagina):
     """Pagine del Canone Alpha: solo proprietario o ospite con invito valido."""
-    from soglia_gate import PAGINE_ALPHA, autorizzato_lettura, nega_pagina
+    from soglia_gate import PAGINE_ALPHA, autorizzato_lettura_pagina, nega_pagina
     if pagina not in PAGINE_ALPHA:
         return jsonify(errore="Pagina non trovata."), 404
-    if not autorizzato_lettura():
+    if not autorizzato_lettura_pagina():
         return nega_pagina()
     resp = send_from_directory(_PUBLIC, pagina)
     resp.headers["Cache-Control"] = "no-store, private"
@@ -175,20 +175,20 @@ def _serve_riservato(nome, autorizza):
 @app.route("/progetti")
 @app.route("/creazioni.html")
 def pagina_creazioni():
-    from soglia_gate import autorizzato_proprietario
-    return _serve_riservato("creazioni.html", autorizzato_proprietario)
+    from soglia_gate import autorizzato_proprietario_pagina
+    return _serve_riservato("creazioni.html", autorizzato_proprietario_pagina)
 
 
 @app.route("/opuscolo.html")
 def pagina_opuscolo():
-    from soglia_gate import autorizzato_proprietario
-    return _serve_riservato("opuscolo.html", autorizzato_proprietario)
+    from soglia_gate import autorizzato_proprietario_pagina
+    return _serve_riservato("opuscolo.html", autorizzato_proprietario_pagina)
 
 
 @app.route("/a74-gallery.js")
 def script_alpha_gallery():
-    from soglia_gate import autorizzato_lettura
-    return _serve_riservato("a74-gallery.js", autorizzato_lettura)
+    from soglia_gate import autorizzato_lettura_pagina
+    return _serve_riservato("a74-gallery.js", autorizzato_lettura_pagina)
 
 
 @app.route("/alpha")

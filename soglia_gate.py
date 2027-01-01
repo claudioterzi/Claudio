@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from flask import jsonify, redirect, request
 
-from site_owner_auth import site_owner
+from site_owner_auth import COOKIE, browser_owner, site_owner
 
 PAGINE_ALPHA = {
     "alpha.html",
@@ -40,6 +40,21 @@ def invito_valido(invito: str) -> bool:
     return bool(ok and errore is None)
 
 
+def proprietario_pagina() -> bool:
+    """Proprietario per una navigazione GET: cookie firmato + sessione Redis.
+
+    Non richiede X-Agora (è un'intestazione che il browser non manda sulle
+    navigazioni). Il cookie è HttpOnly e SameSite=Strict, e una pagina GET non
+    modifica nulla, quindi non serve la protezione CSRF delle API.
+    """
+    if not request.cookies.get(COOKIE):
+        return False
+    try:
+        return browser_owner()
+    except Exception:
+        return False
+
+
 def autorizzato_lettura() -> bool:
     """Proprietario o ospite con invito valido: può leggere il canone."""
     body = request.get_json(silent=True)
@@ -48,10 +63,19 @@ def autorizzato_lettura() -> bool:
     return invito_valido(invito_da_richiesta())
 
 
+def autorizzato_lettura_pagina() -> bool:
+    """Come autorizzato_lettura, per le pagine GET (cookie, non X-Agora)."""
+    return proprietario_pagina() or invito_valido(invito_da_richiesta())
+
+
 def autorizzato_proprietario() -> bool:
     """Solo il proprietario: catalogo completo e pagine private."""
     body = request.get_json(silent=True)
     return site_owner(body if isinstance(body, dict) else {})
+
+
+def autorizzato_proprietario_pagina() -> bool:
+    return proprietario_pagina()
 
 
 def nega_api():

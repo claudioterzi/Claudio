@@ -374,7 +374,7 @@ async function leggiJSON(url) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 20000);
   try {
-    const res = await fetch(url, {signal: controller.signal});
+    const res = await fetch(url, {signal: controller.signal, credentials: 'same-origin', headers: {'X-Agora': '1'}});
     if (!res.ok) throw new Error('Servizio non disponibile');
     return await res.json();
   } finally { clearTimeout(timer); }
