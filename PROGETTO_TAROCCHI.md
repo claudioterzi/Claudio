@@ -92,4 +92,4 @@ il peso culturale dei tarocchi classici.
 ---
 
 *Claudio Terzi + Claude — 2026-06-19*
-*Prossimo passo: implementare motore di collasso web per Sistema B.*
+*Stato al 2027-01-01: motore di collasso online (vedi roadmap). Prossimi passi: SVG 74 carte, versione mobile, stesa combinata A+B (opzionale).*
