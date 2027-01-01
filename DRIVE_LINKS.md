@@ -105,6 +105,7 @@ Tutti nella cartella [2026-06-20](https://drive.google.com/drive/folders/1GoGTTa
 | 📄 **MEMORIA_PROGETTO — SDQ-1** *(aggiornato 2026-06-21)* | [Apri](https://docs.google.com/document/d/1NXpzoZ7HlL1R-N157m9PBzUn8fVB6LFz8T37i2yJuww/edit) |
 | 📄 **PROGETTO ROTTA** *(viaggio 23/06 + operatività rientro + Airbnb)* | [Apri](https://docs.google.com/document/d/1IjtHxv7nHoXREAeJsRmTX0uUMrPDwq4LpJFzfbCDg1U/edit) |
 | 📄 **PROGETTO TAROCCHI — Canone Alpha 74** *(aggiornato 2027-01-01)* | [Apri](https://drive.google.com/file/d/1EWgQ_r_uUxPEA68g6brE_L_z6HXuvBLk/view) |
+| 📄 **PROGETTO TAROCCHI — copia in Cronologia** *(📅 2027-01-01)* | [Apri](https://drive.google.com/file/d/1FJFsqGrR35Crt4A5_Qm-TKvEkoQFFra1/view) |
 
 ---
 
