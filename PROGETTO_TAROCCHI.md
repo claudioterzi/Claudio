@@ -49,7 +49,7 @@ La lettura automatica e quella manuale espongono sempre un comando audio per l'i
 
 ### Sistema attivo — Motore di collasso web
 - [x] Canone completo (592 stati scritti)
-- [ ] **MOTORE DI COLLASSO**: interfaccia web che prende domanda → asse, contesto → polarità
+- [x] **MOTORE DI COLLASSO**: online dal 2026-06-22 — pagina `/alpha`, endpoint `/api/tarocchi/alpha-leggi` (estrazione automatica, polarità 50/50, lettura AI con riserva canonica) e `/api/alpha/collasso` (significato diretto carta+asse+polarità). Test: `tests/test_alpha_web.py` e suite alpha.
 - [ ] SVG 74 carte nuove (stile diverso da Sistema A)
 - [x] Deploy Vercel integrato nel sito principale
 - [ ] Stesa combinata A+B (opzionale — 152 carte totali)
