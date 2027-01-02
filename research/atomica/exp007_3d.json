@@ -1,0 +1,26 @@
+{
+  "experiment": "EXP007",
+  "rows": [
+    {
+      "axes": 0,
+      "fraction_all_axes_within_10um": 0.001
+    },
+    {
+      "axes": 1,
+      "fraction_all_axes_within_10um": 0.002
+    },
+    {
+      "axes": 3,
+      "fraction_all_axes_within_10um": 0.616
+    }
+  ],
+  "N": 1000,
+  "seed": 42,
+  "dt": 0.05,
+  "duration_s": 60,
+  "k": 8377.580409572782,
+  "v": 0.000003878509448876289,
+  "L": 0.000375,
+  "model": "independent ideal drift per active axis, dx/dt=-v sin(2kx)",
+  "limitations": "Not a coherent 3D acoustic field solution; equal per-axis amplitude, not equal total power; no diffusion or physical validation."
+}

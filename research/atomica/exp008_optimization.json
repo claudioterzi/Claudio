@@ -1,0 +1,72 @@
+{
+  "experiment": "EXP008",
+  "method": "Exact separable deterministic drift solution modulo node spacing; tan(kx(t))=tan(kx0) exp(-2kv t)",
+  "particles_per_seed": 10000,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "duration_s": 60,
+  "rows": [
+    {
+      "p": 50,
+      "mode": "equal_axis",
+      "mean": 0.6111599999999999,
+      "min": 0.6044,
+      "max": 0.6177
+    },
+    {
+      "p": 50,
+      "mode": "equal_total_proxy",
+      "mean": 0.007020000000000001,
+      "min": 0.0044,
+      "max": 0.0081
+    },
+    {
+      "p": 65,
+      "mode": "equal_axis",
+      "mean": 0.96968,
+      "min": 0.9682,
+      "max": 0.9707
+    },
+    {
+      "p": 65,
+      "mode": "equal_total_proxy",
+      "mean": 0.06942,
+      "min": 0.0668,
+      "max": 0.0726
+    },
+    {
+      "p": 80,
+      "mode": "equal_axis",
+      "mean": 0.99878,
+      "min": 0.9983,
+      "max": 0.9991
+    },
+    {
+      "p": 80,
+      "mode": "equal_total_proxy",
+      "mean": 0.40553999999999996,
+      "min": 0.4,
+      "max": 0.4124
+    },
+    {
+      "p": 100,
+      "mode": "equal_axis",
+      "mean": 1,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "p": 100,
+      "mode": "equal_total_proxy",
+      "mean": 0.8803799999999999,
+      "min": 0.8751,
+      "max": 0.8823
+    }
+  ],
+  "limitations": "No empirical calibration, diffusion or coherent field interactions. Equal total proxy divides per-axis pressure squared by three; not measured power. Pressure values are simulation inputs only."
+}

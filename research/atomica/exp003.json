@@ -1,0 +1,28 @@
+{
+  "experiment": "EXP003",
+  "grid": [
+    101,
+    101
+  ],
+  "domain": "[-1,1]^2",
+  "models": [
+    "cos(pi*x)",
+    "(cos(pi*x)+cos(pi*y))/2"
+  ],
+  "metric": "normalized squared pressure; threshold 0.9",
+  "rows": [
+    {
+      "mode": 1,
+      "mean": 0.5049504950494897,
+      "peak": 1,
+      "fraction_above_09": 0.22772277227722773
+    },
+    {
+      "mode": 2,
+      "mean": 0.2525242623272223,
+      "peak": 1,
+      "fraction_above_09": 0.03617292422311538
+    }
+  ],
+  "limitations": "Not radiation force, no material selectivity, attenuation or physical validation; equal peak normalization, not equal power."
+}

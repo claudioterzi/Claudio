@@ -1,0 +1,24 @@
+{
+  "experiment": "SQ-ATOMICA-EXP002",
+  "execution": "Independent Python calculation in ChatGPT container, equivalent formula and checks; not execution of repository file or original SCQ",
+  "rows": [
+    {
+      "MHz": 1,
+      "spacing_um": 750
+    },
+    {
+      "MHz": 5,
+      "spacing_um": 150
+    },
+    {
+      "MHz": 10,
+      "spacing_um": 75
+    },
+    {
+      "MHz": 100,
+      "spacing_um": 7.5
+    }
+  ],
+  "checks": 2,
+  "limits": "Ideal continuum model only"
+}
